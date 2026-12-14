@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 130">
+          <rect x="20" y="18" width="106" height="44" rx="8" fill="#006233"/>
+          <text x="73" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">AAA · 7.4:1</text>
+          <rect x="44" y="49" width="58" height="4" rx="2" fill="#A7F3D0"/>
+          <rect x="134" y="18" width="106" height="44" rx="8" fill="#FFFFFF" stroke="#C5A059" stroke-width="2.5"/>
+          <rect x="148" y="31" width="78" height="18" rx="5" fill="#FBF8F1" stroke="#C5A059"/>
+          <text x="187" y="43" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#82642D">Tab ⇥ Focus</text>
+          <rect x="20" y="70" width="220" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <rect x="32" y="81" width="76" height="20" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <text x="70" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#0F4C81">aria-label</text>
+          <rect x="118" y="85" width="104" height="4.5" rx="2.2" fill="#334155"/>
+          <rect x="118" y="95" width="78" height="4" rx="2" fill="#94A3B8"/>
+        </svg>

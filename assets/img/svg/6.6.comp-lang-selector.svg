@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130">
+                <rect x="24" y="44" width="212" height="42" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <path d="M24 53a9 9 0 0 1 9-9h62v42H33a9 9 0 0 1-9-9V53z" fill="#006233"/>
+                <text x="59" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Français</text>
+                <text x="130" y="69" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#0F172A">العربية</text>
+                <line x1="166" y1="44" x2="166" y2="86" stroke="#E2E8F0"/>
+                <text x="201" y="69" text-anchor="middle" font-family="Noto Sans Tifinagh, sans-serif" font-size="10" font-weight="700" fill="#0F172A">ⵜⴰⵎⴰⵣⵉⵖⵜ</text>
+              </svg>

@@ -1,0 +1,213 @@
+:root {
+  /* Tokens Institutionnels Souverains */
+  --ma-red-primary: #C1272D;
+  --ma-red-hover: #9F1D22;
+  --ma-red-surface: #FDF2F2;
+  --ma-green-sovereign: #006233;
+  --ma-green-hover: #004D28;
+  --ma-green-surface: #ECFDF5;
+  --ma-gold-royal: #C5A059;
+  --ma-gold-dark: #82642D;
+  --ma-gold-surface: #FBF8F1;
+  --ma-ocean-atlantic: #0F4C81;
+  --ma-ocean-hover: #0B3A63;
+  --ma-ocean-surface: #EFF6FF;
+
+  /* Tokens Neutres (Mode Clair) */
+  --ma-bg-page: #F8FAFC;
+  --ma-bg-surface: #FFFFFF;
+  --ma-bg-subtle: #F1F5F9;
+  --ma-text-primary: #0F172A;
+  --ma-text-secondary: #475569;
+  --ma-border-default: #CBD5E1;
+  --ma-focus-ring: #C5A059;
+
+  /* Tokens Typographiques */
+  --ma-font-latin: "Plus Jakarta Sans", sans-serif;
+  --ma-font-arabic: "Cairo", "Noto Kufi Arabic", sans-serif;
+  --ma-font-tifinagh: "Noto Sans Tifinagh", sans-serif;
+  --ma-font-mono: "JetBrains Mono", monospace;
+
+  /* Tokens Espacement & Rayons */
+  --ma-space-2: 8px;
+  --ma-space-4: 16px;
+  --ma-space-6: 24px;
+  --ma-space-8: 32px;
+  --ma-radius-sm: 6px;
+  --ma-radius-md: 8px;
+  --ma-radius-lg: 12px;
+  --ma-radius-xl: 16px;
+  --ma-radius-full: 9999px;
+}
+
+html.dark {
+  --ma-bg-page: #020617;
+  --ma-bg-surface: #0F172A;
+  --ma-bg-subtle: #1E293B;
+  --ma-text-primary: #F8FAFC;
+  --ma-text-secondary: #94A3B8;
+  --ma-border-default: #334155;
+}
+
+
+body {
+  min-width: 320px;
+}
+
+[dir="rtl"] body {
+  font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Police Cairo appliquée à tout le texte arabe (sans écraser font-mono / font-arabic) */
+:where([lang="ar"], [dir="rtl"]) {
+  font-family: var(--ma-font-arabic);
+}
+
+#comp-brand p[style*="letter-spacing: 2px"] {
+  font-size: 1rem;
+  letter-spacing: normal !important;
+}
+
+/* Accordéon : marqueur natif (triangle) masqué — la flèche est une icône lucide */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary::marker {
+  content: "";
+}
+/* Sens de la flèche : fermé ↓ (chevron-down) · ouvert ↑ (rotation 180°) */
+details > summary > svg {
+  transition: transform 0.2s ease;
+}
+details[open] > summary > svg {
+  transform: rotate(180deg);
+}
+  
+
+html.high-contrast body {
+  filter: contrast(1.12);
+}
+
+/* Focus type Bootstrap : halo doux (box-shadow) qui suit la couleur de l'élément */
+.gov-focus:focus-visible,
+.sim-focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px var(--focus-glow, rgba(197, 160, 89, 0.4)) !important;
+  transition: box-shadow 0.15s ease;
+}
+/* Champs : l'ombre suit la bordure */
+body [class*="border-ma-green-700"]  { --focus-glow: rgba(0, 98, 51, 0.30); }
+body [class*="border-ma-ocean-700"]  { --focus-glow: rgba(15, 76, 129, 0.30); }
+body [class*="border-ma-red-600"]    { --focus-glow: rgba(193, 39, 45, 0.30); }
+body [class*="border-ma-gold-500"]   { --focus-glow: rgba(197, 160, 89, 0.45); }
+body [class*="border-ma-slate-300"]  { --focus-glow: rgba(100, 116, 139, 0.35); }
+/* Boutons : l'ombre suit le fond */
+body [class*="bg-[#006233]"]  { --focus-glow: rgba(0, 98, 51, 0.45); }
+body [class*="bg-[#0F4C81]"]  { --focus-glow: rgba(15, 76, 129, 0.45); }
+body [class*="bg-[#C1272D]"]  { --focus-glow: rgba(193, 39, 45, 0.45); }
+body [class*="bg-ma-gold-500"]   { --focus-glow: rgba(197, 160, 89, 0.55); }
+body [class*="bg-ma-slate-900"]  { --focus-glow: rgba(15, 23, 42, 0.45); }
+body [class*="bg-ma-slate-100"]  { --focus-glow: rgba(100, 116, 139, 0.35); }
+body [class*="border-white/25"]  { --focus-glow: rgba(255, 255, 255, 0.55); }
+
+
+/* Double curseur (range min–max) */
+.dual-range {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: none;
+  background: var(--ma-border-default);
+  height: 18px;
+}
+.dual-range::-webkit-slider-runnable-track { background: transparent; height: 18px; }
+.dual-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px; 
+  background: #006233;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+  cursor: grab;
+  margin-top: 0;
+}
+.dual-range::-moz-range-track { background: transparent; height: 18px; }
+.dual-range::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px; 
+  background: #006233;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+  cursor: grab;
+}
+.dual-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(0, 98, 51, 0.35); }
+.dual-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px rgba(0, 98, 51, 0.35); }
+
+/* Loader OTP : code soumis, validation en cours */
+.otp-loader {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  border-radius: 9999px;
+  border: 2px solid #CBD5E1;
+  border-top-color: #0F4C81;
+  animation: otp-spin 0.7s linear infinite;
+}
+.dark .otp-loader { border-color: #475569; border-top-color: #38BDF8; }
+@keyframes otp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .otp-loader { animation-duration: 1.6s; } }
+
+/* Stepper (5.6) : étape ACTIVE — ombre portée + halo qui pulse */
+.ds-step-active {
+  animation: ds-step-pulse 2s ease-in-out infinite;
+}
+@keyframes ds-step-pulse {
+  0%, 100% { box-shadow: 0 10px 24px -8px rgba(15, 76, 129, 0.55), 0 0 0 0 rgba(15, 76, 129, 0.35); }
+  50%      { box-shadow: 0 10px 24px -8px rgba(15, 76, 129, 0.55), 0 0 0 12px rgba(15, 76, 129, 0); }
+}
+/* Pastille numérique de l'étape active (stepper minimaliste) */
+.ds-step-active-dot {
+  animation: ds-step-dot-pulse 2s ease-in-out infinite;
+}
+@keyframes ds-step-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 76, 129, 0.40); }
+  50%      { box-shadow: 0 0 0 8px rgba(15, 76, 129, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-step-active, .ds-step-active-dot { animation: none; }
+}
+
+/* ===== Accordéon du menu latéral #sidebar ===== */
+#sidebar nav { overflow-x: hidden; }
+.ds-acc-panel[hidden] { display: none !important; }
+.ds-acc-panel { animation: ds-acc-in 0.18s ease both; }
+@keyframes ds-acc-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.ds-acc-head .ds-acc-chevron { transition: transform 0.2s ease; }
+.ds-acc-head[aria-expanded="true"] .ds-acc-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .ds-acc-panel { animation: none; } }
+
+/* ===== Flash d'actualité du bandeau : 5 messages défilants ===== */
+#alert-window { overflow: hidden; }
+#alert-rotator { transition: transform 0.7s ease-in-out; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { #alert-rotator { transition: none; } }
+
+/* Enfant (composant) actif : fond --ma-ocean-surface · rubrique : fond gris conservé */
+.ds-nav-active,
+a.ds-nav-active:hover { background: var(--ma-ocean-surface); font-weight: 600; }
+.dark .ds-nav-active,
+.dark a.ds-nav-active:hover { background: var(--ma-ocean-hover); }
+.ds-acc-head[aria-expanded="true"],
+.ds-acc-head.ds-nav-parent { background: rgba(100, 116, 139, 0.10); }
+.dark .ds-acc-head[aria-expanded="true"],
+.dark .ds-acc-head.ds-nav-parent { background: rgba(148, 163, 184, 0.14); }
+
+.lucide { stroke-width: 2px;}
+
+/* Bannière : variante claire puis variante sombre (assets/img/banniere-logo*.svg) */
+.portal-brand-logo .brand-logo-dark { display: none; }
+html.dark .portal-brand-logo .brand-logo-light { display: none; }
+html.dark .portal-brand-logo .brand-logo-dark { display: block; }

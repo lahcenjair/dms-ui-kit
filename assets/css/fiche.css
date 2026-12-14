@@ -1,0 +1,79 @@
+/* ===================================================================== */
+/* Fiche composant : styles propres à la page                           */
+/* ===================================================================== */
+.fiche-toc-link.is-active,
+.fiche-toc-link[aria-current="location"] {
+  background: var(--ma-ocean-surface);
+  color: var(--ma-ocean-atlantic);
+  font-weight: 700;
+}
+.dark .fiche-toc-link.is-active,
+.dark .fiche-toc-link[aria-current="location"] {
+  background: var(--ma-ocean-hover);
+  color: #7DD3FC;
+}
+
+.fiche-section { scroll-margin-top: 150px; }
+
+/* Anneau de focus simulé (observations d'état) */
+.fiche-sim-focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.45), 0 0 0 5px rgba(15, 23, 42, 0.35) !important;
+}
+
+/* État survol simulé */
+.fiche-hover-sim {
+  filter: brightness(0.9);
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.25);
+}
+
+/* Puces de commande de la démo */
+.demo-chip {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ma-text-secondary);
+  background: var(--ma-bg-surface);
+  border: 1px solid var(--ma-border-default);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.demo-chip:hover { border-color: var(--ma-ocean-atlantic); }
+.demo-chip.is-active {
+  background: var(--ma-ocean-atlantic);
+  border-color: var(--ma-ocean-atlantic);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.demo-chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.45), 0 0 0 5px rgba(15, 23, 42, 0.35);
+}
+
+/* Onglets de code */
+.fiche-tab {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ma-text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.fiche-tab:hover { background: rgba(100, 116, 139, 0.12); }
+.fiche-tab[aria-selected="true"] {
+  background: var(--ma-bg-surface);
+  color: var(--ma-text-primary);
+  box-shadow: inset 0 0 0 1px var(--ma-border-default);
+}
+.fiche-tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.45), 0 0 0 5px rgba(15, 23, 42, 0.35);
+}
+.fiche-code-panel[hidden] { display: none !important; }
+.fiche-code-panel pre { tab-size: 2; }
+.fiche-code-panel code { white-space: pre; }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-chip, .fiche-tab, #demo-btn { transition: none !important; }
+  #demo-btn .animate-spin { animation: none !important; }
+}

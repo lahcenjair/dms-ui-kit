@@ -1,0 +1,1867 @@
+          <!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Composants — DSM v2.1 | Système de Design Officiel e-Gov Maroc</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Latin), Cairo & Noto Kufi Arabic (Arabe), Noto Sans Tifinagh (Amazigh), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=JetBrains+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Tifinagh&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body class="bg-ma-slate-50 dark:bg-slate-950 text-ma-slate-800 dark:text-slate-100 antialiased selection:bg-ma-green-700 selection:text-white transition-colors duration-200">
+
+  <!-- Liens d'évitement accessibilité -->
+  <div class="sr-only focus-within:not-sr-only focus-within:fixed focus-within:top-2 focus-within:start-2 focus-within:z-50 focus-within:flex focus-within:gap-2 focus-within:bg-ma-slate-900 focus-within:p-2 focus-within:rounded-lg">
+    <a href="#main-content" class="px-3 py-1.5 bg-ma-gold-500 text-ma-slate-900 font-bold text-xs rounded">Aller au contenu principal</a>
+    <a href="#sidebar" class="px-3 py-1.5 bg-white text-ma-slate-900 font-bold text-xs rounded">Aller au menu des composants</a>
+    <a href="#component-search" class="px-3 py-1.5 bg-white text-ma-slate-900 font-bold text-xs rounded">Aller à la recherche</a>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Bouton flottant Retour en haut de page -->
+  <button id="floating-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-4 end-4 z-40 hidden items-center p-2.5 rounded-full bg-ma-slate-900 dark:bg-ma-ocean-700 text-white text-xs font-bold shadow-lg border border-ma-gold-500/40 hover:scale-105 transition gov-focus justify-center" aria-label="Retour en haut de page">
+    <i data-lucide="arrow-up" class="w-4 h-4 text-ma-gold-300"></i>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BANDEAU SOUVERAIN + HEADER OFFICIEL                                -->
+  <!-- ===================================================================== -->
+  <div class="bg-[var(--ma-green-hover)] text-white text-xs py-1.5 border-b border-ma-gold-500/40">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1" id="alert-ticker" dir="ltr">
+        <i data-lucide="info" class="w-4 h-4 text-ma-gold-300 shrink-0" aria-hidden="true"></i>
+        <div class="h-4 overflow-hidden flex-1 min-w-0" id="alert-window" role="status" aria-live="polite">
+          <div id="alert-rotator">
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap">
+              <span class="text-ma-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Actualité :</span>
+              <span class="font-normal"> Calendrier électoral et modalités de vote disponibles.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Démarches en ligne :</span>
+              <span class="font-normal"> Idarati.ma disponible 24h/24 pour vos démarches.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Santé publique :</span>
+              <span class="font-normal"> Campagne de vaccination ouverte dans tout le Royaume.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Info trafic :</span>
+              <span class="font-normal"> Travaux sur l'autoroute A3 — circulation alternée.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleDarkMode()" id="header-theme-btn" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Paramètres d'affichage : Clair / Sombre" title="Paramètres d'affichage : Clair / Sombre">
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4"></i>
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-ma-gold-300 hidden"></i>
+          <span id="theme-label" class="sr-only">Mode Sombre</span>
+        </button>
+        <button onclick="toggleHighContrast()" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Outils d'accessibilité" title="Outils d'accessibilité">
+          <i data-lucide="accessibility" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Menu utilisateur" title="Menu utilisateur">
+          <i data-lucide="user-round" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-ma-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex justify-between items-center gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-ma-slate-600 dark:text-slate-300 hover:bg-ma-slate-100 dark:hover:bg-slate-800 gov-focus" aria-label="Ouvrir le menu" aria-controls="primary-navigation" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <a href="ui-kit_components_details.html" class="flex items-center gap-2 group gov-focus rounded-lg">
+          <div>
+            <img src="assets/img/logo-carte.svg" class="block w-12 rounded-lg" alt="">
+          </div>
+          <div class="shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="block whitespace-nowrap font-bold text-ma-slate-900 dark:text-white text-base sm:text-sm tracking-tight">Design system des services publics marocains</span>
+            </div>
+            <p class="text-[1.16rem] text-ma-slate-500 dark:text-slate-400 lg:block">نظام تصميم الخدمات العمومية المغربية</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Barre de recherche globale -->
+      <div class="hidden md:flex flex-1 min-w-0 items-center">
+        <div class="w-full flex items-center gap-2 px-3 py-1.5 bg-ma-slate-50 dark:bg-slate-800 border border-ma-slate-300 dark:border-slate-700 rounded-lg focus-within:bg-white dark:focus-within:bg-slate-800 focus-within:border-ma-green-700 focus-within:ring-2 focus-within:ring-ma-green-700/20 transition">
+          <i data-lucide="search" class="w-4 h-4 text-ma-slate-400 shrink-0"></i>
+          <input
+            type="text"
+            id="component-search"
+            oninput="filterComponents(this.value)"
+            placeholder="Rechercher un composant (Ctrl+K)..."
+            class="flex-1 min-w-0 py-1 text-sm bg-transparent text-ma-slate-900 dark:text-white outline-none"
+          />
+          <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-ma-slate-400 bg-white dark:bg-slate-700 border border-ma-slate-200 dark:border-slate-600 rounded">Ctrl+K</kbd>
+        </div>
+      </div>
+
+      <div class="portal-brand-logo hidden sm:flex shrink-0 items-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ma-green-50 dark:bg-emerald-950/60 border border-ma-green-200 dark:border-emerald-800 text-xs font-bold text-ma-green-800 dark:text-emerald-300">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>DSM v2.1 · Catalogue</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Menu principal -->
+    <nav id="primary-navigation" class="hidden lg:block bg-ma-slate-50 dark:bg-slate-800 border-b border-ma-slate-200 dark:border-slate-700 shadow-sm max-h-[calc(100vh-4rem)] overflow-y-auto lg:max-h-none lg:overflow-visible" aria-label="Menu principal">
+  <div class="relative max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col items-stretch gap-0 lg:flex-row lg:flex-wrap lg:items-center lg:gap-1">
+
+    <!-- Accueil -->
+    <a href="index.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Accueil</a>
+
+    <!-- Navigation simple : une entrée par page, sans sous-menu -->
+    <a href="getting-started.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Prise en main</a>
+    <a href="fundamentals.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Fondamentaux</a>
+    <a href="components.html" aria-current="page" class="relative top-[2px] w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-red-700 dark:text-red-400 bg-ma-red-surface dark:bg-red-950 border-b-[3px] border-ma-red-hover transition gov-focus">Composants</a>
+    <a href="page-templates.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Modèles</a>
+    <a href="accessibility.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Accessibilité</a>
+    <a href="resources.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Ressources</a>
+    <a href="about.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">À propos</a>
+
+  </div>
+</nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEUR PRINCIPAL : SIDEBAR + LISTING DE CARTES                     -->
+  <!-- ===================================================================== -->
+  <main class="max-w-[1600px] mx-auto px-4 lg:px-8 flex relative gap-8">
+
+    <!-- SIDEBAR DE NAVIGATION THÉMATIQUE -->
+    <aside id="sidebar" class="hidden lg:sticky lg:top-[137px] z-30 lg:w-72 lg:max-h-[calc(100vh-155px)] self-start bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 my-8 rounded-2xl lg:block">
+      <div class="p-4">
+        <div class="md:hidden mb-4">
+          <input type="text" oninput="filterComponents(this.value)" placeholder="Rechercher un composant..." class="w-full px-3 py-2 text-sm bg-ma-slate-50 dark:bg-slate-800 border border-ma-slate-300 dark:border-slate-700 rounded-lg outline-none">
+        </div>
+
+        <nav class="text-xs space-y-1" aria-label="Navigation thématique des composants">
+          <!-- 1. Fondations & jetons de design -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="true" aria-controls="ds-cat-1" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-slate-600 dark:text-slate-400 hover:bg-ma-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-ma-green-700">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="palette" class="w-4 h-4 shrink-0"></i><span class="truncate">Fondations & Tokens</span></span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded bg-ma-slate-100 dark:bg-slate-800 text-[10px] font-bold">6</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron"></i>
+              </span>
+            </button>
+            <ul id="ds-cat-1" class="ds-acc-panel space-y-0.5 text-ma-slate-700 dark:text-slate-300 mt-0.5">
+              <li><a href="#comp-colors" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">1.1 Couleurs et jetons de couleur</a></li>
+              <li><a href="#comp-typography" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">1.2 Typographie et jetons typographiques</a></li>
+              <li><a href="#comp-layout-tokens" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">1.3 Espacement, rayons et ombres</a></li>
+              <li><a href="#comp-grid-system" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">1.4 Grille responsive à 12 colonnes</a></li>
+              <li><a href="#comp-bilingual-rtl" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">1.5 Bilinguisme et RTL</a></li>
+              <li><a href="#comp-design-tokens" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">1.6 Jetons de design</a></li>
+            </ul>
+          </div>
+
+          <!-- 2. Actions (5) -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-cat-2" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-slate-600 dark:text-slate-400 hover:bg-ma-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-ma-green-700">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="mouse-pointer-click" class="w-4 h-4 shrink-0"></i><span class="truncate">Actions</span></span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded bg-ma-slate-100 dark:bg-slate-800 text-[10px] font-bold">5</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron"></i>
+              </span>
+            </button>
+            <ul id="ds-cat-2" class="ds-acc-panel space-y-0.5 text-ma-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#comp-button" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">2.1 Bouton</a></li>
+              <li><a href="#comp-button-group" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">2.2 Groupe de boutons</a></li>
+              <li><a href="#comp-link" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">2.3 Lien</a></li>
+              <li><a href="#comp-back-to-top" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">2.4 Retour en haut</a></li>
+              <li><a href="#comp-segmented" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">2.5 Contrôle segmenté</a></li>
+            </ul>
+          </div>
+
+          <!-- 3. Formulaires (11) -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-cat-3" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-slate-600 dark:text-slate-400 hover:bg-ma-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-ma-green-700">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i><span class="truncate">Formulaires</span></span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded bg-ma-slate-100 dark:bg-slate-800 text-[10px] font-bold">11</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron"></i>
+              </span>
+            </button>
+            <ul id="ds-cat-3" class="ds-acc-panel space-y-0.5 text-ma-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#comp-text-input" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.1 Champ de saisie</a></li>
+              <li><a href="#comp-select" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.2 Liste déroulante</a></li>
+              <li><a href="#comp-checkbox" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.3 Case à cocher</a></li>
+              <li><a href="#comp-radio" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.4 Radio enrichi</a></li>
+              <li><a href="#comp-toggle" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.5 Interrupteur</a></li>
+              <li><a href="#comp-file-upload" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.6 Téléversement de fichier</a></li>
+              <li><a href="#comp-search-bar" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.7 Barre de recherche</a></li>
+              <li><a href="#comp-password" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.8 Mot de passe</a></li>
+              <li><a href="#comp-date-picker" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.9 Sélecteur de date</a></li>
+              <li><a href="#comp-otp" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.10 Code de vérification (OTP)</a></li>
+              <li><a href="#comp-range-slider" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">3.11 Curseur de plage</a></li>
+            </ul>
+          </div>
+
+          <!-- 4. Contenu (10) -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-cat-4" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-slate-600 dark:text-slate-400 hover:bg-ma-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-ma-green-700">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="layout-template" class="w-4 h-4 shrink-0"></i><span class="truncate">Contenu</span></span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded bg-ma-slate-100 dark:bg-slate-800 text-[10px] font-bold">10</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron"></i>
+              </span>
+            </button>
+            <ul id="ds-cat-4" class="ds-acc-panel space-y-0.5 text-ma-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#comp-card" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.1 Carte</a></li>
+              <li><a href="#comp-tile" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.2 Tuile</a></li>
+              <li><a href="#comp-table" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.3 Tableau</a></li>
+              <li><a href="#comp-file-download" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.4 Téléchargement de fichier</a></li>
+              <li><a href="#comp-callout" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.5 Encadré</a></li>
+              <li><a href="#comp-highlight" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.6 Mise en exergue</a></li>
+              <li><a href="#comp-quote" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.7 Citation</a></li>
+              <li><a href="#comp-media" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.8 Média</a></li>
+              <li><a href="#comp-transcription" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.9 Transcription accessible</a></li>
+              <li><a href="#comp-pictogram" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">4.10 Pictogramme / icône</a></li>
+            </ul>
+          </div>
+
+          <!-- 5. Statut & retours (6) -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-cat-5" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-slate-600 dark:text-slate-400 hover:bg-ma-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-ma-green-700">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="bell" class="w-4 h-4 shrink-0"></i><span class="truncate">Statut & retours</span></span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded bg-ma-slate-100 dark:bg-slate-800 text-[10px] font-bold">6</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron"></i>
+              </span>
+            </button>
+            <ul id="ds-cat-5" class="ds-acc-panel space-y-0.5 text-ma-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#comp-alert" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">5.1 Alerte</a></li>
+              <li><a href="#comp-notice-banner" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">5.2 Bandeau d'avis important</a></li>
+              <li><a href="#comp-badge" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">5.3 Badge</a></li>
+              <li><a href="#comp-tag" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">5.4 Étiquette</a></li>
+              <li><a href="#comp-tooltip" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">5.5 Info-bulle</a></li>
+              <li><a href="#comp-stepper" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">5.6 Indicateur d'étapes</a></li>
+            </ul>
+          </div>
+
+          <!-- 6. Navigation (8) -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-cat-6" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-slate-600 dark:text-slate-400 hover:bg-ma-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-ma-green-700">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="menu" class="w-4 h-4 shrink-0"></i><span class="truncate">Navigation</span></span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded bg-ma-slate-100 dark:bg-slate-800 text-[10px] font-bold">8</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron"></i>
+              </span>
+            </button>
+            <ul id="ds-cat-6" class="ds-acc-panel space-y-0.5 text-ma-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#comp-breadcrumb" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">6.1 Fil d'Ariane</a></li>
+              <li><a href="#comp-tabs" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">6.2 Onglets</a></li>
+              <li><a href="#comp-accordion" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">6.3 Accordéon</a></li>
+              <li><a href="#comp-pagination" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">6.4 Pagination</a></li>
+              <li><a href="#comp-skip-links" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">6.5 Liens d'évitement</a></li>
+              <li><a href="#comp-lang-selector" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">6.6 Sélecteur de langue</a></li>
+              <li><a href="#comp-side-menu" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">6.7 Menu latéral</a></li>
+              <li><a href="#comp-toc" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">6.8 Table des matières</a></li>
+            </ul>
+          </div>
+
+          <!-- 7. Éléments transverses (4) -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-cat-7" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-slate-600 dark:text-slate-400 hover:bg-ma-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-ma-green-700">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="puzzle" class="w-4 h-4 shrink-0"></i><span class="truncate">Éléments Transverses</span></span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded bg-ma-slate-100 dark:bg-slate-800 text-[10px] font-bold">4</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron"></i>
+              </span>
+            </button>
+            <ul id="ds-cat-7" class="ds-acc-panel space-y-0.5 text-ma-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#comp-modal" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">7.1 Modale</a></li>
+              <li><a href="#comp-display-settings" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">7.2 Paramètres d'affichage</a></li>
+              <li><a href="#comp-cookie" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">7.3 Consentement aux cookies</a></li>
+              <li><a href="#comp-share" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">7.4 Partage</a></li>
+            </ul>
+          </div>
+
+          <!-- 8. Mise en page (13) -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-cat-8" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-slate-600 dark:text-slate-400 hover:bg-ma-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-ma-green-700">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span class="truncate">Mise en page</span></span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded bg-ma-slate-100 dark:bg-slate-800 text-[10px] font-bold">13</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron"></i>
+              </span>
+            </button>
+            <ul id="ds-cat-8" class="ds-acc-panel space-y-0.5 text-ma-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#comp-header" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.1 En-tête</a></li>
+              <li><a href="#comp-brand" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.2 Bloc de marque / logo</a></li>
+              <li><a href="#comp-mega-menu" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.3 Navigation principale et méga-menu</a></li>
+              <li><a href="#comp-footer" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.4 Pied de page</a></li>
+              <li><a href="#comp-layout-home" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.5 Bannière d'accueil</a></li>
+              <li><a href="#comp-layout-services" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.6 Services</a></li>
+              <li><a href="#comp-layout-news" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.7 Actualités</a></li>
+              <li><a href="#comp-layout-articles" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.8 Articles</a></li>
+              <li><a href="#comp-layout-sliders" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.9 Diaporamas et carrousel</a></li>
+              <li><a href="#comp-layout-stats" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.10 Chiffres clés</a></li>
+              <li><a href="#comp-layout-faq" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.11 FAQ</a></li>
+              <li><a href="#comp-layout-documents" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.12 Documents</a></li>
+              <li><a href="#comp-layout-contact" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800">8.13 Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENU PRINCIPAL : OVERVIEW DES COMPOSANTS EN CARTES SVG             -->
+    <!-- ===================================================================== -->
+    <main id="main-content" class="flex-1 min-w-0 py-8 space-y-10">
+
+      <!-- HERO OVERVIEW (Style Atlassian Design System Components) -->
+      <section class="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-6 sm:p-10 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ma-ocean-surface dark:bg-sky-950/60 border border-ma-ocean-200 dark:border-sky-800 text-xs font-bold text-ma-ocean-700 dark:text-sky-300">
+              <i data-lucide="blocks" class="w-3.5 h-3.5"></i>
+              <span>DSM v2.1 · Catalogue visuel des composants</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ma-slate-900 dark:text-white">
+              Composants
+            </h1>
+            <p class="text-sm sm:text-base text-ma-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Les composants sont les briques réutilisables de notre système de design. Chacun répond à un besoin précis d'interaction ou d'information et s'assemble pour concevoir des téléservices publics marocains cohérents et accessibles.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="ui-kit_components_details.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ma-green-700 hover:bg-ma-green-800 text-white text-xs font-bold shadow-sm transition gov-focus">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>Ouvrir la documentation complète</span>
+              </a>
+              <span class="text-xs font-mono text-ma-slate-500 dark:text-slate-400">
+                <strong id="visible-count" class="text-ma-slate-900 dark:text-white">63</strong> / 63 composants affichés
+              </span>
+            </div>
+          </div>
+
+          <!-- Illustration SVG style Atlassian Overview -->
+          <div class="lg:col-span-6 bg-ma-ocean-surface/60 dark:bg-slate-800/50 border-t lg:border-t-0 lg:border-s border-ma-slate-200 dark:border-slate-800 p-6 flex items-center justify-center h-full">
+            <img src="assets/img/illustration-briques.svg" class="w-full max-w-none h-auto" role="img" aria-label="Illustration des briques de composants UI" alt="">
+          </div>
+        </div>
+        <div class="h-1.5 w-full bg-gradient-to-r from-ma-red-600 via-ma-gold-500 via-ma-green-700 to-ma-ocean-700"></div>
+      </section>
+
+      <!-- BARRE DE FILTRES PAR CATÉGORIE (Style Atlassian Pills) -->
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrer par catégorie de composants">
+        <button type="button" onclick="selectCategoryFilter('all')" data-cat-btn="all" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-ma-slate-900 dark:bg-white text-white dark:text-slate-900 transition">Tous (63)</button>
+        <button type="button" onclick="selectCategoryFilter('foundations')" data-cat-btn="foundations" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-700 text-ma-slate-700 dark:text-slate-300 hover:border-ma-red-600 transition">Fondations (6)</button>
+        <button type="button" onclick="selectCategoryFilter('actions')" data-cat-btn="actions" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-700 text-ma-slate-700 dark:text-slate-300 hover:border-ma-green-700 transition">Actions (5)</button>
+        <button type="button" onclick="selectCategoryFilter('forms')" data-cat-btn="forms" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-700 text-ma-slate-700 dark:text-slate-300 hover:border-ma-ocean-700 transition">Formulaires (11)</button>
+        <button type="button" onclick="selectCategoryFilter('content')" data-cat-btn="content" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-700 text-ma-slate-700 dark:text-slate-300 hover:border-ma-gold-500 transition">Contenu (10)</button>
+        <button type="button" onclick="selectCategoryFilter('status')" data-cat-btn="status" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-700 text-ma-slate-700 dark:text-slate-300 hover:border-ma-red-600 transition">Statut & retours (6)</button>
+        <button type="button" onclick="selectCategoryFilter('navigation')" data-cat-btn="navigation" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-700 text-ma-slate-700 dark:text-slate-300 hover:border-ma-green-700 transition">Navigation (8)</button>
+        <button type="button" onclick="selectCategoryFilter('crosscutting')" data-cat-btn="crosscutting" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-700 text-ma-slate-700 dark:text-slate-300 hover:border-ma-ocean-700 transition">Transverses (4)</button>
+        <button type="button" onclick="selectCategoryFilter('layout')" data-cat-btn="layout" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-700 text-ma-slate-700 dark:text-slate-300 hover:border-ma-gold-500 transition">Mise en page (13)</button>
+      </div>
+
+      <!-- État vide si aucun résultat -->
+      <div id="empty-search-state" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+        <div class="w-12 h-12 mx-auto rounded-full bg-ma-slate-100 dark:bg-slate-800 flex items-center justify-center text-ma-slate-500">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h2 class="text-lg font-bold text-ma-slate-900 dark:text-white">Aucun composant ne correspond à votre recherche</h2>
+        <p class="text-xs text-ma-slate-500 dark:text-slate-400">Essayez un autre mot-clé ou réinitialisez les filtres de catégorie.</p>
+        <button type="button" onclick="resetAllFilters()" class="px-4 py-2 rounded-lg bg-ma-ocean-700 text-white text-xs font-bold">Réinitialiser les filtres</button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CATÉGORIE 01 : FONDATIONS & DESIGN TOKENS (4)                       -->
+      <!-- =================================================================== -->
+      <section id="cat-foundations" data-cat-section="foundations" class="ds-category-section space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-red-600">01 · Fondations & jetons de design</span>
+            <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Fondations & jetons CSS</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-slate-500 dark:text-slate-400" dir="rtl">الأساسيات ورموز التصميم · 6 عناصر</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- 1.1 Colors -->
+          <a id="comp-colors" href="ui-kit_components_details.html#comp-colors" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="foundations" data-keywords="1.1 colors couleurs palette tokens">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+                <img src="assets/img/svg/1.1.comp-colors.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">1.1</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الألوان والرموز</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Couleurs et jetons de couleur</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Palette institutionnelle souveraine (Rouge, Vert, Or, Océan) et tokens Light/Dark WCAG AA/AAA.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les tokens</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 1.2 Typography -->
+          <a id="comp-typography" href="ui-kit_components_details.html#comp-typography" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="foundations" data-keywords="1.2 typography typographie arabe tifinagh">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/1.2.comp-typography.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">1.2</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الطباعة والخطوط</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Typographie et jetons typographiques</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Échelle typographique trilingue constitutionnelle (Plus Jakarta Sans, Cairo, Noto Sans Tifinagh).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir l'échelle</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 1.3 Spacing, Radius & Shadows -->
+          <a id="comp-layout-tokens" href="ui-kit_components_details.html#comp-layout-tokens" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="foundations" data-keywords="1.3 spacing radius shadows espacement rayons ombres">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/1.3.comp-layout-tokens.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">1.3</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">المسافات والحواف</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Espacement, rayons et ombres</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Échelle d'espacement 8pt, rayons de bordure normalisés et niveaux d'élévation des surfaces.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les tokens</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 1.4 Grille 12 colonnes -->
+          <a id="comp-grid-system" href="ui-kit_components_details.html#comp-grid-system" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="foundations" data-keywords="1.4 grid grille 12 colonnes responsive">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/1.4.comp-grid-system.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">1.4</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">شبكة 12 عموداً</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Grille responsive à 12 colonnes</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Système de grille modulaire adaptative sur 12 colonnes pour structurer les écrans.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir la grille</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+          <!-- 1.5 Bilinguisme et RTL -->
+          <a id="comp-bilingual-rtl" href="ui-kit_components_details.html#comp-bilingual-rtl" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="foundations" data-keywords="1.5 bilinguisme bilingualisme rtl ltr arabe français">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/1.5.comp-bilingual-rtl.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">1.5</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">ثنائية اللغة وRTL</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Bilinguisme et RTL</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Adaptation miroir des interfaces (LTR/RTL), propriétés logiques CSS (start/end) et parité AR/FR/AMZ.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les règles RTL</span><span class="ico ico-arrow-right w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true"></span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 1.6 Jetons de design -->
+          <a id="comp-design-tokens" href="ui-kit_components_details.html#comp-design-tokens" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="foundations" data-keywords="1.6 jetons de design variables css propriétés sémantiques light dark">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/1.6.comp-design-tokens.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">1.6</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">رموز التصميم</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Jetons de design</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Variables CSS sémantiques et adaptatives (couleurs, surfaces, rayons, typographie) pour Light/Dark.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variables</span><span class="ico ico-arrow-right w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true"></span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CATÉGORIE 02 : ACTIONS (5)                                          -->
+      <!-- =================================================================== -->
+      <section id="cat-actions" data-cat-section="actions" class="ds-category-section space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-green-700 dark:text-emerald-400">02 · Actions</span>
+            <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Actions & Déclencheurs</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-slate-500 dark:text-slate-400" dir="rtl">الإجراءات والأزرار · 5 عناصر</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- 2.1 Button -->
+          <a id="comp-button" href="ui-kit_components_details.html#comp-button" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="actions" data-keywords="2.1 button bouton primaire secondaire outline">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/2.1.comp-button.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">2.1</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الأزرار</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Bouton</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Déclenche une action ou valide une étape. Décliné en variantes souveraines et 4 états UI.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir la matrice d'états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 2.2 Button group -->
+          <a id="comp-button-group" href="ui-kit_components_details.html#comp-button-group" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="actions" data-keywords="2.2 button group groupe boutons">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/2.2.comp-button-group.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">2.2</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">مجموعة الأزرار</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Groupe de boutons</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Regroupe des actions liées dans une barre unifiée (validation, brouillon, impression).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 2.3 Link -->
+          <a id="comp-link" href="ui-kit_components_details.html#comp-link" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="actions" data-keywords="2.3 link lien externe hover">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/2.3.comp-link.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">2.3</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الروابط</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Lien</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Liens textuels internes et externes avec icône directionnelle et soulignement au survol.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 2.4 Back to top -->
+          <a id="comp-back-to-top" href="ui-kit_components_details.html#comp-back-to-top" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="actions" data-keywords="2.4 back to top retour haut">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/2.4.comp-back-to-top.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">2.4</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">العودة للأعلى</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Retour en haut</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Bouton de remontée rapide vers le sommet des pages longues, fixe ou intégré.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 2.5 Segmented control -->
+          <a id="comp-segmented" href="ui-kit_components_details.html#comp-segmented" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="actions" data-keywords="2.5 segmented control particulier entreprise mre">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/2.5.comp-segmented.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">2.5</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">التحكم المقسّم</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Contrôle segmenté</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Sélecteur exclusif de profils ou de vues (Particulier / Entreprise / MRE) en segments ou pastilles.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CATÉGORIE 03 : FORMULAIRES (11)                                     -->
+      <!-- =================================================================== -->
+      <section id="cat-forms" data-cat-section="forms" class="ds-category-section space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-ocean-700 dark:text-sky-400">03 · Formulaires</span>
+            <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Formulaires Administratifs</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-slate-500 dark:text-slate-400" dir="rtl">النماذج الإدارية · 11 عنصراً</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- 3.1 Text input -->
+          <a id="comp-text-input" href="ui-kit_components_details.html#comp-text-input" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.1 text input champ saisie cnie tel email textarea">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.1.comp-text-input.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.1</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">حقل الإدخال</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Champ de saisie</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Champs CNIE, téléphone, e-mail et zone de texte sur 6 états (Default à Disabled).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les 6 états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.2 Select / dropdown -->
+          <a id="comp-select" href="ui-kit_components_details.html#comp-select" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.2 select dropdown liste deroulante regions">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.2.comp-select.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.2</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">القائمة المنسدلة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Liste déroulante</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Liste déroulante structurée (ex. 12 Régions du Maroc) avec états d'interaction.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.3 Checkbox -->
+          <a id="comp-checkbox" href="ui-kit_components_details.html#comp-checkbox" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.3 checkbox case a cocher">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.3.comp-checkbox.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.3</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">مربع الاختيار</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Case à cocher</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Sélection multiple ou consentement CNDP / attestation Loi 55-19 en 4 états.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir la matrice</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.4 Radio & Rich Radio -->
+          <a id="comp-radio" href="ui-kit_components_details.html#comp-radio" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.4 radio button rich radio carte illustration">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.4.comp-radio.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.4</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">زر الاختيار</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Bouton radio et radio enrichi</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Choix unique classique ou cartes illustrées (e-Document CEV, Barid Al-Maghrib, Guichet).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.5 Toggle -->
+          <a id="comp-toggle" href="ui-kit_components_details.html#comp-toggle" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.5 toggle interrupteur switch">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.5.comp-toggle.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.5</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">مفتاح التبديل</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Interrupteur</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Interrupteur binaire d'activation instantanée (notifications SMS, suivi temps réel).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les 4 états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.6 File upload -->
+          <a id="comp-file-upload" href="ui-kit_components_details.html#comp-file-upload" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.6 file upload depot fichier pdf loi 55-19">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.6.comp-file-upload.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.6</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">رفع الملفات</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Téléversement de fichier</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Zone de glisser-déposer de pièces justificatives avec validation de format et état d'erreur.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.7 Search bar -->
+          <a id="comp-search-bar" href="ui-kit_components_details.html#comp-search-bar" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.7 search bar barre recherche auto-completion">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.7.comp-search-bar.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.7</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">شريط البحث</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Barre de recherche</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Champ de recherche administrative avec suggestions d'auto-complétion et bouton d'action.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.8 Password -->
+          <a id="comp-password" href="ui-kit_components_details.html#comp-password" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.8 password mot de passe securite">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.8.comp-password.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.8</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">كلمة المرور</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Mot de passe</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Champ mot de passe avec bouton d'affichage masqué/clair et indicateur de robustesse.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.9 Date picker -->
+          <a id="comp-date-picker" href="ui-kit_components_details.html#comp-date-picker" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.9 date picker calendrier rendez-vous periode">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.9.comp-date-picker.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.9</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">منتقي التاريخ</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Sélecteur de date / Calendrier</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Sélection d'une date unique (naissance, rendez-vous) ou d'une plage Du/Au.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.10 OTP -->
+          <a id="comp-otp" href="ui-kit_components_details.html#comp-otp" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.10 otp code verification mfa loi 43-20">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.10.comp-otp.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.10</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">رمز التحقق OTP</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Code de vérification (OTP)</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Saisie à 6 chiffres pour MFA et signature électronique (Loi 43-20), avec états erreur et chargement.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les 5 états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3.11 Range slider -->
+          <a id="comp-range-slider" href="ui-kit_components_details.html#comp-range-slider" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="forms" data-keywords="3.11 range slider curseur min max">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/3.11.comp-range-slider.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">3.11</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">شريط التمرير</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Curseur de plage</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Curseur simple ou double curseur min–max pour filtrer des montants ou valeurs numériques.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CATÉGORIE 04 : CONTENU (10)                                         -->
+      <!-- =================================================================== -->
+      <section id="cat-content" data-cat-section="content" class="ds-category-section space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-gold-700 dark:text-amber-400">04 · Contenu</span>
+            <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Contenu Éditorial & Métier</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-slate-500 dark:text-slate-400" dir="rtl">المحتوى التحريري والمهني · 10 عناصر</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- 4.1 Card -->
+          <a id="comp-card" href="ui-kit_components_details.html#comp-card" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.1 card carte teleservice watiqa">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.1.comp-card.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.1</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">البطاقة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Carte</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Carte de téléservice ou d'article avec badge, résumé, visuel optionnel et états d'élévation.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4.2 Tile -->
+          <a id="comp-tile" href="ui-kit_components_details.html#comp-tile" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.2 tile tuile acces rapide">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.2.comp-tile.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.2</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">البلاطات</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Tuile</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Tuiles compactes d'accès rapide aux grandes thématiques citoyennes et entreprises.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4.3 Table -->
+          <a id="comp-table" href="ui-kit_components_details.html#comp-table" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.3 table tableau donnees export csv">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.3.comp-table.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.3</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الجدول</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Tableau</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Tableau de registres administratifs avec filtre par statut, pagination et export CSV.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le tableau</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4.4 File download -->
+          <a id="comp-file-download" href="ui-kit_components_details.html#comp-file-download" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.4 file download telechargement pdf">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.4.comp-file-download.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.4</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">تحميل الملفات</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Téléchargement de fichier</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Carte de téléchargement de formulaires et guides officiels avec format, poids et langue.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4.5 Encadré -->
+          <a id="comp-callout" href="ui-kit_components_details.html#comp-callout" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.5 callout mise en avant encadre">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.5.comp-callout.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.5</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">إبراز المعلومة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Encadré</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Encadré éditorial de mise en avant d'une règle ou d'un principe administratif clé.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4.6 Mise en exergue -->
+          <a id="comp-highlight" href="ui-kit_components_details.html#comp-highlight" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.6 highlight mise en exergue">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.6.comp-highlight.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.6</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">تظليل النص</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Mise en exergue</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Mise en exergue typographique avec filet latéral or royal pour les délais légaux et articles.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4.7 Citation -->
+          <a id="comp-quote" href="ui-kit_components_details.html#comp-quote" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.7 quote citation officielle">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.7.comp-quote.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.7</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">اقتباس رسمي</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Citation</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Bloc de citation institutionnelle avec attribution sourcée et prise en charge RTL/LTR.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4.8 Media -->
+          <a id="comp-media" href="ui-kit_components_details.html#comp-media" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.8 media image video lecteur 16:9">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.8.comp-media.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.8</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الوسائط</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Média</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Conteneur image éditoriale et lecteur vidéo 16:9 avec sous-titrage multilingue.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4.9 Transcription accessible -->
+          <a id="comp-transcription" href="ui-kit_components_details.html#comp-transcription" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.9 transcription textuelle accessible wcag">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.9.comp-transcription.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.9</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">النص الميسّر</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Transcription accessible</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Bloc dépliable de transcription textuelle conforme WCAG 2.1 AA avec synthèse vocale.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4.10 Pictogram / Icon -->
+          <a id="comp-pictogram" href="ui-kit_components_details.html#comp-pictogram" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="content" data-keywords="4.10 pictogram icon icone sectoriel">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/4.10.comp-pictogram.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">4.10</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الرموز التوضيحية</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Pictogramme / icône</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Bibliothèque de pictogrammes sectoriels (Institutions, Justice, Santé, Éducation, MRE).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les icônes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CATÉGORIE 05 : STATUT & RETOUR D'INFORMATION (6)                    -->
+      <!-- =================================================================== -->
+      <section id="cat-status" data-cat-section="status" class="ds-category-section space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-red-600">05 · Statut & retours</span>
+            <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Statut & Retour d'Information</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-slate-500 dark:text-slate-400" dir="rtl">الحالة والتغذية الراجعة · 6 عناصر</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- 5.1 Alert -->
+          <a id="comp-alert" href="ui-kit_components_details.html#comp-alert" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="status" data-keywords="5.1 alert alerte contextuelle info succes erreur">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/5.1.comp-alert.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">5.1</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">التنبيهات</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Alerte</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Messages contextuels sémantiques (Information, Succès, Attention, Erreur critique).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les 4 variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 5.2 Bandeau d'avis important -->
+          <a id="comp-notice-banner" href="ui-kit_components_details.html#comp-notice-banner" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="status" data-keywords="5.2 important notice banner bandeau alerte globale">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/5.2.comp-notice-banner.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">5.2</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">إشعار عام</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Bandeau d'avis important</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Bandeau d'annonce globale fermable pour les campagnes nationales ou avis urgents.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 5.3 Badge -->
+          <a id="comp-badge" href="ui-kit_components_details.html#comp-badge" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="status" data-keywords="5.3 badge statut dossier">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/5.3.comp-badge.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">5.3</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الشارة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Badge</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Indicateurs visuels d'avancement d'un dossier (Brouillon, Soumis, En cours, Validé, Rejeté).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les 9 états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 5.4 Tag -->
+          <a id="comp-tag" href="ui-kit_components_details.html#comp-tag" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="status" data-keywords="5.4 tag etiquette filtrable">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/5.4.comp-tag.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">5.4</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الوسوم</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Étiquette</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Étiquettes supprimables et filtrables pour catégoriser les démarches ou filtres actifs.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 5.5 Info-bulle -->
+          <a id="comp-tooltip" href="ui-kit_components_details.html#comp-tooltip" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="status" data-keywords="5.5 tooltip info-bulle">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/5.5.comp-tooltip.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">5.5</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الشرح العائم</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Info-bulle</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Info-bulle contextuelle à fort contraste précisant un terme technique (ICE, CNIE, CEV).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 5.6 Stepper -->
+          <a id="comp-stepper" href="ui-kit_components_details.html#comp-stepper" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="status" data-keywords="5.6 stepper indicateur etapes">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/5.6.comp-stepper.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600">5.6</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">مؤشّر الخطوات</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Indicateur d'étapes</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Indicateur de progression multi-étapes (Complétée, Active, Survol, À venir) en cartes ou cercles.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CATÉGORIE 06 : NAVIGATION (8)                                       -->
+      <!-- =================================================================== -->
+      <section id="cat-navigation" data-cat-section="navigation" class="ds-category-section space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-green-700 dark:text-emerald-400">06 · Navigation</span>
+            <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Navigation & Architecture</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-slate-500 dark:text-slate-400" dir="rtl">التنقل والبنية · 8 عناصر</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- 6.1 Breadcrumb -->
+          <a id="comp-breadcrumb" href="ui-kit_components_details.html#comp-breadcrumb" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="navigation" data-keywords="6.1 breadcrumb fil ariane">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/6.1.comp-breadcrumb.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">6.1</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">مسار التنقل</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Fil d'Ariane</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Fil d'Ariane indiquant l'emplacement hiérarchique de la page courante dans le portail.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+ 
+          <!-- 6.2 Tabs -->
+          <a id="comp-tabs" href="ui-kit_components_details.html#comp-tabs" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="navigation" data-keywords="6.2 tabs onglets active hover">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/6.2.comp-tabs.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">6.2</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">التبويبات</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Onglets</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Onglets de navigation locale (Océan, Rouge, Vert) avec états Active, Hover et Default.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 6.3 Accordion -->
+          <a id="comp-accordion" href="ui-kit_components_details.html#comp-accordion" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="navigation" data-keywords="6.3 accordion accordeon faq">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/6.3.comp-accordion.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">6.3</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الأكورديون</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Accordéon</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Panneaux dépliables verticalement pour structurer l'information dense et les questions-réponses.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 6.4 Pagination -->
+          <a id="comp-pagination" href="ui-kit_components_details.html#comp-pagination" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="navigation" data-keywords="6.4 pagination pages">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/6.4.comp-pagination.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">6.4</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الترقيم</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Pagination</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Contrôle de navigation multi-pages (actif, survol, défaut, désactivé) pour tableaux et listes.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les états</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 6.5 Skip links -->
+          <a id="comp-skip-links" href="ui-kit_components_details.html#comp-skip-links" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="navigation" data-keywords="6.5 skip links evitement accessibilite">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/6.5.comp-skip-links.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">6.5</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">روابط التخطي</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Liens d'évitement</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Liens d'évitement accessibles au clavier (contenu principal, menu, recherche).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 6.6 Language selector -->
+          <a id="comp-lang-selector" href="ui-kit_components_details.html#comp-lang-selector" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="navigation" data-keywords="6.6 language selector langue trilingue ar fr amz">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/6.6.comp-lang-selector.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">6.6</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">محدّد اللغة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Sélecteur de langue</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Sélecteur trilingue officiel (Français · العربية · ⵜⴰⵎⴰⵣⵉⵖⵜ) avec bascule LTR/RTL.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 6.7 Menu latéral -->
+          <a id="comp-side-menu" href="ui-kit_components_details.html#comp-side-menu" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="navigation" data-keywords="6.7 side menu menu lateral">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/6.7.comp-side-menu.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">6.7</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">القائمة الجانبية</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Menu latéral</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Menu latéral de section avec repère actif, survol et hiérarchie institutionnelle.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 6.8 Table of contents -->
+          <a id="comp-toc" href="ui-kit_components_details.html#comp-toc" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="navigation" data-keywords="6.8 table of contents sommaire">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/6.8.comp-toc.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">6.8</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">جدول المحتويات</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Table des matières</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Sommaire ancré à la page facilitant la navigation rapide dans les documents longs.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CATÉGORIE 07 : ÉLÉMENTS TRANSVERSES (4)                             -->
+      <!-- =================================================================== -->
+      <section id="cat-crosscutting" data-cat-section="crosscutting" class="ds-category-section space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-ocean-700 dark:text-sky-400">07 · Éléments Transverses</span>
+            <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Éléments Transverses & Conformité</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-slate-500 dark:text-slate-400" dir="rtl">العناصر المشتركة · 4 عناصر</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- 7.1 Modale -->
+          <a id="comp-modal" href="ui-kit_components_details.html#comp-modal" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="crosscutting" data-keywords="7.1 modal modale confirmation">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/7.1.comp-modal.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">7.1</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">النافذة المنبثقة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Modale</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Boîte de dialogue de confirmation ou signature électronique (Loi 43-20 / Loi 55-19).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 7.2 Display settings -->
+          <a id="comp-display-settings" href="ui-kit_components_details.html#comp-display-settings" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="crosscutting" data-keywords="7.2 display settings affichage clair sombre contraste">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/7.2.comp-display-settings.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">7.2</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">إعدادات العرض</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Paramètres d'affichage</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Sélecteur de thème Clair / Sombre et mode contraste renforcé pour l'accessibilité.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 7.3 Cookie consent -->
+          <a id="comp-cookie" href="ui-kit_components_details.html#comp-cookie" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="crosscutting" data-keywords="7.3 cookie consent cndp loi 09-08">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/7.3.comp-cookie.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">7.3</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">ملفات الارتباط</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Consentement aux cookies</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Gestionnaire de consentement CNDP conforme à la Loi 09-08 (Accepter, Refuser, Personnaliser).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 7.4 Partage -->
+          <a id="comp-share" href="ui-kit_components_details.html#comp-share" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="crosscutting" data-keywords="7.4 share partage officiel">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/7.4.comp-share.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-ocean-50 dark:bg-sky-950 text-ma-ocean-700 dark:text-sky-300">7.4</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">المشاركة الرسمية</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Partage</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Barre de partage officielle (copie de lien, courriel, impression et réseaux sociaux).</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CATÉGORIE 08 : BLOCS LAYOUT (13)                                    -->
+      <!-- =================================================================== -->
+      <section id="cat-layout" data-cat-section="layout" class="ds-category-section space-y-5 pb-10">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-gold-700 dark:text-amber-400">08 · Mise en page</span>
+            <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Blocs de mise en page & gabarits</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-slate-500 dark:text-slate-400" dir="rtl">كتل التخطيط · 13 عنصراً</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- 8.1 Header -->
+          <a id="comp-header" href="ui-kit_components_details.html#comp-header" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.1 header en-tete bandeau">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.1.comp-header.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.1</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">رأس الصفحة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">En-tête</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Bandeau souverain supérieur avec flash d'actualité, sélecteur de langue et outils d'accessibilité.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.2 Brand block -->
+          <a id="comp-brand" href="ui-kit_components_details.html#comp-brand" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.2 brand block logo identite">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.2.comp-brand.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.2</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">كتلة الهوية</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Bloc de marque / logo</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Bloc d'identité officiel associant emblème national, intitulé bilingue et recherche globale.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le bloc</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.3 Main nav & Mega-menu -->
+          <a id="comp-mega-menu" href="ui-kit_components_details.html#comp-mega-menu" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.3 main nav mega-menu navigation">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.3.comp-mega-menu.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.3</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">القائمة الفائقة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Navigation principale et méga-menu</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Barre de navigation principale et panneau méga-menu thématique en 3 colonnes.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir le composant</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.4 Footer -->
+          <a id="comp-footer" href="ui-kit_components_details.html#comp-footer" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.4 footer pied de page">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.4.comp-footer.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.4</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">تذييل الصفحة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Pied de page</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Pied de page institutionnel 4 colonnes (logo, contact, menu, liens utiles) et copyright.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.5 Bannière d'accueil -->
+          <a id="comp-layout-home" href="ui-kit_components_details.html#comp-layout-home" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.5 banniere accueil hero">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.5.comp-layout-home.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.5</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">لافتة الرئيسية</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Bannière d'accueil</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Section Hero pleine largeur ou split texte/visuel pour accueillir les usagers du portail.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les variantes</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.6 Services -->
+          <a id="comp-layout-services" href="ui-kit_components_details.html#comp-layout-services" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.6 services demarches grille">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.6.comp-layout-services.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.6</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الخدمات</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Services</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Grille de tuiles ou liste avec pictogrammes pour exposer les services administratifs.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les gabarits</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.7 Actualités -->
+          <a id="comp-layout-news" href="ui-kit_components_details.html#comp-layout-news" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.7 actualites news a la une">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.7.comp-layout-news.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.7</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الأخبار</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Actualités</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Actualité à la une + liste, grille de cartes et liste d'actualités avec vignette.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les gabarits</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.8 Articles -->
+          <a id="comp-layout-articles" href="ui-kit_components_details.html#comp-layout-articles" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.8 articles editorial publication">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.8.comp-layout-articles.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.8</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">المقالات</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Articles</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Mises en page éditoriales : paragraphes, image à droite/gauche et visuel pleine largeur.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les gabarits</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.9 Sliders & carrousel -->
+          <a id="comp-layout-sliders" href="ui-kit_components_details.html#comp-layout-sliders" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.9 sliders carrousel diapositives">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.9.comp-layout-sliders.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.9</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">السلايدر والكراسيل</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Diaporamas et carrousel</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Diaporama plein écran, carrousel de cartes multi-vues et galerie avec miniatures.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les gabarits</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.10 Chiffres clés -->
+          <a id="comp-layout-stats" href="ui-kit_components_details.html#comp-layout-stats" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.10 chiffres cles statistiques kpi">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.10.comp-layout-stats.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.10</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الأرقام الرئيسية</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Chiffres clés</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Bandeau de statistiques et grille de cartes d'indicateurs de performance publique.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les gabarits</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.11 FAQ -->
+          <a id="comp-layout-faq" href="ui-kit_components_details.html#comp-layout-faq" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.11 faq questions reponses categories">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.11.comp-layout-faq.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.11</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الأسئلة الشائعة</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">FAQ</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Foire aux questions en accordéon simple ou filtrée par catégories thématiques.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les gabarits</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.12 Documents -->
+          <a id="comp-layout-documents" href="ui-kit_components_details.html#comp-layout-documents" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.12 documents publications telechargement filtres">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.12.comp-layout-documents.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.12</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">الوثائق</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Documents</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Bibliothèque de publications filtrables et listes de téléchargements officiels.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les gabarits</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8.13 Contact -->
+          <a id="comp-layout-contact" href="ui-kit_components_details.html#comp-layout-contact" class="ds-card group rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-200 hover:border-ma-ocean-700 dark:hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 flex flex-col gov-focus" data-category="layout" data-keywords="8.13 contact coordonnees carte localisation">
+            <div class="h-52 bg-ma-slate-100/70 dark:bg-slate-800/80 border-b border-ma-slate-200 dark:border-slate-700/80 flex items-center justify-center group-hover:bg-ma-ocean-surface/60 dark:group-hover:bg-slate-800 transition-colors">
+              <img src="assets/img/svg/8.13.comp-layout-contact.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-auto max-w-none" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300">8.13</span>
+                  <span class="text-[11px] font-arabic text-ma-slate-400">معلومات الاتصال</span>
+                </div>
+                <h3 class="text-base font-bold text-ma-slate-900 dark:text-white group-hover:text-ma-ocean-700 dark:group-hover:text-sky-400 transition">Contact</h3>
+                <p class="text-xs text-ma-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">Blocs coordonnées, carte de localisation et grille d'implantations régionales.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ma-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-ma-ocean-700 dark:text-sky-400">
+                <span>Voir les gabarits</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS INTERACTIFS                                                   -->
+  <!-- ===================================================================== -->
+  <script src="assets/js/ui-kit-list.js"></script>
+    <!-- Pied de page (composant 8.4 · Pied de page du kit) -->
+  <footer class="overflow-hidden bg-ma-green-800 text-xs text-white">
+      <div class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-7 p-6 sm:grid-cols-2 lg:grid-cols-12 lg:p-7">
+        <!-- 1 · Logo & présentation -->
+        <div class="lg:col-span-4"> 
+          <div class="mb-4 text-white"> 
+            <a href="#" class="flex items-center gap-2 group gov-focus rounded-lg">
+            <div>
+              <img src="assets/img/logo-carte.svg" class="block w-12 rounded-lg" alt="">
+            </div>
+            <div class="min-w-0 max-w-[132px] lg:max-w-[180px] xl:max-w-none">
+              <div class="flex items-center gap-2">
+                <span class="block truncate font-bold text-base sm:text-sm tracking-tight">Design system des services publics marocains</span>
+              </div>
+              <p class="text-lg hidden lg:block" style="letter-spacing: 2px;"> نظام تصميم الخدمات العمومية المغربية </p>
+            </div>
+          </a>
+          </div>
+          <p class="leading-relaxed text-white">Lorem ipsum dolor sit amet, consectetur adipiscing elit, et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat adipiscing et dolore magna aliqua.  </p> 
+        </div>
+        <!-- 2 · Support technique -->
+        <div class="lg:col-span-3">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Contactez-nous  </h5>
+          <ul class="space-y-3">
+            <li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-white"></i><a href="#" onclick="return false" class="hover:text-white">24 Avenue de Lorem ipsum, Imm. 2511 Appt 1, Hay Riad 10000 Rabat - MAROC</a></li>
+            <li class="flex gap-2.5"><i data-lucide="mail" class="h-4 w-4 shrink-0 text-white"></i><a href="mailto:support@domaine.gov.ma" class="hover:text-white">support@domaine.gov.ma</a></li>
+            <li class="flex gap-2.5"><i data-lucide="phone" class="h-4 w-4 shrink-0 text-white"></i><a href="tel:+212537000000" class="hover:text-white">+212 (0) 5 37 00 00 00</a></li>
+          </ul>
+          <div class="mt-5 flex flex-wrap items-center gap-2"> 
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Facebook" aria-label="Facebook"><span class="ico ico-facebook h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="X (Twitter)" aria-label="X (Twitter)"><span class="ico ico-x h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Instagram" aria-label="Instagram"><span class="ico ico-instagram h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="LinkedIn" aria-label="LinkedIn"><span class="ico ico-linkedin h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="YouTube" aria-label="YouTube"><span class="ico ico-youtube h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="TikTok" aria-label="TikTok"><span class="ico ico-tiktok h-3.5 w-3.5" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <!-- 3 · Menu principal -->
+        <div class="lg:col-span-2">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Menu principal</h5>
+          <ul class="space-y-2.5"> 
+            <li><a href="#" onclick="return false" class="hover:text-white">Prise en main</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Fondamentaux</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Composants</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Modèles</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Accessibilité</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Ressources</a></li> 
+          </ul>
+        </div>
+        <!-- 4 · Liens utiles -->
+        <div class="lg:col-span-3">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Liens utiles</h5>
+          <ul class="space-y-2.5">
+            <li><a href="https://www.alhalalmadania.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de l'État civil <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.cnie.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">CNIE - Carte Nationale d'Identité <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.passeport.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de passeport biométrique <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.idarati.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Guide des procédures administratives <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.chikaya.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail national des réclamations <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.maroc.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail National du Maroc <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- Barre de copyright + retour en haut -->
+      <div class="bg-ma-green-900">
+        <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ma-green-800 px-6 py-3 text-[11px] text-white lg:px-7">
+          <p>©2027 Royaume de MAROC - Tous droits réservés à l'Agence de Développement du Digital</p>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <a href="#" onclick="return false" class="hover:text-white">À propos</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Conditions d'utilisation</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Mentions légales</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">FAQ</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Contactez-nous</a>
+            <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="ms-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Retour en haut" aria-label="Retour en haut de page"><i data-lucide="arrow-up" class="h-3.5 w-3.5"></i></button>
+          </div>
+        </div>
+      </div>
+  </footer>
+<script src="assets/js/nav-mega.js"></script>
+</body>
+</html>

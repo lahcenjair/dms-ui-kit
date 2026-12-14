@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessibilité - Design System des services publics marocains</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Latin), Cairo & Noto Kufi Arabic (Arabe), Noto Sans Tifinagh (Amazigh), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=JetBrains+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Tifinagh&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body class="min-h-screen flex flex-col bg-ma-slate-50 dark:bg-slate-950 text-ma-slate-800 dark:text-slate-100 antialiased">
+  <!-- Bandeau Souverain d'État -->
+   <div class="bg-[var(--ma-green-hover)] text-white text-xs py-1.5 border-b border-ma-gold-500/40">
+      <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1" id="alert-ticker" dir="ltr">
+          <i data-lucide="info" class="w-4 h-4 text-ma-gold-300 shrink-0" aria-hidden="true"></i>
+          <div class="h-4 overflow-hidden flex-1 min-w-0" id="alert-window" role="status" aria-live="polite">
+            <div id="alert-rotator">
+              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap">
+                <span class="text-ma-gold-300">Vigilance météorologique :</span>
+                <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+              </div>
+              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+                <span class="text-ma-gold-300">Actualité :</span>
+                <span class="font-normal"> Calendrier électoral et modalités de vote disponibles.</span>
+              </div>
+              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+                <span class="text-ma-gold-300">Démarches en ligne :</span>
+                <span class="font-normal"> Idarati.ma disponible 24h/24 pour vos démarches.</span>
+              </div>
+              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+                <span class="text-ma-gold-300">Santé publique :</span>
+                <span class="font-normal"> Campagne de vaccination ouverte dans tout le Royaume.</span>
+              </div>
+              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+                <span class="text-ma-gold-300">Info trafic :</span>
+                <span class="font-normal"> Travaux sur l'autoroute A3 — circulation alternée.</span>
+              </div>
+              <!-- Doublon du 1er message : glisse jusqu'au bout puis repart de 0 sans transition (boucle invisible) -->
+              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+                <span class="text-ma-gold-300">Vigilance météorologique :</span>
+                <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center h-8 bg-white/10 rounded-md p-0.5 border border-white/25" role="group" aria-label="Sélecteur de langue">
+            <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold bg-white text-ma-green-800 transition" aria-pressed="true">Français</button>
+            <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-arabic transition" aria-pressed="false">العربية</button>
+            <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-tifinagh transition" aria-pressed="false">ⵜⴰⵎⴰⵣⵉⵖⵜ</button>
+          </div>
+          <button onclick="toggleDarkMode()" id="header-theme-btn" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Paramètres d'affichage : Clair / Sombre" title="Paramètres d'affichage : Clair / Sombre">
+            <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4"></i>
+            <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-ma-gold-300 hidden"></i>
+            <span id="theme-label" class="sr-only">Mode Sombre</span>
+          </button>
+          <button onclick="toggleHighContrast()" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Outils d'accessibilité" title="Outils d'accessibilité">
+            <i data-lucide="accessibility" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <button class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Menu utilisateur" title="Menu utilisateur">
+            <i data-lucide="user-round" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-ma-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+      <!-- Barre principale du Design System -->
+      <div class="max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex justify-between items-center gap-4">
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-ma-slate-600 dark:text-slate-300 hover:bg-ma-slate-100 dark:hover:bg-slate-800 gov-focus" aria-label="Ouvrir le menu" aria-controls="primary-navigation" aria-expanded="false">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <a href="#" class="flex items-center gap-2 group gov-focus rounded-lg my-5">
+            <div>
+              <img src="assets/img/logo-carte.svg" class="block w-12 rounded-lg" alt="">
+            </div>
+            <div class="shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="block whitespace-nowrap font-bold text-ma-slate-900 dark:text-white text-base sm:text-sm tracking-tight">Design system des services publics marocains</span>
+              </div>
+              <p class="text-[1.16rem] text-ma-slate-500 dark:text-slate-400 lg:block">نظام تصميم الخدمات العمومية المغربية</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Barre de recherche globale de composants -->
+        <div class="hidden md:flex flex-1 min-w-0 items-center">
+          <div class="w-full flex items-center gap-2 px-3 py-1.5 bg-ma-slate-50 dark:bg-slate-800 border border-ma-slate-300 dark:border-slate-700 rounded-lg focus-within:bg-white dark:focus-within:bg-slate-800 focus-within:border-ma-green-700 focus-within:ring-2 focus-within:ring-ma-green-700/20 transition">
+            <i data-lucide="search" class="w-4 h-4 text-ma-slate-400 shrink-0"></i>
+            <input
+              type="text"
+              id="component-search"
+              oninput="filterComponents(this.value)"
+              placeholder="Recherche"
+              class="flex-1 min-w-0 py-1 text-sm bg-transparent text-ma-slate-900 dark:text-white outline-none"
+            />
+          
+          </div>
+        </div>
+        <div class="portal-brand-logo hidden sm:flex shrink-0 items-center">
+        <img src="assets/img/banniere-logo.svg" class="h-16 brand-logo-light" alt="Logo du portail">
+        <img src="assets/img/banniere-logo-sombre.svg" class="h-16 brand-logo-dark" alt="" aria-hidden="true">
+        </div>
+
+      </div>  
+      <!-- Menu principal -->
+      <nav id="primary-navigation" class="hidden lg:block bg-ma-slate-50 dark:bg-slate-800 border-b border-ma-slate-200 dark:border-slate-700 shadow-sm max-h-[calc(100vh-4rem)] overflow-y-auto lg:max-h-none lg:overflow-visible" aria-label="Menu principal">
+  <div class="relative max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col items-stretch gap-0 lg:flex-row lg:flex-wrap lg:items-center lg:gap-1">
+
+    <!-- Accueil -->
+    <a href="index.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Accueil</a>
+
+    <!-- Navigation simple : une entrée par page, sans sous-menu -->
+    <a href="getting-started.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Prise en main</a>
+    <a href="fundamentals.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Fondamentaux</a>
+    <a href="components.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Composants</a>
+    <a href="page-templates.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Modèles</a>
+    <a href="accessibility.html" aria-current="page" class="relative top-[2px] w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-red-700 dark:text-red-400 bg-ma-red-surface dark:bg-red-950 border-b-[3px] border-ma-red-hover transition gov-focus">Accessibilité</a>
+    <a href="resources.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Ressources</a>
+    <a href="about.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">À propos</a>
+
+  </div>
+</nav>
+    </header>
+  <main id="main-content" class="flex-1" aria-label="Contenu principal"></main>
+  <!-- Pied de page (composant 8.4 · Pied de page du kit) -->
+  <footer class="overflow-hidden bg-ma-green-800 text-xs text-white">
+      <div class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-7 p-6 sm:grid-cols-2 lg:grid-cols-12 lg:p-7">
+        <!-- 1 · Logo & présentation -->
+        <div class="lg:col-span-4"> 
+          <div class="mb-4 text-white"> 
+            <a href="#" class="flex items-center gap-2 group gov-focus rounded-lg">
+            <div>
+              <img src="assets/img/logo-carte.svg" class="block w-12 rounded-lg" alt="">
+            </div>
+            <div class="min-w-0 max-w-[132px] lg:max-w-[180px] xl:max-w-none">
+              <div class="flex items-center gap-2">
+                <span class="block truncate font-bold text-base sm:text-sm tracking-tight">Design system des services publics marocains</span>
+              </div>
+              <p class="text-lg hidden lg:block" style="letter-spacing: 2px;"> نظام تصميم الخدمات العمومية المغربية </p>
+            </div>
+          </a>
+          </div>
+          <p class="leading-relaxed text-white">Lorem ipsum dolor sit amet, consectetur adipiscing elit, et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat adipiscing et dolore magna aliqua.  </p> 
+        </div>
+        <!-- 2 · Support technique -->
+        <div class="lg:col-span-3">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Contactez-nous  </h5>
+          <ul class="space-y-3">
+            <li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-white"></i><a href="#" onclick="return false" class="hover:text-white">24 Avenue de Lorem ipsum, Imm. 2511 Appt 1, Hay Riad 10000 Rabat - MAROC</a></li>
+            <li class="flex gap-2.5"><i data-lucide="mail" class="h-4 w-4 shrink-0 text-white"></i><a href="mailto:support@domaine.gov.ma" class="hover:text-white">support@domaine.gov.ma</a></li>
+            <li class="flex gap-2.5"><i data-lucide="phone" class="h-4 w-4 shrink-0 text-white"></i><a href="tel:+212537000000" class="hover:text-white">+212 (0) 5 37 00 00 00</a></li>
+          </ul>
+          <div class="mt-5 flex flex-wrap items-center gap-2"> 
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Facebook" aria-label="Facebook"><span class="ico ico-facebook h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="X (Twitter)" aria-label="X (Twitter)"><span class="ico ico-x h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Instagram" aria-label="Instagram"><span class="ico ico-instagram h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="LinkedIn" aria-label="LinkedIn"><span class="ico ico-linkedin h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="YouTube" aria-label="YouTube"><span class="ico ico-youtube h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="TikTok" aria-label="TikTok"><span class="ico ico-tiktok h-3.5 w-3.5" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <!-- 3 · Menu principal -->
+        <div class="lg:col-span-2">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Menu principal</h5>
+          <ul class="space-y-2.5"> 
+            <li><a href="#" onclick="return false" class="hover:text-white">Prise en main</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Fondamentaux</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Composants</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Modèles</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Accessibilité</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Ressources</a></li> 
+          </ul>
+        </div>
+        <!-- 4 · Liens utiles -->
+        <div class="lg:col-span-3">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Liens utiles</h5>
+          <ul class="space-y-2.5">
+            <li><a href="https://www.alhalalmadania.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de l'État civil <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.cnie.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">CNIE - Carte Nationale d'Identité <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.passeport.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de passeport biométrique <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.idarati.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Guide des procédures administratives <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.chikaya.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail national des réclamations <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.maroc.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail National du Maroc <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- Barre de copyright + retour en haut -->
+      <div class="bg-ma-green-900">
+        <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ma-green-800 px-6 py-3 text-[11px] text-white lg:px-7">
+          <p>©2027 Royaume de MAROC - Tous droits réservés à l'Agence de Développement du Digital</p>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <a href="#" onclick="return false" class="hover:text-white">À propos</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Conditions d'utilisation</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Mentions légales</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">FAQ</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Contactez-nous</a>
+            <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="ms-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Retour en haut" aria-label="Retour en haut de page"><i data-lucide="arrow-up" class="h-3.5 w-3.5"></i></button>
+          </div>
+        </div>
+      </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

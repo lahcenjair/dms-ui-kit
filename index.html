@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System — 60+ Composants UI</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+  <!-- Google Fonts: Plus Jakarta Sans (Latin), Cairo & Noto Kufi Arabic (Arabe), Noto Sans Tifinagh (Amazigh), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=JetBrains+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Tifinagh&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#070b09] dark:text-white antialiased transition-colors duration-300 selection:bg-[#004D28]/25">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Bandeau Souverain d'État -->
+  <div class="bg-[var(--ma-green-hover)] text-white text-xs py-1.5 border-b border-ma-gold-500/40">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1" id="alert-ticker" dir="ltr">
+        <i data-lucide="info" class="w-4 h-4 text-ma-gold-300 shrink-0" aria-hidden="true"></i>
+        <div class="h-4 overflow-hidden flex-1 min-w-0" id="alert-window" role="status" aria-live="polite">
+          <div id="alert-rotator">
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap">
+              <span class="text-ma-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Actualité :</span>
+              <span class="font-normal"> Calendrier électoral et modalités de vote disponibles.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Démarches en ligne :</span>
+              <span class="font-normal"> Idarati.ma disponible 24h/24 pour vos démarches.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Santé publique :</span>
+              <span class="font-normal"> Campagne de vaccination ouverte dans tout le Royaume.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Info trafic :</span>
+              <span class="font-normal"> Travaux sur l'autoroute A3 — circulation alternée.</span>
+            </div>
+            <!-- Doublon du 1er message : glisse jusqu'au bout puis repart de 0 sans transition (boucle invisible) -->
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center h-8 bg-white/10 rounded-md p-0.5 border border-white/25" role="group" aria-label="Sélecteur de langue">
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold bg-white text-ma-green-800 transition" aria-pressed="true">Français</button>
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-arabic transition" aria-pressed="false">العربية</button>
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-tifinagh transition" aria-pressed="false">ⵜⴰⵎⴰⵣⵉⵖⵜ</button>
+        </div>
+        <button onclick="toggleDarkMode()" id="header-theme-btn" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Paramètres d'affichage : Clair / Sombre" title="Paramètres d'affichage : Clair / Sombre">
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 hidden"></i>
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-ma-gold-300"></i>
+          <span id="theme-label" class="sr-only">Mode Clair</span>
+        </button>
+        <button onclick="toggleHighContrast()" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Outils d'accessibilité" title="Outils d'accessibilité">
+          <i data-lucide="accessibility" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Menu utilisateur" title="Menu utilisateur">
+          <i data-lucide="user-round" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenu principal -->
+  <main class="relative overflow-x-clip">
+
+    <!-- Halo lumineux vert #004D28 -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-24 left-1/4 h-[520px] w-[760px] rounded-full bg-[#004D28]/15 dark:bg-[#004D28]/40 blur-[140px]"
+    ></div>
+
+    <!-- Section Hero + Showcase 6 rangées × 10 vignettes -->
+    <section id="showcase-section" class="relative pb-5">
+
+      <!-- 1. Bloc texte aligné à gauche (premier plan, z-10) -->
+      <div class="relative z-10 mx-auto max-w-[1200px] px-6 pt-24 sm:pt-10 pb-10">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3"> 
+        <img src="assets/img/logo-carte.svg" class="block w-16 h-auto max-w-full sm:w-24 lg:w-[135px]" style="border-radius: 10%;" alt="">
+            <img src="assets/img/banniere-logo.svg" class="block h-[62px] w-auto max-w-full sm:h-[93px] lg:h-[130px] justify-self-end" alt=""> 
+       </div>
+            <div class="w-full [container-type:inline-size] mt-5">
+            
+            <!-- Titre Français -->
+            <h2 lang="fr" class="m-0 whitespace-nowrap leading-[1.1] text-[4.6cqi]">Design system des services publics marocains
+            </h2>
+
+            <!-- Titre Arabe -->
+            <h2 lang="ar" dir="rtl" class="m-0 whitespace-nowrap leading-[1.1] text-[6.15cqi]">نظام تصميم الخدمات العمومية المغربية
+          </h2>
+
+          </div>
+
+        <p class="mt-5 max-w-xl text-base sm:text-xl leading-relaxed">
+        Une bibliothèque unifiée de fondations visuelles, de composants UI et de modèles prêts pour la production, conçue pour créer des services publics numériques cohérents, accessibles et intuitifs.  
+        </p>
+
+        <p class="mt-5 max-w-xl text-base sm:text-xl leading-relaxed">
+          Multilingue, elle prend en charge le français, l’anglais, l’arabe et l’amazighe, tout en proposant un langage de conception commun et des ressources réutilisables pour harmoniser les expériences numériques des administrations marocaines.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#rubriques"
+            class="inline-flex items-center gap-2 rounded-full bg-[#004D28] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#004D28]/30 hover:bg-[#006635] transition"
+          >
+            Explorer la documentation
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Bloc des 6 rangées de vignettes (taille réduite ~70%, scale 70%->100% au scroll) -->
+      <div
+        id="tilt-perspective"
+        class="relative z-0 w-full"
+        style="perspective: 1400px;"
+      >
+        <div
+          id="tilt-stage"
+          class="flex flex-col gap-3 sm:gap-3.5 will-change-transform"
+          style="transform-style: preserve-3d; transform-origin: top center;"
+        >
+          <!-- RANGÉE 1 : glisse vers la DROITE -->
+          <div id="row-1" class="flex w-max gap-3 sm:gap-3.5 will-change-transform"></div>
+
+          <!-- RANGÉE 2 : glisse vers la GAUCHE -->
+          <div id="row-2" class="flex w-max gap-3 sm:gap-3.5 will-change-transform"></div>
+
+          <!-- RANGÉE 3 : glisse vers la DROITE -->
+          <div id="row-3" class="flex w-max gap-3 sm:gap-3.5 will-change-transform"></div>
+
+          <!-- RANGÉE 4 : glisse vers la GAUCHE -->
+          <div id="row-4" class="flex w-max gap-3 sm:gap-3.5 will-change-transform"></div>
+
+          <!-- RANGÉE 5 : glisse vers la DROITE -->
+          <div id="row-5" class="flex w-max gap-3 sm:gap-3.5 will-change-transform"></div>
+
+          <!-- RANGÉE 6 : glisse vers la GAUCHE -->
+          <div id="row-6" class="flex w-max gap-3 sm:gap-3.5 will-change-transform"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 3. Section des 8 rubriques cliquables avec grandes icônes Lucide --> 
+    
+<section id="rubriques" class="w-full border-y border-slate-300/70 bg-slate-200/70 dark:border-white/10 dark:bg-slate-900">
+      <div class="mx-auto max-w-[1600px] p-6 sm:p-8 lg:p-10">
+  <div class="mb-10">
+    <span class="inline-block rounded-full bg-[#004D28]/10 px-3 py-1 text-xs font-semibold text-[#004D28] dark:bg-[#004D28]/45 dark:text-emerald-300">
+      Parcourir les rubriques
+    </span>
+    <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Explorer la documentation</h2>
+    <p class="mt-2 text-slate-600 dark:text-slate-400">
+      Explorez l’ensemble des ressources du Design System et accédez facilement aux guides de conception, aux fondations graphiques, aux composants d’interface et aux modèles prêts à l’emploi. Retrouvez toutes les références et bonnes pratiques nécessaires pour concevoir et développer des services publics numériques cohérents, accessibles et harmonisés.
+    </p>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <!-- 01. Prise en main -->
+    <a href="getting-started.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#004D28]/45 hover:shadow-[0_20px_45px_-20px_rgba(0,77,40,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004D28]/40 dark:border-white/10 dark:bg-slate-800 dark:hover:border-emerald-400/40 dark:hover:shadow-[0_20px_45px_-20px_rgba(16,185,129,0.35)]">
+      <span aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#004D28] to-transparent opacity-70 transition duration-300 group-hover:opacity-100 dark:via-emerald-400"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#004D28]/10 blur-2xl opacity-0 transition duration-500 group-hover:opacity-100 dark:bg-emerald-400/10"></span>
+
+      <div class="relative flex items-center justify-center h-32 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 p-3 transition duration-300 group-hover:bg-[#ECFDF5]/60 dark:border-white/10 dark:bg-slate-900/70 dark:group-hover:bg-slate-900">
+        <img src="assets/img/schema-prise-en-main.svg" class="h-full w-full max-w-[230px]" aria-hidden="true" alt="">
+      </div>
+
+      <h3 class="relative mt-5 text-base font-bold tracking-tight text-slate-900 dark:text-white">Prise en main</h3>
+      <p class="relative mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Installation rapide, configuration Tailwind et premiers pas.</p>
+
+      <ul class="relative mt-3.5 flex flex-wrap gap-1.5">
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Installation</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Tailwind</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Premiers pas</li>
+      </ul>
+
+      <div class="relative mt-auto flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-4 dark:border-white/10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition duration-300 group-hover:text-[#004D28] dark:text-slate-500 dark:group-hover:text-emerald-400">Découvrir</span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition duration-300 group-hover:translate-x-0.5 group-hover:border-[#004D28] group-hover:bg-[#004D28] group-hover:text-white dark:border-white/15 dark:text-slate-400 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-400 dark:group-hover:text-slate-950">
+          <span class="ico ico-arrow-up-right h-3.5 w-3.5" aria-hidden="true"></span>
+        </span>
+      </div>
+    </a>
+
+    <!-- 02. Fondamentaux -->
+    <a href="fundamentals.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#004D28]/45 hover:shadow-[0_20px_45px_-20px_rgba(0,77,40,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004D28]/40 dark:border-white/10 dark:bg-slate-800 dark:hover:border-emerald-400/40 dark:hover:shadow-[0_20px_45px_-20px_rgba(16,185,129,0.35)]">
+      <span aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#004D28] to-transparent opacity-70 transition duration-300 group-hover:opacity-100 dark:via-emerald-400"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#004D28]/10 blur-2xl opacity-0 transition duration-500 group-hover:opacity-100 dark:bg-emerald-400/10"></span>
+
+      <div class="relative flex items-center justify-center h-32 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 p-3 transition duration-300 group-hover:bg-[#FDF2F2]/60 dark:border-white/10 dark:bg-slate-900/70 dark:group-hover:bg-slate-900">
+        <img src="assets/img/schema-fondamentaux.svg" class="h-full w-full max-w-[230px]" aria-hidden="true" alt="">
+      </div>
+
+      <h3 class="relative mt-5 text-base font-bold tracking-tight text-slate-900 dark:text-white">Fondamentaux</h3>
+      <p class="relative mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Couleurs, typographie, grilles, élévations et design tokens.</p>
+
+      <ul class="relative mt-3.5 flex flex-wrap gap-1.5">
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Couleurs</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Typographie</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Grille</li>
+      </ul>
+
+      <div class="relative mt-auto flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-4 dark:border-white/10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition duration-300 group-hover:text-[#004D28] dark:text-slate-500 dark:group-hover:text-emerald-400">Découvrir</span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition duration-300 group-hover:translate-x-0.5 group-hover:border-[#004D28] group-hover:bg-[#004D28] group-hover:text-white dark:border-white/15 dark:text-slate-400 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-400 dark:group-hover:text-slate-950">
+          <span class="ico ico-arrow-up-right h-3.5 w-3.5" aria-hidden="true"></span>
+        </span>
+      </div>
+    </a>
+
+    <!-- 03. Composants -->
+    <a href="components.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#004D28]/45 hover:shadow-[0_20px_45px_-20px_rgba(0,77,40,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004D28]/40 dark:border-white/10 dark:bg-slate-800 dark:hover:border-emerald-400/40 dark:hover:shadow-[0_20px_45px_-20px_rgba(16,185,129,0.35)]">
+      <span aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#004D28] to-transparent opacity-70 transition duration-300 group-hover:opacity-100 dark:via-emerald-400"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#004D28]/10 blur-2xl opacity-0 transition duration-500 group-hover:opacity-100 dark:bg-emerald-400/10"></span>
+
+      <div class="relative flex items-center justify-center h-32 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 p-3 transition duration-300 group-hover:bg-[#EFF6FF]/60 dark:border-white/10 dark:bg-slate-900/70 dark:group-hover:bg-slate-900">
+        <img src="assets/img/schema-composants.svg" class="h-full w-full max-w-[230px]" aria-hidden="true" alt="">
+      </div>
+
+      <h3 class="relative mt-5 text-base font-bold tracking-tight text-slate-900 dark:text-white">Composants</h3>
+      <p class="relative mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Boutons, formulaires, modales, tableaux et états interactifs.</p>
+
+      <ul class="relative mt-3.5 flex flex-wrap gap-1.5">
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">63 composants</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">8 rubriques</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">États</li>
+      </ul>
+
+      <div class="relative mt-auto flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-4 dark:border-white/10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition duration-300 group-hover:text-[#004D28] dark:text-slate-500 dark:group-hover:text-emerald-400">Découvrir</span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition duration-300 group-hover:translate-x-0.5 group-hover:border-[#004D28] group-hover:bg-[#004D28] group-hover:text-white dark:border-white/15 dark:text-slate-400 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-400 dark:group-hover:text-slate-950">
+          <span class="ico ico-arrow-up-right h-3.5 w-3.5" aria-hidden="true"></span>
+        </span>
+      </div>
+    </a>
+
+    <!-- 04. Modèles -->
+    <a href="page-templates.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#004D28]/45 hover:shadow-[0_20px_45px_-20px_rgba(0,77,40,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004D28]/40 dark:border-white/10 dark:bg-slate-800 dark:hover:border-emerald-400/40 dark:hover:shadow-[0_20px_45px_-20px_rgba(16,185,129,0.35)]">
+      <span aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#004D28] to-transparent opacity-70 transition duration-300 group-hover:opacity-100 dark:via-emerald-400"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#004D28]/10 blur-2xl opacity-0 transition duration-500 group-hover:opacity-100 dark:bg-emerald-400/10"></span>
+
+      <div class="relative flex items-center justify-center h-32 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 p-3 transition duration-300 group-hover:bg-[#FBF8F1]/80 dark:border-white/10 dark:bg-slate-900/70 dark:group-hover:bg-slate-900">
+        <img src="assets/img/schema-modeles.svg" class="h-full w-full max-w-[230px]" aria-hidden="true" alt="">
+      </div>
+
+      <h3 class="relative mt-5 text-base font-bold tracking-tight text-slate-900 dark:text-white">Modèles</h3>
+      <p class="relative mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Gabarits de pages complets, dashboards et flux réutilisables.</p>
+
+      <ul class="relative mt-3.5 flex flex-wrap gap-1.5">
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Pages</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Dashboards</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Flux</li>
+      </ul>
+
+      <div class="relative mt-auto flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-4 dark:border-white/10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition duration-300 group-hover:text-[#004D28] dark:text-slate-500 dark:group-hover:text-emerald-400">Découvrir</span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition duration-300 group-hover:translate-x-0.5 group-hover:border-[#004D28] group-hover:bg-[#004D28] group-hover:text-white dark:border-white/15 dark:text-slate-400 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-400 dark:group-hover:text-slate-950">
+          <span class="ico ico-arrow-up-right h-3.5 w-3.5" aria-hidden="true"></span>
+        </span>
+      </div>
+    </a>
+
+    <!-- 05. Accessibilité -->
+    <a href="accessibility.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#004D28]/45 hover:shadow-[0_20px_45px_-20px_rgba(0,77,40,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004D28]/40 dark:border-white/10 dark:bg-slate-800 dark:hover:border-emerald-400/40 dark:hover:shadow-[0_20px_45px_-20px_rgba(16,185,129,0.35)]">
+      <span aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#004D28] to-transparent opacity-70 transition duration-300 group-hover:opacity-100 dark:via-emerald-400"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#004D28]/10 blur-2xl opacity-0 transition duration-500 group-hover:opacity-100 dark:bg-emerald-400/10"></span>
+
+      <div class="relative flex items-center justify-center h-32 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 p-3 transition duration-300 group-hover:bg-[#ECFDF5]/60 dark:border-white/10 dark:bg-slate-900/70 dark:group-hover:bg-slate-900">
+        <img src="assets/img/schema-accessibilite.svg" class="h-full w-full max-w-[230px]" aria-hidden="true" alt="">
+      </div>
+
+      <h3 class="relative mt-5 text-base font-bold tracking-tight text-slate-900 dark:text-white">Accessibilité</h3>
+      <p class="relative mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Contrastes WCAG, navigation clavier et attributs ARIA.</p>
+
+      <ul class="relative mt-3.5 flex flex-wrap gap-1.5">
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">WCAG</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Clavier</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">ARIA</li>
+      </ul>
+
+      <div class="relative mt-auto flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-4 dark:border-white/10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition duration-300 group-hover:text-[#004D28] dark:text-slate-500 dark:group-hover:text-emerald-400">Découvrir</span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition duration-300 group-hover:translate-x-0.5 group-hover:border-[#004D28] group-hover:bg-[#004D28] group-hover:text-white dark:border-white/15 dark:text-slate-400 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-400 dark:group-hover:text-slate-950">
+          <span class="ico ico-arrow-up-right h-3.5 w-3.5" aria-hidden="true"></span>
+        </span>
+      </div>
+    </a>
+
+    <!-- 06. Ressources -->
+    <a href="resources.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#004D28]/45 hover:shadow-[0_20px_45px_-20px_rgba(0,77,40,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004D28]/40 dark:border-white/10 dark:bg-slate-800 dark:hover:border-emerald-400/40 dark:hover:shadow-[0_20px_45px_-20px_rgba(16,185,129,0.35)]">
+      <span aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#004D28] to-transparent opacity-70 transition duration-300 group-hover:opacity-100 dark:via-emerald-400"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#004D28]/10 blur-2xl opacity-0 transition duration-500 group-hover:opacity-100 dark:bg-emerald-400/10"></span>
+
+      <div class="relative flex items-center justify-center h-32 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 p-3 transition duration-300 group-hover:bg-[#EFF6FF]/60 dark:border-white/10 dark:bg-slate-900/70 dark:group-hover:bg-slate-900">
+        <img src="assets/img/schema-ressources.svg" class="h-full w-full max-w-[230px]" aria-hidden="true" alt="">
+      </div>
+
+      <h3 class="relative mt-5 text-base font-bold tracking-tight text-slate-900 dark:text-white">Ressources</h3>
+      <p class="relative mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Kits Figma, icônes, guides éditoriaux et changelog.</p>
+
+      <ul class="relative mt-3.5 flex flex-wrap gap-1.5">
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Figma</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Icônes</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Changelog</li>
+      </ul>
+
+      <div class="relative mt-auto flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-4 dark:border-white/10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition duration-300 group-hover:text-[#004D28] dark:text-slate-500 dark:group-hover:text-emerald-400">Découvrir</span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition duration-300 group-hover:translate-x-0.5 group-hover:border-[#004D28] group-hover:bg-[#004D28] group-hover:text-white dark:border-white/15 dark:text-slate-400 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-400 dark:group-hover:text-slate-950">
+          <span class="ico ico-arrow-up-right h-3.5 w-3.5" aria-hidden="true"></span>
+        </span>
+      </div>
+    </a>
+
+    <!-- 07. À propos -->
+    <a href="about.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#004D28]/45 hover:shadow-[0_20px_45px_-20px_rgba(0,77,40,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004D28]/40 dark:border-white/10 dark:bg-slate-800 dark:hover:border-emerald-400/40 dark:hover:shadow-[0_20px_45px_-20px_rgba(16,185,129,0.35)]">
+      <span aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#004D28] to-transparent opacity-70 transition duration-300 group-hover:opacity-100 dark:via-emerald-400"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#004D28]/10 blur-2xl opacity-0 transition duration-500 group-hover:opacity-100 dark:bg-emerald-400/10"></span>
+
+      <div class="relative flex items-center justify-center h-32 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 p-3 transition duration-300 group-hover:bg-[#FBF8F1]/80 dark:border-white/10 dark:bg-slate-900/70 dark:group-hover:bg-slate-900">
+        <img src="assets/img/schema-a-propos.svg" class="h-full w-full max-w-[230px]" aria-hidden="true" alt="">
+      </div>
+
+      <h3 class="relative mt-5 text-base font-bold tracking-tight text-slate-900 dark:text-white">À propos</h3>
+      <p class="relative mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Vision produit, gouvernance et principes de conception.</p>
+
+      <ul class="relative mt-3.5 flex flex-wrap gap-1.5">
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Vision</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Gouvernance</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Principes</li>
+      </ul>
+
+      <div class="relative mt-auto flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-4 dark:border-white/10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition duration-300 group-hover:text-[#004D28] dark:text-slate-500 dark:group-hover:text-emerald-400">Découvrir</span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition duration-300 group-hover:translate-x-0.5 group-hover:border-[#004D28] group-hover:bg-[#004D28] group-hover:text-white dark:border-white/15 dark:text-slate-400 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-400 dark:group-hover:text-slate-950">
+          <span class="ico ico-arrow-up-right h-3.5 w-3.5" aria-hidden="true"></span>
+        </span>
+      </div>
+    </a>
+
+    <!-- 08. Contact -->
+    <a href="contact.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#004D28]/45 hover:shadow-[0_20px_45px_-20px_rgba(0,77,40,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004D28]/40 dark:border-white/10 dark:bg-slate-800 dark:hover:border-emerald-400/40 dark:hover:shadow-[0_20px_45px_-20px_rgba(16,185,129,0.35)]">
+      <span aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#004D28] to-transparent opacity-70 transition duration-300 group-hover:opacity-100 dark:via-emerald-400"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#004D28]/10 blur-2xl opacity-0 transition duration-500 group-hover:opacity-100 dark:bg-emerald-400/10"></span>
+
+      <div class="relative flex items-center justify-center h-32 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 p-3 transition duration-300 group-hover:bg-[#EFF6FF]/60 dark:border-white/10 dark:bg-slate-900/70 dark:group-hover:bg-slate-900">
+        <img src="assets/img/schema-contact.svg" class="h-full w-full max-w-[230px]" aria-hidden="true" alt="">
+      </div>
+
+      <h3 class="relative mt-5 text-base font-bold tracking-tight text-slate-900 dark:text-white">Contact</h3>
+      <p class="relative mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Contribuer au système, poser une question ou signaler un bug.</p>
+
+      <ul class="relative mt-3.5 flex flex-wrap gap-1.5">
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Contribution</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Questions</li>
+        <li class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">Bugs</li>
+      </ul>
+
+      <div class="relative mt-auto flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-4 dark:border-white/10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition duration-300 group-hover:text-[#004D28] dark:text-slate-500 dark:group-hover:text-emerald-400">Découvrir</span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition duration-300 group-hover:translate-x-0.5 group-hover:border-[#004D28] group-hover:bg-[#004D28] group-hover:text-white dark:border-white/15 dark:text-slate-400 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-400 dark:group-hover:text-slate-950">
+          <span class="ico ico-arrow-up-right h-3.5 w-3.5" aria-hidden="true"></span>
+        </span>
+      </div>
+    </a>
+  </div>
+ </div>
+</section>
+     
+
+  </main>
+
+  <!-- Pied de page (composant 8.4 · Pied de page du kit) -->
+  <footer class="overflow-hidden bg-ma-green-800 text-xs text-white">
+      <div class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-7 p-6 sm:grid-cols-2 lg:grid-cols-12 lg:p-7">
+        <!-- 1 · Logo & présentation -->
+        <div class="lg:col-span-4"> 
+          <div class="mb-4 text-white"> 
+            <a href="#" class="flex items-center gap-2 group gov-focus rounded-lg">
+            <div>
+              <img src="assets/img/logo-carte.svg" class="block w-12 rounded-lg" alt="">
+            </div>
+            <div class="min-w-0 max-w-[132px] lg:max-w-[180px] xl:max-w-none">
+              <div class="flex items-center gap-2">
+                <span class="block truncate font-bold text-base sm:text-sm tracking-tight">Design system des services publics marocains</span>
+              </div>
+              <p class="text-lg hidden lg:block" style="letter-spacing: 2px;"> نظام تصميم الخدمات العمومية المغربية </p>
+            </div>
+          </a>
+          </div>
+          <p class="leading-relaxed text-white">Lorem ipsum dolor sit amet, consectetur adipiscing elit, et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat adipiscing et dolore magna aliqua.  </p> 
+        </div>
+        <!-- 2 · Support technique -->
+        <div class="lg:col-span-3">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Contactez-nous  </h5>
+          <ul class="space-y-3">
+            <li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-white"></i><a href="#" onclick="return false" class="hover:text-white">24 Avenue de Lorem ipsum, Imm. 2511 Appt 1, Hay Riad 10000 Rabat - MAROC</a></li>
+            <li class="flex gap-2.5"><i data-lucide="mail" class="h-4 w-4 shrink-0 text-white"></i><a href="mailto:support@domaine.gov.ma" class="hover:text-white">support@domaine.gov.ma</a></li>
+            <li class="flex gap-2.5"><i data-lucide="phone" class="h-4 w-4 shrink-0 text-white"></i><a href="tel:+212537000000" class="hover:text-white">+212 (0) 5 37 00 00 00</a></li>
+          </ul>
+          <div class="mt-5 flex flex-wrap items-center gap-2"> 
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Facebook" aria-label="Facebook"><span class="ico ico-facebook h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="X (Twitter)" aria-label="X (Twitter)"><span class="ico ico-x h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Instagram" aria-label="Instagram"><span class="ico ico-instagram h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="LinkedIn" aria-label="LinkedIn"><span class="ico ico-linkedin h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="YouTube" aria-label="YouTube"><span class="ico ico-youtube h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="TikTok" aria-label="TikTok"><span class="ico ico-tiktok h-3.5 w-3.5" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <!-- 3 · Menu principal -->
+        <div class="lg:col-span-2">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Menu principal</h5>
+          <ul class="space-y-2.5"> 
+            <li><a href="#" onclick="return false" class="hover:text-white">Prise en main</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Fondamentaux</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Composants</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Modèles</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Accessibilité</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Ressources</a></li> 
+          </ul>
+        </div>
+        <!-- 4 · Liens utiles -->
+        <div class="lg:col-span-3">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Liens utiles</h5>
+          <ul class="space-y-2.5">
+            <li><a href="https://www.alhalalmadania.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de l'État civil <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.cnie.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">CNIE - Carte Nationale d'Identité <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.passeport.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de passeport biométrique <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.idarati.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Guide des procédures administratives <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.chikaya.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail national des réclamations <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.maroc.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail National du Maroc <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- Barre de copyright + retour en haut -->
+      <div class="bg-ma-green-900">
+        <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ma-green-800 px-6 py-3 text-[11px] text-white lg:px-7">
+          <p>©2027 Royaume de MAROC - Tous droits réservés à l'Agence de Développement du Digital</p>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <a href="#" onclick="return false" class="hover:text-white">À propos</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Conditions d'utilisation</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Mentions légales</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">FAQ</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Contactez-nous</a>
+            <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="ms-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Retour en haut" aria-label="Retour en haut de page"><i data-lucide="arrow-up" class="h-3.5 w-3.5"></i></button>
+          </div>
+        </div>
+      </div>
+  </footer>
+
+  <script src="assets/js/index.js"></script>
+</body>
+</html>

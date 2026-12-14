@@ -1,0 +1,88 @@
+:root {
+  --ma-red-primary: #C1272D;
+  --ma-red-hover: #9F1D22;
+  --ma-red-surface: #FDF2F2;
+  --ma-green-sovereign: #006233;
+  --ma-green-hover: #004D28;
+  --ma-green-surface: #ECFDF5;
+  --ma-gold-royal: #C5A059;
+  --ma-gold-dark: #82642D;
+  --ma-gold-surface: #FBF8F1;
+  --ma-ocean-atlantic: #0F4C81;
+  --ma-ocean-hover: #0B3A63;
+  --ma-ocean-surface: #EFF6FF;
+
+  --ma-bg-page: #F8FAFC;
+  --ma-bg-surface: #FFFFFF;
+  --ma-bg-subtle: #F1F5F9;
+  --ma-text-primary: #0F172A;
+  --ma-text-secondary: #475569;
+  --ma-border-default: #CBD5E1;
+  --ma-focus-ring: #C5A059;
+
+  --ma-font-latin: "Plus Jakarta Sans", sans-serif;
+  --ma-font-arabic: "Cairo", "Noto Kufi Arabic", sans-serif;
+  --ma-font-tifinagh: "Noto Sans Tifinagh", sans-serif;
+  --ma-font-mono: "JetBrains Mono", monospace;
+}
+
+html.dark {
+  --ma-bg-page: #020617;
+  --ma-bg-surface: #0F172A;
+  --ma-bg-subtle: #1E293B;
+  --ma-text-primary: #F8FAFC;
+  --ma-text-secondary: #94A3B8;
+  --ma-border-default: #334155;
+}
+
+
+[dir="rtl"] body {
+  font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+}
+
+:where([lang="ar"], [dir="rtl"]) {
+  font-family: var(--ma-font-arabic);
+}
+
+html.high-contrast body {
+  filter: contrast(1.12);
+}
+
+.gov-focus:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px var(--focus-glow, rgba(197, 160, 89, 0.45)) !important;
+  transition: box-shadow 0.15s ease;
+}
+
+
+/* Accordéon du menu latéral */
+#sidebar nav { overflow-x: hidden; }
+.ds-acc-panel[hidden] { display: none !important; }
+.ds-acc-panel { animation: ds-acc-in 0.18s ease both; }
+@keyframes ds-acc-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.ds-acc-head .ds-acc-chevron { transition: transform 0.2s ease; }
+.ds-acc-head[aria-expanded="true"] .ds-acc-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .ds-acc-panel { animation: none; } }
+
+.ds-nav-active,
+a.ds-nav-active:hover { background: var(--ma-ocean-surface); font-weight: 600; }
+.dark .ds-nav-active,
+.dark a.ds-nav-active:hover { background: var(--ma-ocean-hover); }
+.ds-acc-head[aria-expanded="true"],
+.ds-acc-head.ds-nav-parent { background: rgba(100, 116, 139, 0.10); }
+.dark .ds-acc-head[aria-expanded="true"],
+.dark .ds-acc-head.ds-nav-parent { background: rgba(148, 163, 184, 0.14); }
+
+/* Flash d'actualité du bandeau */
+#alert-window { overflow: hidden; }
+#alert-rotator { transition: transform 0.7s ease-in-out; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { #alert-rotator { transition: none; } }
+
+/* Surlignage cible au scroll depuis le menu */
+.ds-card { scroll-margin-top: 155px; }
+.ds-card-highlight {
+  box-shadow: 0 0 0 3px rgba(0, 98, 51, 0.35), 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+  border-color: #006233 !important;
+}
+
+.lucide { stroke-width: 2px; }

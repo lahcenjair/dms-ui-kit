@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130">
+                <!-- Carte LTR (gauche) -->
+                <rect x="18" y="18" width="98" height="94" rx="8" fill="#FFFFFF" stroke="#0F4C81" stroke-width="1.5"></rect>
+                <rect x="26" y="26" width="42" height="13" rx="6.5" fill="#EFF6FF"></rect>
+                <text x="47" y="35.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#0F4C81">FR · LTR</text>
+                <rect x="26" y="47" width="76" height="5" rx="2.5" fill="#0F172A"></rect>
+                <rect x="26" y="57" width="64" height="4" rx="2" fill="#64748B"></rect>
+                <rect x="26" y="66" width="54" height="4" rx="2" fill="#94A3B8"></rect>
+                <rect x="26" y="82" width="52" height="18" rx="5" fill="#0F4C81"></rect>
+                <path d="M48 91h12m-4-3l4 3-4 3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                <!-- Flèche miroir centre -->
+                <circle cx="130" cy="65" r="10" fill="#FBF8F1" stroke="#C5A059" stroke-width="1.5"></circle>
+                <path d="M125 62h10l-3-3m3 9h-10l3 3" stroke="#82642D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                <!-- Carte RTL (droite) -->
+                <rect x="144" y="18" width="98" height="94" rx="8" fill="#FFFFFF" stroke="#006233" stroke-width="1.5"></rect>
+                <rect x="192" y="26" width="42" height="13" rx="6.5" fill="#ECFDF5"></rect>
+                <text x="213" y="35.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#006233">AR · RTL</text>
+                <rect x="158" y="47" width="76" height="5" rx="2.5" fill="#0F172A"></rect>
+                <rect x="170" y="57" width="64" height="4" rx="2" fill="#64748B"></rect>
+                <rect x="180" y="66" width="54" height="4" rx="2" fill="#94A3B8"></rect>
+                <rect x="182" y="82" width="52" height="18" rx="5" fill="#006233"></rect>
+                <path d="M214 91h-12m4-3l-4 3 4 3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+            </svg>

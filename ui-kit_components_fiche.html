@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche composant — Bouton (2.1) | DSM v2.1 · Système de Design Officiel e-Gov Maroc</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Latin), Cairo & Noto Kufi Arabic (Arabe), Noto Sans Tifinagh (Amazigh), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=JetBrains+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Tifinagh&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body class="bg-ma-slate-50 dark:bg-slate-950 text-ma-slate-800 dark:text-slate-100 antialiased selection:bg-ma-green-700 selection:text-white transition-colors duration-200">
+
+  <!-- Liens d'évitement accessibilité -->
+  <div class="sr-only focus-within:not-sr-only focus-within:fixed focus-within:top-2 focus-within:start-2 focus-within:z-50 focus-within:flex focus-within:gap-2 focus-within:bg-ma-slate-900 focus-within:p-2 focus-within:rounded-lg">
+    <a href="#main-content" class="px-3 py-1.5 bg-ma-gold-500 text-ma-slate-900 font-bold text-xs rounded">Aller au contenu principal</a>
+    <a href="#fiche-toc" class="px-3 py-1.5 bg-white text-ma-slate-900 font-bold text-xs rounded">Aller au sommaire de la fiche</a>
+    <a href="#component-search" class="px-3 py-1.5 bg-white text-ma-slate-900 font-bold text-xs rounded">Aller à la recherche</a>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Bouton flottant Retour en haut de page -->
+  <button id="floating-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-4 end-4 z-40 hidden items-center p-2.5 rounded-full bg-ma-slate-900 dark:bg-ma-ocean-700 text-white text-xs font-bold shadow-lg border border-ma-gold-500/40 hover:scale-105 transition gov-focus justify-center" aria-label="Retour en haut de page">
+    <i data-lucide="arrow-up" class="w-4 h-4 text-ma-gold-300"></i>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BANDEAU SOUVERAIN + HEADER OFFICIEL                                -->
+  <!-- ===================================================================== -->
+  <div class="bg-[var(--ma-green-hover)] text-white text-xs py-1.5 border-b border-ma-gold-500/40">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1" id="alert-ticker" dir="ltr">
+        <i data-lucide="info" class="w-4 h-4 text-ma-gold-300 shrink-0" aria-hidden="true"></i>
+        <div class="h-4 overflow-hidden flex-1 min-w-0" id="alert-window" role="status" aria-live="polite">
+          <div id="alert-rotator">
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap">
+              <span class="text-ma-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Actualité :</span>
+              <span class="font-normal"> Calendrier électoral et modalités de vote disponibles.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Démarches en ligne :</span>
+              <span class="font-normal"> Idarati.ma disponible 24h/24 pour vos démarches.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Santé publique :</span>
+              <span class="font-normal"> Campagne de vaccination ouverte dans tout le Royaume.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Info trafic :</span>
+              <span class="font-normal"> Travaux sur l'autoroute A3 — circulation alternée.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleDarkMode()" id="header-theme-btn" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Paramètres d'affichage : Clair / Sombre" title="Paramètres d'affichage : Clair / Sombre">
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4"></i>
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-ma-gold-300 hidden"></i>
+          <span id="theme-label" class="sr-only">Mode Sombre</span>
+        </button>
+        <button onclick="toggleHighContrast()" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Outils d'accessibilité" title="Outils d'accessibilité">
+          <i data-lucide="accessibility" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Menu utilisateur" title="Menu utilisateur">
+          <i data-lucide="user-round" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-ma-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex justify-between items-center gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-ma-slate-600 dark:text-slate-300 hover:bg-ma-slate-100 dark:hover:bg-slate-800 gov-focus" aria-label="Ouvrir le menu" aria-controls="primary-navigation" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <a href="ui-kit_components_list.html" class="flex items-center gap-2 group gov-focus rounded-lg">
+          <div>
+            <img src="assets/img/logo-carte.svg" class="block w-12 rounded-lg" alt="">
+          </div>
+          <div class="shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="block whitespace-nowrap font-bold text-ma-slate-900 dark:text-white text-base sm:text-sm tracking-tight">Design system des services publics marocains</span>
+            </div>
+            <p class="text-[1.16rem] text-ma-slate-500 dark:text-slate-400 lg:block">نظام تصميم الخدمات العمومية المغربية</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Barre de recherche globale -->
+      <div class="hidden md:flex flex-1 min-w-0 items-center">
+        <div class="w-full flex items-center gap-2 px-3 py-1.5 bg-ma-slate-50 dark:bg-slate-800 border border-ma-slate-300 dark:border-slate-700 rounded-lg focus-within:bg-white dark:focus-within:bg-slate-800 focus-within:border-ma-green-700 focus-within:ring-2 focus-within:ring-ma-green-700/20 transition">
+          <i data-lucide="search" class="w-4 h-4 text-ma-slate-400 shrink-0"></i>
+          <input
+            type="text"
+            id="component-search"
+            oninput="filterComponents(this.value)"
+            placeholder="Rechercher dans la fiche (Ctrl+K)..."
+            class="flex-1 min-w-0 py-1 text-sm bg-transparent text-ma-slate-900 dark:text-white outline-none"
+          />
+          <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-ma-slate-400 bg-white dark:bg-slate-700 border border-ma-slate-200 dark:border-slate-600 rounded">Ctrl+K</kbd>
+        </div>
+      </div>
+
+      <div class="portal-brand-logo hidden sm:flex shrink-0 items-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ma-green-50 dark:bg-emerald-950/60 border border-ma-green-200 dark:border-emerald-800 text-xs font-bold text-ma-green-800 dark:text-emerald-300">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>DSM v2.1 · Fiche composant</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Menu principal -->
+    <nav id="primary-navigation" class="hidden lg:block bg-ma-slate-50 dark:bg-slate-800 border-b border-ma-slate-200 dark:border-slate-700 shadow-sm max-h-[calc(100vh-4rem)] overflow-y-auto lg:max-h-none lg:overflow-visible" aria-label="Menu principal">
+  <div class="relative max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col items-stretch gap-0 lg:flex-row lg:flex-wrap lg:items-center lg:gap-1">
+
+    <!-- Accueil -->
+    <a href="index.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Accueil</a>
+
+    <!-- Navigation simple : une entrée par page, sans sous-menu -->
+    <a href="getting-started.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Prise en main</a>
+    <a href="fundamentals.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Fondamentaux</a>
+    <a href="components.html" aria-current="page" class="relative top-[2px] w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-red-700 dark:text-red-400 bg-ma-red-surface dark:bg-red-950 border-b-[3px] border-ma-red-hover transition gov-focus">Composants</a>
+    <a href="page-templates.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Modèles</a>
+    <a href="accessibility.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Accessibilité</a>
+    <a href="resources.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Ressources</a>
+    <a href="about.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">À propos</a>
+
+  </div>
+</nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEUR PRINCIPAL : SOMMAIRE DE LA FICHE + CONTENU                 -->
+  <!-- ===================================================================== -->
+  <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex relative gap-8">
+
+    <!-- SOMMAIRE DE LA FICHE -->
+    <aside id="fiche-toc" class="hidden lg:sticky lg:top-[137px] z-30 lg:w-72 lg:max-h-[calc(100vh-155px)] self-start bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 my-8 rounded-2xl lg:block">
+      <div class="p-4">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-ma-slate-500 dark:text-slate-400 mb-2">Sommaire de la fiche</div>
+
+        <nav class="text-xs space-y-0.5" aria-label="Sommaire de la fiche composant">
+          <a href="#fiche-apercu" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">1. Aperçu</a>
+          <a href="#fiche-variantes" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">2. Variantes et états</a>
+          <a href="#fiche-code" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">3. Code</a>
+          <a href="#fiche-usage" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">4. Quand l’utiliser</a>
+          <a href="#fiche-a11y" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">5. Accessibilité</a>
+          <a href="#fiche-tech" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">6. Recommandations techniques</a>
+          <a href="#fiche-contenu" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-slate-100 dark:hover:bg-slate-800 font-medium">7. Contenu</a>
+        </nav>
+
+        <div id="toc-empty-state" class="hidden px-2.5 py-3 text-[11px] text-ma-slate-500 dark:text-slate-400">
+          Aucune rubrique ne correspond à votre recherche.
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-ma-slate-100 dark:border-slate-800 space-y-3">
+          <div class="rounded-lg bg-ma-slate-50 dark:bg-slate-800/60 p-3 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-slate-500 dark:text-slate-400">Statut</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ma-green-50 dark:bg-emerald-950 border border-ma-green-200 dark:border-emerald-800 text-ma-green-700 dark:text-emerald-300 font-bold">
+                <i data-lucide="circle-check" class="w-3 h-3"></i> Stable
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-slate-500 dark:text-slate-400">Version</span>
+              <span class="font-mono font-bold text-ma-slate-900 dark:text-white">1.2.0</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-slate-500 dark:text-slate-400">Rubrique</span>
+              <a href="ui-kit_components_list.html#cat-actions" class="font-bold text-ma-ocean-700 dark:text-sky-400 hover:underline">2 · Actions</a>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <a href="ui-kit_components_list.html" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-ma-slate-300 dark:border-slate-700 text-xs font-bold text-ma-slate-700 dark:text-slate-300 hover:bg-ma-slate-50 dark:hover:bg-slate-800 gov-focus">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Retour au catalogue
+            </a>
+            <a href="ui-kit_components_details.html#comp-button" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-ma-green-700 hover:bg-ma-green-800 text-white text-xs font-bold gov-focus">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Voir dans le kit complet
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENU DE LA FICHE                                                   -->
+    <!-- ===================================================================== -->
+    <main id="main-content" class="flex-1 min-w-0 py-8 space-y-10">
+
+      <!-- FIL D'ARIANE -->
+      <nav aria-label="Fil d'Ariane" class="text-xs text-ma-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
+        <a href="ui-kit_components_list.html" class="hover:text-ma-ocean-700 dark:hover:text-sky-400 hover:underline">Accueil</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 rtl:rotate-180" aria-hidden="true"></i>
+        <a href="ui-kit_components_list.html" class="hover:text-ma-ocean-700 dark:hover:text-sky-400 hover:underline">Composants</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 rtl:rotate-180" aria-hidden="true"></i>
+        <a href="ui-kit_components_list.html#cat-actions" class="hover:text-ma-ocean-700 dark:hover:text-sky-400 hover:underline">Actions</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 rtl:rotate-180" aria-hidden="true"></i>
+        <span aria-current="page" class="font-semibold text-ma-slate-800 dark:text-slate-200">Bouton</span>
+      </nav>
+
+      <!-- EN-TÊTE DE LA FICHE -->
+      <section class="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300">2.1 · ACTIONS</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-ma-green-50 dark:bg-emerald-950 border border-ma-green-200 dark:border-emerald-800 text-[11px] font-bold text-ma-green-700 dark:text-emerald-300">
+              <i data-lucide="circle-check" class="w-3 h-3"></i> Statut : stable
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-ma-ocean-surface dark:bg-sky-950/60 border border-ma-ocean-200 dark:border-sky-800 text-[11px] font-bold text-ma-ocean-700 dark:text-sky-300">
+              <i data-lucide="git-branch" class="w-3 h-3"></i> Version 1.2.0
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-ma-slate-100 dark:bg-slate-800 border border-ma-slate-200 dark:border-slate-700 text-[11px] font-bold text-ma-slate-600 dark:text-slate-300">
+              <i data-lucide="languages" class="w-3 h-3"></i> FR · AR · RTL
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-ma-gold-50 dark:bg-amber-950 border border-ma-gold-300/60 dark:border-amber-800 text-[11px] font-bold text-ma-gold-700 dark:text-amber-300">
+              <i data-lucide="accessibility" class="w-3 h-3"></i> WCAG 2.2 AA
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ma-slate-900 dark:text-white">Bouton</h1>
+              <p class="text-sm text-ma-slate-600 dark:text-slate-300 mt-1">Bouton d’action — matrice des états UI</p>
+            </div>
+            <div dir="rtl" lang="ar" class="md:border-l md:border-ma-slate-200 dark:md:border-slate-700 md:pl-8">
+              <h2 class="text-3xl font-extrabold tracking-tight text-ma-slate-900 dark:text-white font-arabic">الزر</h2>
+              <p class="text-sm text-ma-slate-600 dark:text-slate-300 mt-1 font-arabic">زر الإجراء — مصفوفة حالات الواجهة</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#demo-apercu" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ma-ocean-700 hover:bg-ma-ocean-800 text-white text-xs font-bold shadow-sm transition gov-focus">
+              <i data-lucide="play" class="w-4 h-4"></i> Essayer la démo
+            </a>
+            <a href="#fiche-code" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-ma-slate-300 dark:border-slate-700 text-xs font-bold text-ma-slate-700 dark:text-slate-300 hover:bg-ma-slate-50 dark:hover:bg-slate-800 transition gov-focus">
+              <i data-lucide="code-2" class="w-4 h-4"></i> Copier le code
+            </a>
+            <span class="text-[11px] font-mono text-ma-slate-500 dark:text-slate-400">Dernière mise à jour : 10/12/2026</span>
+          </div>
+        </div>
+        <div class="h-1.5 w-full bg-gradient-to-r from-ma-red-600 via-ma-gold-500 via-ma-green-700 to-ma-ocean-700"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 1. APERÇU                                                           -->
+      <!-- =================================================================== -->
+      <section id="fiche-apercu" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-ma-red-600">01 · Aperçu</span>
+          <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Description, démo interactive et statut</h2>
+        </div>
+
+        <!-- Description courte, FR | AR côte à côte -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-6">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Français</span>
+            <p class="text-sm text-ma-slate-700 dark:text-slate-300 mt-2 leading-relaxed">
+              Le bouton déclenche une action immédiate : poursuivre une démarche, valider un formulaire, télécharger un document.
+              Une page comporte <strong>un seul bouton primaire</strong> ; les actions secondaires passent par des variantes discrètes.
+            </p>
+          </div>
+          <div dir="rtl" lang="ar" class="md:border-l md:border-ma-slate-200 dark:md:border-slate-700 md:pl-6">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400 font-arabic">العربية</span>
+            <p class="text-sm text-ma-slate-700 dark:text-slate-300 mt-2 leading-relaxed font-arabic">
+              يُطلق الزر إجراءً فوريًا: متابعة مسار، تأكيد نموذج، تحميل وثيقة. تحتوي الصفحة على
+              <strong>زر أساسي واحد فقط</strong>، وترتكب الإجراءات الأخرى على متغيّرات هادئة.
+            </p>
+          </div>
+        </div>
+
+        <!-- Démo interactive -->
+        <div id="demo-apercu" class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden scroll-mt-40">
+          <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40">
+            <div class="flex items-center gap-2 text-xs font-bold text-ma-slate-700 dark:text-slate-300">
+              <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-ma-ocean-700 dark:text-sky-400"></i>
+              Démo interactive
+            </div>
+            <span class="text-[10px] font-mono text-ma-slate-500 dark:text-slate-400">Aucune dépendance · vanilla JS</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Commandes -->
+            <div class="lg:col-span-5 p-5 space-y-4 border-b lg:border-b-0 lg:border-r border-ma-slate-200 dark:border-slate-800">
+              <fieldset>
+                <legend class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400 mb-2">Variante</legend>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Variante du bouton">
+                  <button type="button" class="demo-chip is-active" data-demo-variant="red" aria-pressed="true">Rouge institutionnel</button>
+                  <button type="button" class="demo-chip" data-demo-variant="green" aria-pressed="false">Vert souverain</button>
+                  <button type="button" class="demo-chip" data-demo-variant="secondary" aria-pressed="false">Secondaire</button>
+                  <button type="button" class="demo-chip" data-demo-variant="outline" aria-pressed="false">Outline</button>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400 mb-2">Taille</legend>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Taille du bouton">
+                  <button type="button" class="demo-chip" data-demo-size="sm" aria-pressed="false">SM · 32 px</button>
+                  <button type="button" class="demo-chip is-active" data-demo-size="md" aria-pressed="true">MD · 40 px</button>
+                  <button type="button" class="demo-chip" data-demo-size="lg" aria-pressed="false">LG · 48 px</button>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400 mb-2">État</legend>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="État du bouton">
+                  <button type="button" class="demo-chip is-active" data-demo-state="default" aria-pressed="true">Défaut</button>
+                  <button type="button" class="demo-chip" data-demo-state="hover" aria-pressed="false">Survol simulé</button>
+                  <button type="button" class="demo-chip" data-demo-state="focus" aria-pressed="false">Focus simulé</button>
+                  <button type="button" class="demo-chip" data-demo-state="loading" aria-pressed="false">Chargement</button>
+                  <button type="button" class="demo-chip" data-demo-state="error" aria-pressed="false">Erreur</button>
+                  <button type="button" class="demo-chip" data-demo-state="disabled" aria-pressed="false">Désactivé</button>
+                </div>
+              </fieldset>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="demo-label" class="block text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400 mb-1.5">Libellé</label>
+                  <input id="demo-label" type="text" value="Continuer la démarche" class="w-full px-3 py-2 text-xs bg-ma-slate-50 dark:bg-slate-800 border border-ma-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-ma-green-700 focus:ring-2 focus:ring-ma-green-700/20" />
+                </div>
+                <div>
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400 mb-1.5">Langue de la démo</span>
+                  <div class="flex gap-2" role="group" aria-label="Langue de la démo">
+                    <button type="button" class="demo-chip is-active" data-demo-lang="fr" aria-pressed="true">FR</button>
+                    <button type="button" class="demo-chip" data-demo-lang="ar" aria-pressed="false">AR · RTL</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400 leading-relaxed">
+                Les états « survol » et « focus » sont <strong>simulés</strong> pour observation : le survol réel se déclenche à la souris,
+                le focus réel au clavier (<kbd class="px-1 py-0.5 text-[10px] font-mono border border-ma-slate-300 dark:border-slate-600 rounded">Tab</kbd>).
+              </p>
+            </div>
+
+            <!-- Scène d'aperçu -->
+            <div class="lg:col-span-7 p-5 flex flex-col items-center justify-center gap-4 bg-ma-slate-50/60 dark:bg-slate-950/40 min-h-[220px]">
+              <div class="w-full rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-700 p-8 flex items-center justify-center">
+                <button id="demo-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg shadow-sm text-white bg-[#C1272D]">
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  <span id="demo-btn-label">Continuer la démarche</span>
+                </button>
+              </div>
+              <p id="demo-error" class="hidden text-[11px] font-semibold text-ma-red-600 dark:text-red-400" role="alert">
+                <i data-lucide="circle-alert" class="w-3.5 h-3.5 inline -mt-0.5"></i>
+                Action impossible : vérifiez les champs obligatoires avant de continuer.
+              </p>
+              <p id="demo-live" class="text-[11px] text-ma-slate-500 dark:text-slate-400 text-center" role="status" aria-live="polite">
+                État affiché : défaut · variante rouge institutionnel · taille MD · français.
+              </p>
+              <code id="demo-snippet" class="w-full text-[11px] font-mono text-ma-slate-600 dark:text-slate-300 bg-ma-slate-100 dark:bg-slate-800 border border-ma-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 overflow-x-auto whitespace-pre" dir="ltr">&lt;button type="button" class="ds-btn ds-btn--primary ds-btn--md"&gt;Continuer la démarche&lt;/button&gt;</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statut & méta-données -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Statut</div>
+            <div class="mt-1.5 flex items-center gap-2 text-sm font-bold text-ma-green-700 dark:text-emerald-300">
+              <i data-lucide="circle-check" class="w-4 h-4"></i> Stable
+            </div>
+            <p class="text-[11px] text-ma-slate-500 dark:text-slate-400 mt-1">API figée, aucun changement cassant prévu avant la v2.0.</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Version</div>
+            <div class="mt-1.5 flex items-center gap-2 text-sm font-bold text-ma-slate-900 dark:text-white">
+              <i data-lucide="git-branch" class="w-4 h-4 text-ma-ocean-700 dark:text-sky-400"></i> 1.2.0
+            </div>
+            <p class="text-[11px] text-ma-slate-500 dark:text-slate-400 mt-1">Ajout de l’état « chargement » (v1.2.0), taille LG (v1.1.0).</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Maturité</div>
+            <div class="mt-1.5 flex items-center gap-2 text-sm font-bold text-ma-slate-900 dark:text-white">
+              <i data-lucide="shield-check" class="w-4 h-4 text-ma-gold-600"></i> Production
+            </div>
+            <p class="text-[11px] text-ma-slate-500 dark:text-slate-400 mt-1">Utilisé par 6 téléservices, testé au clavier et au lecteur d’écran.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 2. VARIANTES ET ÉTATS                                               -->
+      <!-- =================================================================== -->
+      <section id="fiche-variantes" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-ma-red-600">02 · Variantes et états</span>
+          <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Tailles, variantes et matrice des états</h2>
+        </div>
+
+        <!-- Tailles -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="px-5 py-3 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-slate-700 dark:text-slate-300">Tailles</div>
+          <div class="p-5 overflow-x-auto">
+            <table class="w-full text-start border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-ma-slate-200 dark:border-slate-700 text-ma-slate-500 uppercase text-[11px]">
+                  <th class="py-2.5 px-3 text-start">Taille</th>
+                  <th class="py-2.5 px-3 text-start">Aperçu</th>
+                  <th class="py-2.5 px-3 text-start">Padding / police</th>
+                  <th class="py-2.5 px-3 text-start">Hauteur</th>
+                  <th class="py-2.5 px-3 text-start">Usage</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ma-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="py-3 px-3 font-bold">SM</td>
+                  <td class="py-3 px-3"><button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#C1272D] rounded-lg">Continuer</button></td>
+                  <td class="py-3 px-3 font-mono text-[11px]">12 px / 12 px · 12 px</td>
+                  <td class="py-3 px-3 font-mono text-[11px]">32 px</td>
+                  <td class="py-3 px-3 text-ma-slate-600 dark:text-slate-400">Barres d’outils, tableaux, actions en ligne.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold">MD <span class="text-[10px] font-normal text-ma-slate-400">(défaut)</span></td>
+                  <td class="py-3 px-3"><button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#C1272D] rounded-lg">Continuer la démarche</button></td>
+                  <td class="py-3 px-3 font-mono text-[11px]">16 px / 8 px · 12 px</td>
+                  <td class="py-3 px-3 font-mono text-[11px]">40 px</td>
+                  <td class="py-3 px-3 text-ma-slate-600 dark:text-slate-400">Formulaires, encarts, actions principales.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold">LG</td>
+                  <td class="py-3 px-3"><button type="button" class="inline-flex items-center gap-1.5 px-6 py-3 text-sm font-semibold text-white bg-[#C1272D] rounded-lg">Continuer la démarche</button></td>
+                  <td class="py-3 px-3 font-mono text-[11px]">24 px / 12 px · 14 px</td>
+                  <td class="py-3 px-3 font-mono text-[11px]">48 px</td>
+                  <td class="py-3 px-3 text-ma-slate-600 dark:text-slate-400">Écrans d’étape unique, cible tactile, accessibilité.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Variantes -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="px-5 py-3 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-slate-700 dark:text-slate-300">Variantes</div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Rouge institutionnel</div>
+              <button type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#C1272D] rounded-lg shadow-sm">Continuer la démarche</button>
+              <code class="block text-[10px] font-mono text-ma-red-600 dark:text-red-400">--ma-red-primary</code>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">Action principale de la page — une seule occurrence.</p>
+            </div>
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Vert souverain</div>
+              <button type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#006233] rounded-lg shadow-sm">Valider la demande</button>
+              <code class="block text-[10px] font-mono text-ma-green-700 dark:text-emerald-400">--ma-green-sovereign</code>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">Confirmation, validation, signature électronique.</p>
+            </div>
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Secondaire</div>
+              <button type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-ma-slate-800 dark:text-slate-200 bg-ma-slate-100 dark:bg-slate-800 border border-ma-slate-300 dark:border-slate-700 rounded-lg">Enregistrer brouillon</button>
+              <code class="block text-[10px] font-mono text-ma-slate-500">--ma-bg-subtle</code>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">Action alternative, sans concurrence avec le primaire.</p>
+            </div>
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Outline</div>
+              <button type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-ma-ocean-700 dark:text-sky-300 border border-ma-ocean-700 dark:border-sky-400 rounded-lg">Télécharger le PDF</button>
+              <code class="block text-[10px] font-mono text-ma-ocean-700 dark:text-sky-400">--ma-ocean-atlantic</code>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">Lien d’action mis en avant, téléchargement, export.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- États -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="px-5 py-3 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-slate-700 dark:text-slate-300">États</div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Défaut</div>
+              <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#C1272D] rounded-lg shadow-sm">Continuer</button>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">Fond <code class="font-mono">#C1272D</code>, ombre légère, curseur pointer.</p>
+            </div>
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Survolé (hover)</div>
+              <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#9F1D22] rounded-lg shadow-md">Continuer</button>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">Fond <code class="font-mono">#9F1D22</code> + ombre renforcée ; transition 150 ms.</p>
+            </div>
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Focus (focus-visible)</div>
+              <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#C1272D] rounded-lg fiche-sim-focus">Continuer</button>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">Anneau or <code class="font-mono">3 px</code> + liseré sombre : jamais de <code class="font-mono">outline: none</code> seul.</p>
+            </div>
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Chargement</div>
+              <button type="button" aria-busy="true" disabled class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#C1272D] rounded-lg opacity-80 cursor-wait">
+                <i data-lucide="loader-circle" class="w-3.5 h-3.5 animate-spin" aria-hidden="true"></i> Traitement…
+              </button>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400"><code class="font-mono">aria-busy="true"</code> + <code class="font-mono">disabled</code> : anti-double-clic.</p>
+            </div>
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Erreur</div>
+              <button type="button" aria-describedby="etat-erreur-demo" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#C1272D] rounded-lg ring-2 ring-ma-red-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-900">Continuer</button>
+              <p id="etat-erreur-demo" class="text-[11px] text-ma-red-600 dark:text-red-400">Vérifiez les champs obligatoires.</p>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">L’erreur se porte sur le <strong>champ</strong>, pas sur le bouton : <code class="font-mono">aria-describedby</code> lie le message.</p>
+            </div>
+            <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Désactivé</div>
+              <button type="button" disabled class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-ma-slate-400 bg-ma-slate-100 dark:bg-slate-800 border border-ma-slate-200 dark:border-slate-700 rounded-lg cursor-not-allowed">Continuer</button>
+              <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">Opacité 60 % + <code class="font-mono">cursor-not-allowed</code> ; jamais le seul moyen d’information.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. CODE                                                             -->
+      <!-- =================================================================== -->
+      <section id="fiche-code" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-ma-red-600">03 · Code</span>
+          <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Implémentation par environnement</h2>
+          <p class="text-xs text-ma-slate-500 dark:text-slate-400 mt-1">
+            Onglets proposés : <strong>HTML/CSS</strong> (référence sans dépendance), <strong>React</strong> et <strong>Next.js</strong>
+            (écosystème le plus répandu), <strong>Vue</strong> (très utilisé dans les administrations) et <strong>Angular</strong>
+            (projets d’envergure et portails ministériels).
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40 px-3 py-2">
+            <div class="flex flex-wrap gap-1" role="tablist" aria-label="Environnement de code">
+              <button type="button" role="tab" id="tab-html" aria-controls="panel-html" aria-selected="true" class="fiche-tab">HTML / CSS</button>
+              <button type="button" role="tab" id="tab-react" aria-controls="panel-react" aria-selected="false" tabindex="-1" class="fiche-tab">React</button>
+              <button type="button" role="tab" id="tab-nextjs" aria-controls="panel-nextjs" aria-selected="false" tabindex="-1" class="fiche-tab">Next.js</button>
+              <button type="button" role="tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1" class="fiche-tab">Vue</button>
+              <button type="button" role="tab" id="tab-angular" aria-controls="panel-angular" aria-selected="false" tabindex="-1" class="fiche-tab">Angular</button>
+            </div>
+            <button type="button" id="copy-code-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-ma-slate-300 dark:border-slate-700 text-ma-slate-700 dark:text-slate-300 hover:border-ma-green-700 hover:text-ma-green-700 dark:hover:text-emerald-400 transition gov-focus">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier
+            </button>
+          </div>
+
+          <!-- HTML / CSS -->
+          <div id="panel-html" role="tabpanel" aria-labelledby="tab-html" tabindex="0" class="fiche-code-panel">
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>&lt;!-- Action principale --&gt;
+&lt;button type="button" class="ds-btn ds-btn--primary ds-btn--md"&gt;
+  Continuer la démarche
+&lt;/button&gt;
+
+&lt;!-- Chargement : anti-double-clic --&gt;
+&lt;button type="button" class="ds-btn ds-btn--primary ds-btn--md"
+        aria-busy="true" disabled&gt;
+  &lt;span class="ds-btn__spinner" aria-hidden="true"&gt;&lt;/span&gt;
+  Traitement…
+&lt;/button&gt;
+
+&lt;!-- Désactivé mais expliqué --&gt;
+&lt;button type="button" class="ds-btn ds-btn--primary ds-btn--md"
+        aria-disabled="true" aria-describedby="aide-envoi"&gt;
+  Valider la demande
+&lt;/button&gt;
+&lt;p id="aide-envoi" hidden&gt;Complétez le champ « Nom complet ».&lt;/p&gt;
+
+&lt;style&gt;
+.ds-btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem 1rem; min-height: 40px;
+  border: 1px solid transparent; border-radius: 8px;
+  font: 600 12px/1.4 "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+.ds-btn--primary { background: var(--ma-red-primary); color: #fff; }
+.ds-btn--primary:hover { background: var(--ma-red-hover); }
+.ds-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(197,160,89,.45), 0 0 0 5px rgba(15,23,42,.35);
+}
+.ds-btn[disabled], .ds-btn[aria-disabled="true"] {
+  opacity: .6; cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) { .ds-btn { transition: none; } }
+@media (max-width: 640px) { .ds-btn { width: 100%; min-height: 44px; } }
+&lt;/style&gt;</code></pre>
+          </div>
+
+          <!-- React -->
+          <div id="panel-react" role="tabpanel" aria-labelledby="tab-react" tabindex="0" class="fiche-code-panel" hidden>
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>import { LoaderCircle } from 'lucide-react';
+
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  loading = false,
+  disabled = false,
+  children,
+  ...props
+}) {
+  const className = ['ds-btn', `ds-btn--${variant}`, `ds-btn--${size}`]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    &lt;button
+      type="button"
+      className={className}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
+      {...props}
+    &gt;
+      {loading &amp;&amp; &lt;LoaderCircle className="ds-btn__spinner" aria-hidden="true" /&gt;}
+      {children}
+    &lt;/button&gt;
+  );
+}
+
+// Utilisation
+&lt;Button variant="primary" onClick={etapeSuivante}&gt;
+  Continuer la démarche
+&lt;/Button&gt;</code></pre>
+          </div>
+
+          <!-- Next.js -->
+          <div id="panel-nextjs" role="tabpanel" aria-labelledby="tab-nextjs" tabindex="0" class="fiche-code-panel" hidden>
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>'use client';
+
+import Link from 'next/link';
+import { LoaderCircle } from 'lucide-react';
+
+// Navigation : &lt;Link&gt; plutôt qu'un bouton qui redirige
+export function ButtonLink({ href, variant = 'primary', size = 'md', children }) {
+  const className = ['ds-btn', `ds-btn--${variant}`, `ds-btn--${size}`]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    &lt;Link href={href} className={className}&gt;
+      {children}
+    &lt;/Link&gt;
+  );
+}
+
+// Action asynchrone côté serveur
+export async function SubmitButton() {
+  const state = await getFormState();
+
+  return (
+    &lt;Button type="submit" disabled={!state.valid}&gt;
+      Valider la demande
+    &lt;/Button&gt;
+  );
+}</code></pre>
+          </div>
+
+          <!-- Vue -->
+          <div id="panel-vue" role="tabpanel" aria-labelledby="tab-vue" tabindex="0" class="fiche-code-panel" hidden>
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>&lt;!-- DsmButton.vue --&gt;
+&lt;template&gt;
+  &lt;button
+    type="button"
+    :class="classes"
+    :aria-busy="loading || undefined"
+    :disabled="disabled || loading"
+    @click="$emit('press', $event)"
+  &gt;
+    &lt;LoaderCircle v-if="loading" class="ds-btn__spinner" aria-hidden="true" /&gt;
+    &lt;slot /&gt;
+  &lt;/button&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+import { LoaderCircle } from 'lucide-vue-next';
+import { computed } from 'vue';
+
+const props = defineProps({
+  variant: { type: String, default: 'primary' },
+  size: { type: String, default: 'md' },
+  loading: Boolean,
+  disabled: Boolean
+});
+defineEmits(['press']);
+
+const classes = computed(() =&gt; [
+  'ds-btn',
+  `ds-btn--${props.variant}`,
+  `ds-btn--${props.size}`
+]);
+&lt;/script&gt;</code></pre>
+          </div>
+
+          <!-- Angular -->
+          <div id="panel-angular" role="tabpanel" aria-labelledby="tab-angular" tabindex="0" class="fiche-code-panel" hidden>
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { NgIf } from '@angular/common';
+
+@Component({
+  selector: 'dsm-button',
+  standalone: true,
+  imports: [NgIf],
+  template: `
+    &lt;button
+      type="button"
+      [class]="classes"
+      [attr.aria-busy]="loading ? 'true' : null"
+      [disabled]="disabled || loading"
+      (click)="press.emit($event)"
+    &gt;
+      &lt;dsm-spinner *ngIf="loading" aria-hidden="true" /&gt;
+      &lt;ng-content /&gt;
+    &lt;/button&gt;
+  `
+})
+export class DsmButtonComponent {
+  @Input() variant: 'primary' | 'green' | 'secondary' | 'outline' = 'primary';
+  @Input() size: 'sm' | 'md' | 'lg' = 'md';
+  @Input() loading = false;
+  @Input() disabled = false;
+  @Output() press = new EventEmitter&lt;MouseEvent&gt;();
+
+  get classes(): string {
+    return `ds-btn ds-btn--${this.variant} ds-btn--${this.size}`;
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-ma-slate-500 dark:text-slate-400">
+          Les extraits supposent le jeu de tokens CSS <code class="font-mono">ma-*</code> chargé une seule fois par portail
+          (voir <a href="ui-kit_components_details.html#comp-colors" class="text-ma-ocean-700 dark:text-sky-400 hover:underline">Couleurs et jetons de couleur</a>).
+          Aucun composant tiers n’est requis pour la variante de base.
+        </p>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. QUAND L'UTILISER / NE PAS L'UTILISER                             -->
+      <!-- =================================================================== -->
+      <section id="fiche-usage" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-ma-red-600">04 · Cas d’usage</span>
+          <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Quand l’utiliser / ne pas l’utiliser</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-green-700/40 dark:border-emerald-800/60 overflow-hidden">
+            <div class="px-5 py-3 border-b border-ma-green-100 dark:border-emerald-900 bg-ma-green-50/70 dark:bg-emerald-950/40 flex items-center gap-2 text-xs font-bold text-ma-green-800 dark:text-emerald-300">
+              <i data-lucide="circle-check" class="w-4 h-4"></i> Utiliser pour
+            </div>
+            <ul class="p-5 space-y-2.5 text-xs text-ma-slate-700 dark:text-slate-300">
+              <li class="flex gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-green-700" aria-hidden="true"></i><span>Déclencher l’action principale d’une étape : continuer, valider, signer, payer.</span></li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-green-700" aria-hidden="true"></i><span>Soumettre un formulaire ou confirmer une opération réversible ou non.</span></li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-green-700" aria-hidden="true"></i><span>Proposer deux à trois actions hiérarchisées (primaire, secondaire, outline).</span></li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-green-700" aria-hidden="true"></i><span>Donner un retour immédiat (chargement, erreur) sur une action utilisateur.</span></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-red-600/40 dark:border-red-900/60 overflow-hidden">
+            <div class="px-5 py-3 border-b border-ma-red-100 dark:border-red-950 bg-ma-red-50/70 dark:bg-red-950/40 flex items-center gap-2 text-xs font-bold text-ma-red-700 dark:text-red-300">
+              <i data-lucide="circle-x" class="w-4 h-4"></i> Ne pas utiliser pour
+            </div>
+            <ul class="p-5 space-y-2.5 text-xs text-ma-slate-700 dark:text-slate-300">
+              <li class="flex gap-2"><i data-lucide="x" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-red-600" aria-hidden="true"></i><span>Naviguer entre pages : c’est un <strong>lien</strong> (<code class="font-mono">&lt;a&gt;</code>), pas un bouton.</span></li>
+              <li class="flex gap-2"><i data-lucide="x" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-red-600" aria-hidden="true"></i><span>Ouvrir un menu ou un accordéon sans action : utiliser un bouton d’en-tête avec <code class="font-mono">aria-expanded</code>.</span></li>
+              <li class="flex gap-2"><i data-lucide="x" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-red-600" aria-hidden="true"></i><span>Empiler plus de trois boutons sur une même ligne : hiérarchiser ou regrouper.</span></li>
+              <li class="flex gap-2"><i data-lucide="x" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-red-600" aria-hidden="true"></i><span>Remplacer un champ de saisie, une case à cocher ou un interrupteur.</span></li>
+              <li class="flex gap-2"><i data-lucide="x" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-red-600" aria-hidden="true"></i><span>Porteur d’une information seule : pour statut ou étiquette, voir <a href="ui-kit_components_details.html#comp-badge" class="text-ma-ocean-700 dark:text-sky-400 hover:underline">Badge</a> et <a href="ui-kit_components_details.html#comp-tag" class="text-ma-ocean-700 dark:text-sky-400 hover:underline">Étiquette</a>.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="px-5 py-3 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-slate-700 dark:text-slate-300">Alternatives</div>
+          <div class="p-5 overflow-x-auto">
+            <table class="w-full text-start border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-ma-slate-200 dark:border-slate-700 text-ma-slate-500 uppercase text-[11px]">
+                  <th class="py-2.5 px-3 text-start">Besoin exprimé</th>
+                  <th class="py-2.5 px-3 text-start">Composant adapté</th>
+                  <th class="py-2.5 px-3 text-start">Pourquoi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ma-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="py-3 px-3">Aller vers une autre page</td>
+                  <td class="py-3 px-3"><a href="ui-kit_components_details.html#comp-link" class="font-bold text-ma-ocean-700 dark:text-sky-400 hover:underline">Lien</a></td>
+                  <td class="py-3 px-3 text-ma-slate-600 dark:text-slate-400">Ouverture dans un nouvel onglet, copiable, indexable.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3">Activer / désactiver un réglage</td>
+                  <td class="py-3 px-3"><a href="ui-kit_components_details.html#comp-toggle" class="font-bold text-ma-ocean-700 dark:text-sky-400 hover:underline">Interrupteur</a></td>
+                  <td class="py-3 px-3 text-ma-slate-600 dark:text-slate-400">État persistant annoncé par <code class="font-mono">aria-checked</code>.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3">Choisir une option parmi plusieurs</td>
+                  <td class="py-3 px-3"><a href="ui-kit_components_details.html#comp-segmented" class="font-bold text-ma-ocean-700 dark:text-sky-400 hover:underline">Contrôle segmenté</a></td>
+                  <td class="py-3 px-3 text-ma-slate-600 dark:text-slate-400">Groupe unique, navigation flèches, un seul focus.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3">Présenter une action dans un bloc éditorial</td>
+                  <td class="py-3 px-3"><a href="ui-kit_components_details.html#comp-card" class="font-bold text-ma-ocean-700 dark:text-sky-400 hover:underline">Carte</a></td>
+                  <td class="py-3 px-3 text-ma-slate-600 dark:text-slate-400">Titre, texte et action sémantiquement liés.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 5. ACCESSIBILITÉ                                                    -->
+      <!-- =================================================================== -->
+      <section id="fiche-a11y" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-ma-red-600">05 · Accessibilité</span>
+          <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Rôles ARIA, clavier et contrastes</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="px-5 py-3 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-slate-700 dark:text-slate-300">Rôles et attributs ARIA</div>
+            <div class="p-5 overflow-x-auto">
+              <table class="w-full text-start border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-ma-slate-200 dark:border-slate-700 text-ma-slate-500 uppercase text-[10px]">
+                    <th class="py-2 px-2 text-start">Élément / attribut</th>
+                    <th class="py-2 px-2 text-start">Justification</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ma-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 px-2 font-mono text-[11px]">&lt;button type="button"&gt;</td>
+                    <td class="py-2.5 px-2 text-ma-slate-600 dark:text-slate-400">Rôle natif <code class="font-mono">button</code> : activable au clavier sans code.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 font-mono text-[11px]">aria-busy="true"</td>
+                    <td class="py-2.5 px-2 text-ma-slate-600 dark:text-slate-400">Annonce « traitement en cours » pendant l’appel réseau.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 font-mono text-[11px]">aria-disabled="true"</td>
+                    <td class="py-2.5 px-2 text-ma-slate-600 dark:text-slate-400">Désactivation informative : le bouton reste dans l’ordre de tabulation.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 font-mono text-[11px]">aria-describedby</td>
+                    <td class="py-2.5 px-2 text-ma-slate-600 dark:text-slate-400">Lie le bouton à l’aide ou à l’erreur qui l’empêche d’agir.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 font-mono text-[11px]">aria-pressed</td>
+                    <td class="py-2.5 px-2 text-ma-slate-600 dark:text-slate-400">Uniquement pour un bouton bascule (style <em>toggle</em>).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 font-mono text-[11px]">aria-label</td>
+                    <td class="py-2.5 px-2 text-ma-slate-600 dark:text-slate-400">Bouton icône seul : libellé visible absent → nom accessible obligatoire.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden">
+              <div class="px-5 py-3 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-slate-700 dark:text-slate-300">Navigation clavier</div>
+              <ul class="p-5 space-y-2.5 text-xs text-ma-slate-700 dark:text-slate-300">
+                <li class="flex gap-2"><kbd class="px-1.5 py-0.5 text-[10px] font-mono border border-ma-slate-300 dark:border-slate-600 rounded shrink-0">Tab</kbd><span>Atteint le bouton dans l’ordre de lecture du formulaire.</span></li>
+                <li class="flex gap-2"><kbd class="px-1.5 py-0.5 text-[10px] font-mono border border-ma-slate-300 dark:border-slate-600 rounded shrink-0">Entrée</kbd><kbd class="px-1.5 py-0.5 text-[10px] font-mono border border-ma-slate-300 dark:border-slate-600 rounded shrink-0">Espace</kbd><span>Activent le bouton ; Espace maintenu = répétition si gérée.</span></li>
+                <li class="flex gap-2"><kbd class="px-1.5 py-0.5 text-[10px] font-mono border border-ma-slate-300 dark:border-slate-600 rounded shrink-0">Échap</kbd><span>Annule une action en attente et restitue le focus à l’élément d’origine.</span></li>
+                <li class="flex gap-2"><i data-lucide="eye" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-ocean-700" aria-hidden="true"></i><span>Anneau de focus toujours visible (<code class="font-mono">:focus-visible</code>), jamais supprimé sans remplacement.</span></li>
+                <li class="flex gap-2"><i data-lucide="mouse-pointer-2" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-ocean-700" aria-hidden="true"></i><span>Cible tactile ≥ 44 × 44 px (WCAG 2.2.5) sur la taille LG.</span></li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden">
+              <div class="px-5 py-3 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-slate-700 dark:text-slate-300">Contrastes (WCAG 2.2)</div>
+              <div class="p-5 overflow-x-auto">
+                <table class="w-full text-start border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-ma-slate-200 dark:border-slate-700 text-ma-slate-500 uppercase text-[10px]">
+                      <th class="py-2 px-2 text-start">Combinaison</th>
+                      <th class="py-2 px-2 text-start">Ratio</th>
+                      <th class="py-2 px-2 text-start">Niveau</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-ma-slate-100 dark:divide-slate-800">
+                    <tr>
+                      <td class="py-2.5 px-2">Blanc sur <code class="font-mono">#C1272D</code></td>
+                      <td class="py-2.5 px-2 font-mono font-bold">5,8:1</td>
+                      <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300 font-bold text-[10px]">AA</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-2">Blanc sur <code class="font-mono">#006233</code></td>
+                      <td class="py-2.5 px-2 font-mono font-bold">7,5:1</td>
+                      <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300 font-bold text-[10px]">AAA</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-2">Blanc sur <code class="font-mono">#0F4C81</code></td>
+                      <td class="py-2.5 px-2 font-mono font-bold">8,9:1</td>
+                      <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300 font-bold text-[10px]">AAA</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-2">Blanc sur <code class="font-mono">#94A3B8</code> (désactivé)</td>
+                      <td class="py-2.5 px-2 font-mono font-bold">2,3:1</td>
+                      <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600 font-bold text-[10px]">Non conforme</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-2">Anneau de focus or <code class="font-mono">#C5A059</code> sur blanc</td>
+                      <td class="py-2.5 px-2 font-mono font-bold">2,5:1</td>
+                      <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-ma-gold-50 dark:bg-amber-950 text-ma-gold-700 dark:text-amber-300 font-bold text-[10px]">À doubler</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="text-[11px] text-ma-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+                  L’anneau or seul est sous le seuil de 3:1 : le kit le double d’un liseré sombre
+                  (<code class="font-mono">box-shadow: 0 0 0 3px rgba(197,160,89,.45), 0 0 0 5px rgba(15,23,42,.35)</code>).
+                  Le gris de désactivation n’est jamais le seul indice : le libellé et <code class="font-mono">aria-disabled</code> complètent.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 6. RECOMMANDATIONS TECHNIQUES                                       -->
+      <!-- =================================================================== -->
+      <section id="fiche-tech" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-ma-red-600">06 · Recommandations techniques</span>
+          <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Performance, responsive, RTL et dépendances</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-ma-slate-900 dark:text-white">
+              <i data-lucide="gauge" class="w-4 h-4 text-ma-green-700" aria-hidden="true"></i> Performance
+            </div>
+            <ul class="text-xs text-ma-slate-600 dark:text-slate-400 space-y-1.5 list-disc ps-4">
+              <li>Aucun JavaScript requis pour l’affichage de base : CSS seul, ~1 Ko non compressé.</li>
+              <li>Éviter les filtres, ombres portées multiples et dégradés sur les boutons de liste (coût de rendu).</li>
+              <li>Charger les icônes Lucide une seule fois (<code class="font-mono">lucide.createIcons()</code>), ne jamais les dupliquer en SVG inline.</li>
+              <li>Ne pas charger une police dédiée pour un libellé : réutiliser <code class="font-mono">--ma-font-latin</code>.</li>
+              <li>Sur les longues listes d’actions, préférer <code class="font-mono">content-visibility: auto</code> au rendu paresseux maison.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-ma-slate-900 dark:text-white">
+              <i data-lucide="smartphone" class="w-4 h-4 text-ma-ocean-700" aria-hidden="true"></i> Comportement responsive
+            </div>
+            <ul class="text-xs text-ma-slate-600 dark:text-slate-400 space-y-1.5 list-disc ps-4">
+              <li>Pleine largeur sous 640 px dans les formulaires mobiles (<code class="font-mono">w-full</code> + hauteur 44 px).</li>
+              <li>Ne jamais tronquer le libellé : passer sur deux lignes ou raccourcir le texte source.</li>
+              <li>Groupe d’actions : s’empiler verticalement (<code class="font-mono">flex-col</code>) plutôt que déborder.</li>
+              <li>Vérifier le rendu à 320, 375, 768, 1024 et 1440 px, mode paysage compris.</li>
+              <li>Respecter <code class="font-mono">prefers-reduced-motion</code> sur les transitions et le spinner.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-ma-slate-900 dark:text-white">
+              <i data-lucide="languages" class="w-4 h-4 text-ma-gold-600" aria-hidden="true"></i> RTL et bilinguisme
+            </div>
+            <ul class="text-xs text-ma-slate-600 dark:text-slate-400 space-y-1.5 list-disc ps-4">
+              <li>Propriétés logiques uniquement : <code class="font-mono">ms/me</code>, <code class="font-mono">ps/pe</code>, <code class="font-mono">start/end</code>.</li>
+              <li><code class="font-mono">gap</code> plutôt que des marges droite/gauche : bascule automatique en RTL.</li>
+              <li>Flèches et chevrons : <code class="font-mono">rtl:rotate-180</code>, icône « suivant » qui pointe vers la gauche.</li>
+              <li><code class="font-mono">dir="rtl"</code> + <code class="font-mono">lang="ar"</code> sur le conteneur, jamais sur chaque bouton.</li>
+              <li>Chiffres latins (0–9) dans toute la version arabe ; libellés traduits, pas translittérés.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-ma-slate-900 dark:text-white">
+              <i data-lucide="package" class="w-4 h-4 text-ma-red-600" aria-hidden="true"></i> Dépendances et compatibilité
+            </div>
+            <ul class="text-xs text-ma-slate-600 dark:text-slate-400 space-y-1.5 list-disc ps-4">
+              <li><strong>Aucune dépendance obligatoire</strong> : HTML + CSS natifs, fonctionne hors ligne.</li>
+              <li>Optionnelle : Lucide (icônes) — en option, icône SVG inline ou emoji interdit.</li>
+              <li>En React/Vue/Angular : le composant reste présentational, aucune dépendance de gestion d’état.</li>
+              <li>Navigateurs : Chrome, Edge, Firefox et Safari récents ; <code class="font-mono">:focus-visible</code> et <code class="font-mono">gap</code> natifs.</li>
+              <li>Éviter <code class="font-mono">:has()</code> et <code class="font-mono">@container</code> tant que la cible institutionnelle ne les couvre pas.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 7. CONTENU                                                          -->
+      <!-- =================================================================== -->
+      <section id="fiche-contenu" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-slate-200 dark:border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-ma-red-600">07 · Contenu</span>
+          <h2 class="text-2xl font-extrabold text-ma-slate-900 dark:text-white mt-0.5">Règles de rédaction et exemples FR / AR</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="text-xs font-bold text-ma-slate-900 dark:text-white">Verbe d’action, jamais d’instruction</div>
+            <p class="text-xs text-ma-slate-600 dark:text-slate-400 leading-relaxed">
+              Infinitif ou impératif présent, suivi du complément : «&nbsp;Continuer la démarche&nbsp;», pas
+              «&nbsp;Cliquez ici pour continuer&nbsp;» ni «&nbsp;OK&nbsp;».
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="text-xs font-bold text-ma-slate-900 dark:text-white">Longueur et casse</div>
+            <p class="text-xs text-ma-slate-600 dark:text-slate-400 leading-relaxed">
+              1 à 4 mots, 24 caractères maximum en français ; première lettre en majuscule, pas de point final,
+              pas d’abréviation ni de sigle non expliqué.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="text-xs font-bold text-ma-slate-900 dark:text-white">Traduction appariée</div>
+            <p class="text-xs text-ma-slate-600 dark:text-slate-400 leading-relaxed">
+              Chaque libellé français a son équivalent arabe naturel (pas de calque), même longueur d’action,
+              chiffres latins dans les deux langues.
+            </p>
+          </div>
+        </div>
+
+        <!-- Exemples FR | AR côte à côte -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="px-5 py-3 border-b border-ma-slate-200 dark:border-slate-800 bg-ma-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-slate-700 dark:text-slate-300">Exemples de libellés</div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <!-- FR -->
+            <div class="p-5 space-y-3">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400">Français</div>
+              <ul class="space-y-2.5">
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-700 dark:text-slate-300">Continuer la démarche</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300 text-[10px] font-bold">Conforme</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-700 dark:text-slate-300">Valider la demande</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300 text-[10px] font-bold">Conforme</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-700 dark:text-slate-300">Télécharger l’attestation (PDF, 240 Ko)</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300 text-[10px] font-bold">Conforme</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-400 line-through">Cliquer ici</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600 text-[10px] font-bold">À éviter</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-400 line-through">Soumettre le formulaire</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600 text-[10px] font-bold">À éviter</span>
+                </li>
+              </ul>
+            </div>
+            <!-- AR -->
+            <div dir="rtl" lang="ar" class="p-5 space-y-3 border-t md:border-t-0 md:border-l border-ma-slate-200 dark:border-slate-700">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-slate-500 dark:text-slate-400 font-arabic">العربية</div>
+              <ul class="space-y-2.5">
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-700 dark:text-slate-300 font-arabic">متابعة الإجراء</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300 text-[10px] font-bold font-arabic">مطابق</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-700 dark:text-slate-300 font-arabic">تأكيد الطلب</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300 text-[10px] font-bold font-arabic">مطابق</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-700 dark:text-slate-300 font-arabic">تحميل الشهادة (PDF، 240 Ko)</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-green-50 dark:bg-emerald-950 text-ma-green-700 dark:text-emerald-300 text-[10px] font-bold font-arabic">مطابق</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-400 line-through font-arabic">اضغط هنا</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600 text-[10px] font-bold font-arabic">تجنّب</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-ma-slate-400 line-through font-arabic">إرسال النموذج</span>
+                  <span class="px-1.5 py-0.5 rounded bg-ma-red-50 dark:bg-red-950 text-ma-red-600 text-[10px] font-bold font-arabic">تجنّب</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTE DE GABARIT -->
+      <section class="rounded-2xl bg-ma-ocean-surface/70 dark:bg-sky-950/40 border border-ma-ocean-200 dark:border-sky-900 p-6 space-y-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-ma-ocean-800 dark:text-sky-300">
+          <i data-lucide="copy-plus" class="w-4 h-4"></i> À propos de ce gabarit
+        </div>
+        <p class="text-xs text-ma-slate-700 dark:text-slate-300 leading-relaxed max-w-3xl">
+          <code class="font-mono">ui-kit_components_fiche.html</code> est le modèle de fiche composant : dupliquer ce fichier
+          pour chaque composant, puis remplacer le contenu des sept rubriques (<code class="font-mono">#fiche-apercu</code> …
+          <code class="font-mono">#fiche-contenu</code>), le fil d’Ariane, les badges de statut/version et les exemples de code.
+          Les identifiants <code class="font-mono">fiche-*</code>, <code class="font-mono">demo-*</code> et <code class="font-mono">tab-*</code>
+          doivent rester uniques dans chaque fiche.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="ui-kit_components_list.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ma-green-700 hover:bg-ma-green-800 text-white text-xs font-bold gov-focus">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i> Catalogue des composants
+          </a>
+          <a href="ui-kit_components_details.html#comp-button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-slate-900 border border-ma-slate-300 dark:border-slate-700 text-xs font-bold text-ma-slate-700 dark:text-slate-300 hover:border-ma-ocean-700 gov-focus">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Section Bouton du kit
+          </a>
+        </div>
+      </section>
+
+      <div class="h-1.5 w-full rounded-full bg-gradient-to-r from-ma-red-600 via-ma-gold-500 via-ma-green-700 to-ma-ocean-700" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS INTERACTIFS — bloc 1 : page de fiche                         -->
+  <!-- ===================================================================== -->
+  <script src="assets/js/ui-kit-fiche.js"></script>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS INTERACTIFS — bloc 2 : menus déroulants de l'en-tête          -->
+  <!-- ===================================================================== -->
+    <!-- Pied de page (composant 8.4 · Pied de page du kit) -->
+  <footer class="overflow-hidden bg-ma-green-800 text-xs text-white">
+      <div class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-7 p-6 sm:grid-cols-2 lg:grid-cols-12 lg:p-7">
+        <!-- 1 · Logo & présentation -->
+        <div class="lg:col-span-4"> 
+          <div class="mb-4 text-white"> 
+            <a href="#" class="flex items-center gap-2 group gov-focus rounded-lg">
+            <div>
+              <img src="assets/img/logo-carte.svg" class="block w-12 rounded-lg" alt="">
+            </div>
+            <div class="min-w-0 max-w-[132px] lg:max-w-[180px] xl:max-w-none">
+              <div class="flex items-center gap-2">
+                <span class="block truncate font-bold text-base sm:text-sm tracking-tight">Design system des services publics marocains</span>
+              </div>
+              <p class="text-lg hidden lg:block" style="letter-spacing: 2px;"> نظام تصميم الخدمات العمومية المغربية </p>
+            </div>
+          </a>
+          </div>
+          <p class="leading-relaxed text-white">Lorem ipsum dolor sit amet, consectetur adipiscing elit, et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat adipiscing et dolore magna aliqua.  </p> 
+        </div>
+        <!-- 2 · Support technique -->
+        <div class="lg:col-span-3">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Contactez-nous  </h5>
+          <ul class="space-y-3">
+            <li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-white"></i><a href="#" onclick="return false" class="hover:text-white">24 Avenue de Lorem ipsum, Imm. 2511 Appt 1, Hay Riad 10000 Rabat - MAROC</a></li>
+            <li class="flex gap-2.5"><i data-lucide="mail" class="h-4 w-4 shrink-0 text-white"></i><a href="mailto:support@domaine.gov.ma" class="hover:text-white">support@domaine.gov.ma</a></li>
+            <li class="flex gap-2.5"><i data-lucide="phone" class="h-4 w-4 shrink-0 text-white"></i><a href="tel:+212537000000" class="hover:text-white">+212 (0) 5 37 00 00 00</a></li>
+          </ul>
+          <div class="mt-5 flex flex-wrap items-center gap-2"> 
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Facebook" aria-label="Facebook"><span class="ico ico-facebook h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="X (Twitter)" aria-label="X (Twitter)"><span class="ico ico-x h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Instagram" aria-label="Instagram"><span class="ico ico-instagram h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="LinkedIn" aria-label="LinkedIn"><span class="ico ico-linkedin h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="YouTube" aria-label="YouTube"><span class="ico ico-youtube h-3.5 w-3.5" aria-hidden="true"></span></a>
+            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="TikTok" aria-label="TikTok"><span class="ico ico-tiktok h-3.5 w-3.5" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <!-- 3 · Menu principal -->
+        <div class="lg:col-span-2">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Menu principal</h5>
+          <ul class="space-y-2.5"> 
+            <li><a href="#" onclick="return false" class="hover:text-white">Prise en main</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Fondamentaux</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Composants</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Modèles</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Accessibilité</a></li>
+            <li><a href="#" onclick="return false" class="hover:text-white">Ressources</a></li> 
+          </ul>
+        </div>
+        <!-- 4 · Liens utiles -->
+        <div class="lg:col-span-3">
+          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Liens utiles</h5>
+          <ul class="space-y-2.5">
+            <li><a href="https://www.alhalalmadania.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de l'État civil <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.cnie.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">CNIE - Carte Nationale d'Identité <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.passeport.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de passeport biométrique <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.idarati.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Guide des procédures administratives <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.chikaya.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail national des réclamations <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+            <li><a href="https://www.maroc.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail National du Maroc <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- Barre de copyright + retour en haut -->
+      <div class="bg-ma-green-900">
+        <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ma-green-800 px-6 py-3 text-[11px] text-white lg:px-7">
+          <p>©2027 Royaume de MAROC - Tous droits réservés à l'Agence de Développement du Digital</p>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <a href="#" onclick="return false" class="hover:text-white">À propos</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Conditions d'utilisation</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Mentions légales</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">FAQ</a><span class="text-white/70" aria-hidden="true">|</span>
+            <a href="#" onclick="return false" class="hover:text-white">Contactez-nous</a>
+            <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="ms-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Retour en haut" aria-label="Retour en haut de page"><i data-lucide="arrow-up" class="h-3.5 w-3.5"></i></button>
+          </div>
+        </div>
+      </div>
+  </footer>
+<script src="assets/js/nav-mega.js"></script>
+</body>
+</html>

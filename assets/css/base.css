@@ -1,0 +1,8 @@
+body { min-width: 320px; font-family: "Plus Jakarta Sans", "Cairo", sans-serif; }
+.gov-focus:focus-visible { outline: 3px solid #C5A059; outline-offset: 2px; }
+html.high-contrast body { filter: contrast(1.12); }
+
+/* Bannière : variante claire puis variante sombre (assets/img/banniere-logo*.svg) */
+.portal-brand-logo .brand-logo-dark { display: none; }
+html.dark .portal-brand-logo .brand-logo-light { display: none; }
+html.dark .portal-brand-logo .brand-logo-dark { display: block; }

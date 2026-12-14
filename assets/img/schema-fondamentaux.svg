@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 130">
+          <rect x="20" y="16" width="104" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <rect x="28" y="24" width="20" height="30" rx="4" fill="#C1272D"/>
+          <rect x="52" y="24" width="20" height="30" rx="4" fill="#006233"/>
+          <rect x="76" y="24" width="20" height="30" rx="4" fill="#C5A059"/>
+          <rect x="100" y="24" width="16" height="30" rx="4" fill="#0F4C81"/>
+          <rect x="132" y="16" width="108" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="148" y="47" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#0F172A">Aa</text>
+          <text x="192" y="46" font-family="Cairo, sans-serif" font-size="20" font-weight="700" fill="#006233">أب</text>
+          <rect x="20" y="70" width="220" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <g fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.7">
+            <rect x="30" y="78" width="24" height="28" rx="3"/><rect x="58" y="78" width="24" height="28" rx="3"/>
+            <rect x="86" y="78" width="24" height="28" rx="3"/><rect x="114" y="78" width="24" height="28" rx="3"/>
+            <rect x="142" y="78" width="24" height="28" rx="3"/><rect x="170" y="78" width="24" height="28" rx="3"/>
+            <rect x="198" y="78" width="32" height="28" rx="3"/>
+          </g>
+        </svg>

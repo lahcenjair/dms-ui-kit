@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130">
+                <!-- Col 1: Rouge (Primary, Hover, Surface) -->
+                <rect x="20" y="14" width="48" height="86" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <path d="M20 21a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v26H20V21z" fill="#C1272D"/>
+                <rect x="20" y="47" width="48" height="27" fill="#9F1D22"/>
+                <path d="M20 74h48v19a7 7 0 0 1-7 7H27a7 7 0 0 1-7-7V74z" fill="#FDF2F2"/>
+                <text x="44" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#FFFFFF">Primary</text>
+                <text x="44" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#FFFFFF">Hover</text>
+                <text x="44" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#9F1D22">Surface</text>
+                <!-- Col 2: Vert -->
+                <rect x="76" y="14" width="48" height="86" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <path d="M76 21a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v26H76V21z" fill="#006233"/>
+                <rect x="76" y="47" width="48" height="27" fill="#004D28"/>
+                <path d="M76 74h48v19a7 7 0 0 1-7 7H83a7 7 0 0 1-7-7V74z" fill="#ECFDF5"/>
+                <text x="100" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#FFFFFF">Primary</text>
+                <text x="100" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#FFFFFF">Hover</text>
+                <text x="100" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#004D28">Surface</text>
+                <!-- Col 3: Or -->
+                <rect x="132" y="14" width="48" height="86" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <path d="M132 21a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v26h-48V21z" fill="#C5A059"/>
+                <rect x="132" y="47" width="48" height="27" fill="#82642D"/>
+                <path d="M132 74h48v19a7 7 0 0 1-7 7h-34a7 7 0 0 1-7-7V74z" fill="#FBF8F1"/>
+                <text x="156" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#0F172A">Primary</text>
+                <text x="156" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#FFFFFF">Hover</text>
+                <text x="156" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#82642D">Surface</text>
+                <!-- Col 4: Bleu Océan -->
+                <rect x="188" y="14" width="48" height="86" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <path d="M188 21a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v26h-48V21z" fill="#0F4C81"/>
+                <rect x="188" y="47" width="48" height="27" fill="#0B3A63"/>
+                <path d="M188 74h48v19a7 7 0 0 1-7 7h-34a7 7 0 0 1-7-7V74z" fill="#EFF6FF"/>
+                <text x="212" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#FFFFFF">Primary</text>
+                <text x="212" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#FFFFFF">Hover</text>
+                <text x="212" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#0B3A63">Surface</text>
+                <!-- Légende -->
+                <text x="44" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#C1272D">Rouge</text>
+                <text x="100" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#006233">Vert</text>
+                <text x="156" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#82642D">Or</text>
+                <text x="212" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#0F4C81">Océan</text>
+              </svg>

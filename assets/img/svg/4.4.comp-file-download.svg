@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130">
+                <rect x="24" y="22" width="212" height="38" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <rect x="34" y="29" width="24" height="24" rx="5" fill="#FDF2F2"/>
+                <text x="46" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#C1272D">PDF</text>
+                <rect x="66" y="34" width="110" height="5" rx="2.5" fill="#0F172A"/>
+                <rect x="66" y="44" width="70" height="4" rx="2" fill="#94A3B8"/>
+                <path d="M214 35v10m-4-4l4 4 4-4" stroke="#0F4C81" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <rect x="24" y="68" width="212" height="38" rx="8" fill="#EFF6FF" stroke="#0F4C81" stroke-width="1.5"/>
+                <rect x="34" y="75" width="24" height="24" rx="5" fill="#C1272D"/>
+                <text x="46" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#FFFFFF">PDF</text>
+                <rect x="66" y="80" width="110" height="5" rx="2.5" fill="#0F4C81"/>
+                <rect x="66" y="90" width="70" height="4" rx="2" fill="#64748B"/>
+                <rect x="202" y="75" width="24" height="24" rx="6" fill="#0F4C81"/>
+                <path d="M214 81v10m-4-4l4 4 4-4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
