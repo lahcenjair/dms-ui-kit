@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="none">
+  <!-- Fond circulaire doux -->
+  <circle cx="100" cy="100" r="84" fill="#EFF6FF"/>
+  <circle cx="100" cy="100" r="66" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="2"/>
+
+  <!-- Motifs géométriques institutionnels subtils -->
+  <circle cx="42" cy="54" r="6" fill="#FDE68A"/>
+  <circle cx="158" cy="56" r="5" fill="#A7F3D0"/>
+  <circle cx="48" cy="150" r="4" fill="#FECACA"/>
+  <rect x="148" y="138" width="12" height="12" rx="3" transform="rotate(18 148 138)" fill="#BFDBFE"/>
+
+  <!-- Dossier administratif -->
+  <path d="M46 72C46 66.4772 50.4772 62 56 62H82L91 72H144C149.523 72 154 76.4772 154 82V140C154 145.523 149.523 150 144 150H56C50.4772 150 46 145.523 46 140V72Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2.5"/>
+  <path d="M46 82C46 76.4772 50.4772 72 56 72H144C149.523 72 154 76.4772 154 82V140C154 145.523 149.523 150 144 150H56C50.4772 150 46 145.523 46 140V82Z" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5"/>
+
+  <!-- Page blanche intérieure (dossier vide) -->
+  <rect x="64" y="54" width="72" height="84" rx="8" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2.5"/>
+  <rect x="76" y="68" width="32" height="6" rx="3" fill="#C5A059"/>
+  <rect x="76" y="82" width="48" height="5" rx="2.5" fill="#CBD5E1"/>
+  <rect x="76" y="93" width="38" height="5" rx="2.5" fill="#E2E8F0"/>
+  <rect x="76" y="104" width="44" height="5" rx="2.5" fill="#E2E8F0"/>
+
+  <!-- Onglet avant du dossier -->
+  <path d="M46 98C46 93.5817 49.5817 90 54 90H146C150.418 90 154 93.5817 154 98V140C154 145.523 149.523 150 144 150H56C50.4772 150 46 145.523 46 140V98Z" fill="#ECFDF5" stroke="#006233" stroke-width="2.5"/>
+  <rect x="82" y="108" width="36" height="6" rx="3" fill="#006233" fill-opacity="0.25"/>
+
+  <!-- Loupe de recherche colorée -->
+  <circle cx="114" cy="108" r="28" fill="#FFFFFF" fill-opacity="0.92" stroke="#0F4C81" stroke-width="4.5"/>
+  <circle cx="114" cy="108" r="20" fill="#EFF6FF"/>
+  <!-- Symbole 0 / aucun résultat dans la loupe -->
+  <path d="M106 100L122 116M122 100L106 116" stroke="#C1272D" stroke-width="4" stroke-linecap="round"/>
+  <!-- Manche de la loupe -->
+  <path d="M135 129L156 150" stroke="#0F4C81" stroke-width="7" stroke-linecap="round"/>
+  <path d="M135 129L156 150" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Pastille compteur 0 -->
+  <circle cx="146" cy="56" r="14" fill="#C1272D" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="146" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">0</text>
+</svg>

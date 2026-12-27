@@ -1,62 +1,113 @@
+// ============================================================================
+// DSM Maroc — Configuration Tailwind
+// 5 palettes institutionnelles à préfixe complet + couleur active dynamique.
+// Toutes les couleurs proviennent des variables de assets/css/colors.css :
+// modifier une teinte de base recalcule automatiquement toute son échelle.
+// Le mode clair/sombre est porté par <html data-theme="light|dark">.
+// ============================================================================
+
+// Convertit une variable CSS de couleur en couleur Tailwind compatible
+// avec les modificateurs d'opacité (bg-ma-theme-700/20, border-…/50, etc.).
+function maColor(varName) {
+  return 'color-mix(in oklab, var(' + varName + ') calc(<alpha-value> * 100%), transparent)';
+}
+
 tailwind.config = {
-  darkMode: 'class',
+  darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
         ma: {
-          red: {
-            surface: '#FDF2F2', // --ma-red-surface
-            hover: '#9F1D22', // --ma-red-hover
-            50: '#FDF2F2',
-            100: '#FBE5E6',
-            200: '#F6C6C8',
-            500: '#DC2626',
-            600: '#C1272D', // --ma-red-primary
-            700: '#9F1D22', // --ma-red-hover
-            800: '#7F171B',
-            900: '#5C1013',
+          // Vert Souverain
+          'royal-green': {
+            DEFAULT: maColor('--ma-royal-green'),
+            50: maColor('--ma-royal-green-50'),
+            100: maColor('--ma-royal-green-100'),
+            200: maColor('--ma-royal-green-200'),
+            300: maColor('--ma-royal-green-300'),
+            400: maColor('--ma-royal-green-400'),
+            500: maColor('--ma-royal-green-500'),
+            600: maColor('--ma-royal-green-600'),
+            700: maColor('--ma-royal-green-700'),
+            800: maColor('--ma-royal-green-800'),
+            900: maColor('--ma-royal-green-900'),
+            950: maColor('--ma-royal-green-950'),
           },
-          green: {
-            50: '#ECFDF5',
-            100: '#D1FAE5',
-            200: '#A7F3D0',
-            600: '#059669',
-            700: '#006233', // --ma-green-sovereign
-            800: '#004D28', // --ma-green-hover
-            900: '#00381D',
+          // Rouge Institutionnel
+          'heritage-red': {
+            DEFAULT: maColor('--ma-heritage-red'),
+            50: maColor('--ma-heritage-red-50'),
+            100: maColor('--ma-heritage-red-100'),
+            200: maColor('--ma-heritage-red-200'),
+            300: maColor('--ma-heritage-red-300'),
+            400: maColor('--ma-heritage-red-400'),
+            500: maColor('--ma-heritage-red-500'),
+            600: maColor('--ma-heritage-red-600'),
+            700: maColor('--ma-heritage-red-700'),
+            800: maColor('--ma-heritage-red-800'),
+            900: maColor('--ma-heritage-red-900'),
+            950: maColor('--ma-heritage-red-950'),
           },
-          gold: {
-            50: '#FBF8F1',
-            100: '#F5EEDB',
-            300: '#E2CE9B',
-            500: '#C5A059', // --ma-gold-royal
-            600: '#A6823E',
-            700: '#82642D',
+          // Or Royal Saharien
+          'sahara-gold': {
+            DEFAULT: maColor('--ma-sahara-gold'),
+            50: maColor('--ma-sahara-gold-50'),
+            100: maColor('--ma-sahara-gold-100'),
+            200: maColor('--ma-sahara-gold-200'),
+            300: maColor('--ma-sahara-gold-300'),
+            400: maColor('--ma-sahara-gold-400'),
+            500: maColor('--ma-sahara-gold-500'),
+            600: maColor('--ma-sahara-gold-600'),
+            700: maColor('--ma-sahara-gold-700'),
+            800: maColor('--ma-sahara-gold-800'),
+            900: maColor('--ma-sahara-gold-900'),
+            950: maColor('--ma-sahara-gold-950'),
           },
-          ocean: {
-            surface: '#EFF6FF', // --ma-ocean-surface
-            50: '#EFF6FF',
-            100: '#DBEAFE',
-            200: '#BFDBFE',
-            500: '#2563EB',
-            600: '#1D5E96',
-            700: '#0F4C81', // --ma-ocean-atlantic
-            800: '#0B3A63', // --ma-ocean-hover
-            900: '#082947',
+          // Bleu Océan Atlantique
+          'ocean-blue': {
+            DEFAULT: maColor('--ma-ocean-blue'),
+            50: maColor('--ma-ocean-blue-50'),
+            100: maColor('--ma-ocean-blue-100'),
+            200: maColor('--ma-ocean-blue-200'),
+            300: maColor('--ma-ocean-blue-300'),
+            400: maColor('--ma-ocean-blue-400'),
+            500: maColor('--ma-ocean-blue-500'),
+            600: maColor('--ma-ocean-blue-600'),
+            700: maColor('--ma-ocean-blue-700'),
+            800: maColor('--ma-ocean-blue-800'),
+            900: maColor('--ma-ocean-blue-900'),
+            950: maColor('--ma-ocean-blue-950'),
           },
-          slate: {
-            50: '#F8FAFC',
-            100: '#F1F5F9',
-            200: '#E2E8F0',
-            300: '#CBD5E1',
-            400: '#94A3B8',
-            500: '#64748B',
-            600: '#475569',
-            700: '#334155',
-            800: '#1E293B',
-            900: '#0F172A',
-          }
-        }
+          // Ardoise de l'Atlas
+          'atlas-slate': {
+            DEFAULT: maColor('--ma-atlas-slate'),
+            50: maColor('--ma-atlas-slate-50'),
+            100: maColor('--ma-atlas-slate-100'),
+            200: maColor('--ma-atlas-slate-200'),
+            300: maColor('--ma-atlas-slate-300'),
+            400: maColor('--ma-atlas-slate-400'),
+            500: maColor('--ma-atlas-slate-500'),
+            600: maColor('--ma-atlas-slate-600'),
+            700: maColor('--ma-atlas-slate-700'),
+            800: maColor('--ma-atlas-slate-800'),
+            900: maColor('--ma-atlas-slate-900'),
+            950: maColor('--ma-atlas-slate-950'),
+          },
+          // Couleur active : pilotée par html[data-color] dans colors.css
+          theme: {
+            50: maColor('--ma-theme-50'),
+            100: maColor('--ma-theme-100'),
+            200: maColor('--ma-theme-200'),
+            300: maColor('--ma-theme-300'),
+            400: maColor('--ma-theme-400'),
+            500: maColor('--ma-theme-500'),
+            600: maColor('--ma-theme-600'),
+            700: maColor('--ma-theme-700'),
+            800: maColor('--ma-theme-800'),
+            900: maColor('--ma-theme-900'),
+            950: maColor('--ma-theme-950'),
+          },
+        },
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
@@ -64,7 +115,7 @@ tailwind.config = {
         kufi: ['"Noto Kufi Arabic"', 'sans-serif'],
         tifinagh: ['"Noto Sans Tifinagh"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
-      }
-    }
-  }
-}
+      },
+    },
+  },
+};

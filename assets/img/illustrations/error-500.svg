@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="none">
+  <!-- Halo de fond clair homogène avec 404 et 503 -->
+  <circle cx="100" cy="100" r="84" fill="#FEF2F2"/>
+  <circle cx="100" cy="100" r="66" fill="#FFFFFF" stroke="#FECACA" stroke-width="2"/>
+
+  <!-- Motifs géométriques -->
+  <circle cx="158" cy="54" r="5" fill="#FECACA"/>
+  <circle cx="42" cy="144" r="5" fill="#FDE68A"/>
+  <rect x="150" y="140" width="10" height="10" rx="2.5" transform="rotate(20 150 140)" fill="#BFDBFE"/>
+
+  <!-- Baie serveur style clair (2 unités empilées) -->
+  <rect x="44" y="54" width="112" height="36" rx="9" fill="#F8FAFC" stroke="#0F4C81" stroke-width="2.5"/>
+  <circle cx="62" cy="72" r="4.5" fill="#006233"/>
+  <circle cx="76" cy="72" r="4.5" fill="#C5A059"/>
+  <rect x="94" y="68" width="46" height="8" rx="4" fill="#CBD5E1"/>
+
+  <rect x="44" y="96" width="112" height="36" rx="9" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+  <circle cx="62" cy="114" r="4.5" fill="#C1272D"/>
+  <circle cx="76" cy="114" r="4.5" fill="#FCA5A5"/>
+  <rect x="94" y="110" width="46" height="8" rx="4" fill="#FECACA"/>
+
+  <!-- Pastille d'alerte (!) en haut à droite -->
+  <circle cx="148" cy="54" r="16" fill="#C1272D" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="145.75" y="44" width="4.5" height="11.5" rx="2.25" fill="#FFFFFF"/>
+  <circle cx="148" cy="61" r="2.4" fill="#FFFFFF"/>
+
+  <!-- Badge Error 500 en bas -->
+  <rect x="44" y="128" width="112" height="28" rx="14" fill="#C1272D" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="100" y="146.5" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, Plus Jakarta Sans, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.4">Error 500</text>
+</svg>

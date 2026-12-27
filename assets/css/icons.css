@@ -72,3 +72,71 @@
   -webkit-mask-image: url("../img/icons/youtube.svg");
   mask-image: url("../img/icons/youtube.svg");
 }
+.ico-arrow-left {
+  -webkit-mask-image: url("../img/icons/arrow-left.svg");
+  mask-image: url("../img/icons/arrow-left.svg");
+}
+.ico-chevron-down {
+  -webkit-mask-image: url("../img/icons/chevron-down.svg");
+  mask-image: url("../img/icons/chevron-down.svg");
+}
+.ico-search {
+  -webkit-mask-image: url("../img/icons/search.svg");
+  mask-image: url("../img/icons/search.svg");
+}
+.ico-download {
+  -webkit-mask-image: url("../img/icons/download.svg");
+  mask-image: url("../img/icons/download.svg");
+}
+.ico-upload {
+  -webkit-mask-image: url("../img/icons/upload.svg");
+  mask-image: url("../img/icons/upload.svg");
+}
+.ico-check {
+  -webkit-mask-image: url("../img/icons/check.svg");
+  mask-image: url("../img/icons/check.svg");
+}
+.ico-close {
+  -webkit-mask-image: url("../img/icons/close.svg");
+  mask-image: url("../img/icons/close.svg");
+}
+.ico-info {
+  -webkit-mask-image: url("../img/icons/info.svg");
+  mask-image: url("../img/icons/info.svg");
+}
+.ico-alert-triangle {
+  -webkit-mask-image: url("../img/icons/alert-triangle.svg");
+  mask-image: url("../img/icons/alert-triangle.svg");
+}
+.ico-calendar {
+  -webkit-mask-image: url("../img/icons/calendar.svg");
+  mask-image: url("../img/icons/calendar.svg");
+}
+.ico-clock {
+  -webkit-mask-image: url("../img/icons/clock.svg");
+  mask-image: url("../img/icons/clock.svg");
+}
+.ico-map-pin {
+  -webkit-mask-image: url("../img/icons/map-pin.svg");
+  mask-image: url("../img/icons/map-pin.svg");
+}
+.ico-phone {
+  -webkit-mask-image: url("../img/icons/phone.svg");
+  mask-image: url("../img/icons/phone.svg");
+}
+.ico-user {
+  -webkit-mask-image: url("../img/icons/user.svg");
+  mask-image: url("../img/icons/user.svg");
+}
+.ico-file-text {
+  -webkit-mask-image: url("../img/icons/file-text.svg");
+  mask-image: url("../img/icons/file-text.svg");
+}
+.ico-figma {
+  -webkit-mask-image: url("../img/icons/figma.svg");
+  mask-image: url("../img/icons/figma.svg");
+}
+.ico-github {
+  -webkit-mask-image: url("../img/icons/github.svg");
+  mask-image: url("../img/icons/github.svg");
+}

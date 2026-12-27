@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie du bandeau d’avis important">
+  <defs>
+    <pattern id="grid-comp-notice-banner" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-notice-banner)"/>
+  
+    <rect x="66" y="76" width="428" height="56" rx="10" fill="#0F4C81"/>
+    <circle cx="96" cy="104" r="12" fill="rgba(255,255,255,0.16)"/>
+    <text x="96" y="108" text-anchor="middle" fill="#E2C58B" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">!</text>
+    <text x="118" y="101" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Maintenance planifiée :</text>
+    <text x="252" y="101" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Interruption dimanche 02h–04h.</text>
+    <text x="118" y="118" fill="#E2C58B" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">Consulter les services alternatifs →</text>
+    <rect x="458" y="92" width="24" height="24" rx="6" fill="rgba(255,255,255,0.15)"/>
+    <text x="470" y="108" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">×</text>
+    <line x1="96" y1="92" x2="96" y2="48" stroke="#0F4C81" stroke-width="1.5"/><circle cx="96" cy="36" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="96" y="40" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="112" y="40" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Icône urgence</text>
+    <line x1="200" y1="88" x2="224" y2="42" stroke="#006233" stroke-width="1.5"/><circle cx="230" cy="36" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="230" y="40" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="246" y="40" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Intitulé fort</text>
+    <line x1="250" y1="132" x2="250" y2="162" stroke="#0F172A" stroke-width="1.5"/><circle cx="250" cy="174" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="250" y="178" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="266" y="178" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Consigne &amp; horaire</text>
+    <line x1="470" y1="92" x2="470" y2="48" stroke="#82642D" stroke-width="1.5"/><circle cx="470" cy="36" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="470" y="40" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="454" y="40" text-anchor="end" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Fermeture</text>
+  
+</svg>

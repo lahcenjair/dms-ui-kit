@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="380" viewBox="0 0 480 380" fill="none" role="img" aria-label="Illustration de connexion sécurisée et identité numérique CNIE">
+  <defs>
+    <linearGradient id="authBg" x1="0" y1="0" x2="480" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="70%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1E4D3B"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="110" y1="100" x2="365" y2="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2CE9B"/>
+      <stop offset="100%" stop-color="#C5A059"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="330" y1="185" x2="395" y2="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#006233"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#020617" flood-opacity="0.28"/>
+    </filter>
+    <pattern id="zellige" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M24 2L30 18L46 24L30 30L24 46L18 30L2 24L18 18Z" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" fill="none"/>
+      <circle cx="24" cy="24" r="3" fill="#C5A059" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <!-- Subtle backdrop & Moroccan geometric pattern -->
+  <rect width="480" height="380" rx="20" fill="url(#authBg)"/>
+  <rect width="480" height="380" rx="20" fill="url(#zellige)"/>
+
+  <!-- Ambient glowing orbs -->
+  <circle cx="95" cy="80" r="95" fill="#10B981" fill-opacity="0.08"/>
+  <circle cx="400" cy="310" r="110" fill="#94A3B8" fill-opacity="0.14"/>
+  <circle cx="380" cy="70" r="55" fill="#C5A059" fill-opacity="0.12"/>
+
+  <!-- Subtle orbit rings -->
+  <circle cx="240" cy="192" r="138" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="6 6"/>
+  <circle cx="240" cy="192" r="108" stroke="url(#goldAccent)" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <!-- Secondary floating OTP phone card (top left) -->
+  <g filter="url(#softShadow)" transform="translate(54 68) rotate(-7)">
+    <rect x="0" y="0" width="114" height="68" rx="14" fill="#0F172A" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <circle cx="22" cy="24" r="10" fill="#0F4C81"/>
+    <path d="M18.5 24.2L21 26.7L25.5 21.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="40" y="17" width="56" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.7"/>
+    <rect x="40" y="26" width="42" height="4" rx="2" fill="#64748B" fill-opacity="0.6"/>
+    <!-- 4 OTP boxes -->
+    <rect x="14" y="42" width="18" height="16" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+    <rect x="37" y="42" width="18" height="16" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+    <rect x="60" y="42" width="18" height="16" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+    <rect x="83" y="42" width="18" height="16" rx="4" fill="#1E293B" stroke="#C5A059" stroke-width="1"/>
+    <circle cx="23" cy="50" r="2.2" fill="#FFFFFF"/>
+    <circle cx="46" cy="50" r="2.2" fill="#FFFFFF"/>
+    <circle cx="69" cy="50" r="2.2" fill="#FFFFFF"/>
+    <rect x="91" y="45" width="2" height="10" rx="1" fill="#E2CE9B"/>
+  </g>
+
+  <!-- Primary CNIE Digital ID Card -->
+  <g filter="url(#softShadow)">
+    <rect x="112" y="116" width="256" height="158" rx="18" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+    <!-- Top official tricolor stripe -->
+    <path d="M130 116H350C359.941 116 368 124.059 368 134V142H112V134C112 124.059 120.059 116 130 116Z" fill="#006233"/>
+    <rect x="112" y="142" width="256" height="4" fill="#C1272D"/>
+    <rect x="112" y="146" width="256" height="2" fill="#C5A059"/>
+
+    <!-- Card header text bars -->
+    <rect x="130" y="125" width="76" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/>
+    <rect x="130" y="133" width="48" height="3.5" rx="1.75" fill="#E2CE9B" fill-opacity="0.9"/>
+    <rect x="314" y="124" width="38" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.18"/>
+    <circle cx="322" cy="129" r="2.5" fill="#E2CE9B"/>
+    <rect x="328" y="127.5" width="18" height="3" rx="1.5" fill="#FFFFFF"/>
+
+    <!-- Citizen portrait silhouette -->
+    <rect x="130" y="164" width="66" height="82" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <circle cx="163" cy="192" r="14" fill="#0F4C81" fill-opacity="0.82"/>
+    <path d="M139 238C139 222.536 149.745 212 163 212C176.255 212 187 222.536 187 238V244H139V238Z" fill="#0F4C81" fill-opacity="0.72"/>
+
+    <!-- Chip & identity lines -->
+    <rect x="214" y="166" width="28" height="20" rx="4" fill="url(#goldAccent)" stroke="#82642D" stroke-width="0.9"/>
+    <line x1="223" y1="166" x2="223" y2="186" stroke="#82642D" stroke-width="0.8" stroke-opacity="0.6"/>
+    <line x1="233" y1="166" x2="233" y2="186" stroke="#82642D" stroke-width="0.8" stroke-opacity="0.6"/>
+    <line x1="214" y1="176" x2="242" y2="176" stroke="#82642D" stroke-width="0.8" stroke-opacity="0.6"/>
+
+    <!-- NFC contactless arcs -->
+    <path d="M254 170C257 173 257 179 254 182" stroke="#0F4C81" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+    <path d="M259 166C264 171 264 181 259 186" stroke="#0F4C81" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Data fields -->
+    <rect x="214" y="198" width="128" height="7" rx="3.5" fill="#0F172A" fill-opacity="0.85"/>
+    <rect x="214" y="212" width="96" height="5" rx="2.5" fill="#64748B" fill-opacity="0.55"/>
+    <rect x="214" y="224" width="114" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.45"/>
+
+    <!-- MRZ-style bottom bar -->
+    <rect x="130" y="254" width="180" height="4" rx="2" fill="#CBD5E1"/>
+    <rect x="130" y="262" width="136" height="4" rx="2" fill="#CBD5E1" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Verified Shield Badge (bottom right) -->
+  <g filter="url(#softShadow)" transform="translate(324 196)">
+    <path d="M36 4L66 16V40C66 59 52.5 74.5 36 80C19.5 74.5 6 59 6 40V16L36 4Z" fill="url(#shieldGrad)" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M24.5 41.5L32.5 49.5L48.5 32.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Floating e-ID lock pill (bottom left) -->
+  <g filter="url(#softShadow)" transform="translate(76 268)">
+    <rect x="0" y="0" width="154" height="42" rx="21" fill="#FFFFFF" fill-opacity="0.96"/>
+    <circle cx="22" cy="21" r="13" fill="#EFF6FF"/>
+    <rect x="17" y="20" width="10" height="8" rx="2" fill="#0F4C81"/>
+    <path d="M19 20V17.5C19 15.8431 20.3431 14.5 22 14.5C23.6569 14.5 25 15.8431 25 17.5V20" stroke="#0F4C81" stroke-width="1.6"/>
+    <rect x="42" y="14" width="76" height="5" rx="2.5" fill="#0F172A"/>
+    <rect x="42" y="23" width="94" height="4" rx="2" fill="#059669" fill-opacity="0.8"/>
+  </g>
+
+  <!-- Floating security accent pill (top right) -->
+  <g transform="translate(320 68)">
+    <rect x="0" y="0" width="94" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.28"/>
+    <circle cx="16" cy="15" r="5" fill="#34D399"/>
+    <rect x="28" y="12.5" width="50" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.9"/>
+  </g>
+</svg>

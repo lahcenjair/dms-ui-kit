@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Illustration dossier vide">
+  <circle cx="90" cy="68" r="52" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="42" cy="40" r="4" fill="#CBD5E1"/>
+  <circle cx="142" cy="48" r="5" fill="#DBEAFE"/>
+  <circle cx="136" cy="100" r="3.5" fill="#D1FAE5"/>
+  <rect x="52" y="42" width="76" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M52 54 h76" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="62" cy="48" r="2.2" fill="#C1272D"/>
+  <circle cx="69" cy="48" r="2.2" fill="#C5A059"/>
+  <circle cx="76" cy="48" r="2.2" fill="#006233"/>
+  <path d="M68 70 h16 l4 4 h24 a3 3 0 0 1 3 3 v13 a3 3 0 0 1 -3 3 h-44 a3 3 0 0 1 -3 -3 v-17 a3 3 0 0 1 3 -3 z" fill="#EFF6FF" stroke="#0F4C81" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="114" cy="88" r="13" fill="#FFFFFF" stroke="#006233" stroke-width="2"/>
+  <path d="M114 82 v12 m-6 -6 h12" stroke="#006233" stroke-width="2" stroke-linecap="round"/>
+</svg>

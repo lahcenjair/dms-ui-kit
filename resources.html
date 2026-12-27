@@ -1,222 +1,1290 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr" dir="ltr" data-color="royal-green" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/img/brand/dsm/logo-egov-dsm.png">
   <title>Ressources - Design System des services publics marocains</title>
-
+  <meta name="description" content="76+ composants et modèles avec Auto-Layout, variantes d&#x27;états, styles typographiques trilingues (FR/AR/Tifinagh) et modes Clair/Sombre." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DSM Maroc v2.1 — Design System des Services Publics Marocains" />
+  <meta property="og:title" content="Ressources - Design System des services publics marocains" />
+  <meta property="og:description" content="76+ composants et modèles avec Auto-Layout, variantes d&#x27;états, styles typographiques trilingues (FR/AR/Tifinagh) et modes Clair/Sombre." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ressources - Design System des services publics marocains" />
+  <meta name="twitter:description" content="76+ composants et modèles avec Auto-Layout, variantes d&#x27;états, styles typographiques trilingues (FR/AR/Tifinagh) et modes Clair/Sombre." />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Plus Jakarta Sans (Latin), Cairo & Noto Kufi Arabic (Arabe), Noto Sans Tifinagh (Amazigh), JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=JetBrains+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Tifinagh&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Polices de caractères : chargement centralisé -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/themes.js"></script>
 
+  <link rel="stylesheet" href="assets/css/colors.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/icons.css">
   <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
 </head>
-<body class="min-h-screen flex flex-col bg-ma-slate-50 dark:bg-slate-950 text-ma-slate-800 dark:text-slate-100 antialiased">
+<body class="min-h-screen flex flex-col bg-ma-atlas-slate-50 dark:bg-slate-950 text-ma-atlas-slate-800 dark:text-slate-100 antialiased">
+
+  <!-- Lien d'évitement -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-ma-theme-800 focus:text-white focus:text-xs focus:font-bold focus:shadow-lg gov-focus">
+    Aller au contenu principal
+  </a>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite" aria-atomic="true"></div>
+
   <!-- Bandeau Souverain d'État -->
-   <div class="bg-[var(--ma-green-hover)] text-white text-xs py-1.5 border-b border-ma-gold-500/40">
-      <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0 flex-1" id="alert-ticker" dir="ltr">
-          <i data-lucide="info" class="w-4 h-4 text-ma-gold-300 shrink-0" aria-hidden="true"></i>
-          <div class="h-4 overflow-hidden flex-1 min-w-0" id="alert-window" role="status" aria-live="polite">
-            <div id="alert-rotator">
-              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap">
-                <span class="text-ma-gold-300">Vigilance météorologique :</span>
-                <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+  <div class="bg-ma-theme-800 dark:bg-slate-900 text-white text-xs py-1.5 border-b border-ma-sahara-gold-500/40 dark:border-white/10">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center sm:justify-between gap-2">
+      <div class="flex items-center justify-center sm:justify-start gap-2.5 min-w-0 max-w-full sm:flex-1" id="alert-ticker" dir="ltr">
+        <i data-lucide="info" class="w-4 h-4 text-ma-sahara-gold-300 shrink-0" aria-hidden="true"></i>
+        <div class="h-4 overflow-hidden min-w-0 sm:flex-1" id="alert-window" role="status" aria-live="polite">
+          <div id="alert-rotator">
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap">
+              <span class="text-ma-sahara-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Actualité :</span>
+              <span class="font-normal"> Calendrier électoral et modalités de vote disponibles.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Démarches en ligne :</span>
+              <span class="font-normal"> Idarati.ma disponible 24h/24 pour vos démarches.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Santé publique :</span>
+              <span class="font-normal"> Campagne de vaccination ouverte dans tout le Royaume.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Info trafic :</span>
+              <span class="font-normal"> Travaux sur l'autoroute A3 — circulation alternée.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center sm:justify-end gap-2 shrink-0">
+        <div class="flex items-center h-8 bg-white/10 rounded-md p-0.5 border border-white/25" role="group" aria-label="Sélecteur de langue">
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold bg-white text-ma-theme-800 transition" aria-pressed="true"><span class="hidden md:inline">Français</span><span class="md:hidden">FR</span></button>
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-arabic transition" aria-pressed="false"><span class="hidden md:inline">العربية</span><span class="md:hidden font-sans">AR</span></button>
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-tifinagh transition" aria-pressed="false"><span class="hidden md:inline">ⵜⴰⵎⴰⵣⵉⵖⵜ</span><span class="md:hidden font-sans">AMZ</span></button>
+        </div>
+        <button type="button" onclick="toggleDarkMode()" id="header-theme-btn" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Paramètres d'affichage : Clair / Sombre" title="Paramètres d'affichage : Clair / Sombre">
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4" aria-hidden="true"></i>
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-ma-sahara-gold-300 hidden" aria-hidden="true"></i>
+          <span id="theme-label" class="sr-only">Mode Sombre</span>
+        </button>
+
+        <div class="relative" data-header-dropdown="color">
+          <button type="button" id="header-color-btn" onclick="toggleHeaderDropdown('header-color-btn', 'header-color-panel', event)" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-haspopup="listbox" aria-expanded="false" aria-controls="header-color-panel" aria-label="Palette institutionnelle : choisir la couleur principale" title="Couleur principale">
+            <i data-lucide="palette" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <div id="header-color-panel" class="hidden absolute end-0 mt-2 w-56 rounded-xl bg-white dark:bg-slate-900 text-ma-atlas-slate-800 dark:text-slate-100 border border-ma-atlas-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50 p-1.5" role="listbox" aria-label="Couleur principale">
+              <button type="button" role="option" data-theme-option="royal-green" aria-selected="true" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-royal-green" aria-hidden="true"></span>
+                <span>Vert Souverain</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="heritage-red" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-heritage-red" aria-hidden="true"></span>
+                <span>Rouge Institutionnel</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="sahara-gold" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-sahara-gold" aria-hidden="true"></span>
+                <span>Or Royal Saharien</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="ocean-blue" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-ocean-blue" aria-hidden="true"></span>
+                <span>Bleu Océan Atlantique</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="atlas-slate" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-atlas-slate" aria-hidden="true"></span>
+                <span>Ardoise de l'Atlas</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+          </div>
+        </div>
+        <button type="button" onclick="toggleHighContrast()" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Outils d'accessibilité : contraste renforcé" title="Outils d'accessibilité : contraste renforcé">
+          <i data-lucide="accessibility" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Menu utilisateur" title="Menu utilisateur">
+          <i data-lucide="user-round" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête principal -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-ma-atlas-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex justify-between items-center gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 gov-focus" aria-label="Ouvrir le menu" aria-controls="primary-navigation" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+
+        <a href="index.html" class="flex items-center group gov-focus rounded-lg my-5" aria-label="Design system des services publics marocains — Accueil">
+          <span class="portal-brand-logo ds-header-logo">
+            <img src="assets/img/brand/dsm/logo-egov-dsm_ltr_light.svg" class="ds-header-logo-img brand-logo-light h-8 sm:h-9 md:h-10 lg:h-11 w-auto" alt="">
+            <img src="assets/img/brand/dsm/logo-egov-dsm_ltr_dark.svg" class="ds-header-logo-img brand-logo-dark h-8 sm:h-9 md:h-10 lg:h-11 w-auto" alt="" aria-hidden="true">
+          </span>
+        </a>
+      </div>
+
+      <!-- Barre de recherche globale -->
+      <div class="hidden md:flex flex-1 min-w-0 items-center">
+        <div class="w-full flex items-center gap-2 px-3 py-1.5 bg-ma-atlas-slate-50 dark:bg-slate-800 border border-ma-atlas-slate-300 dark:border-slate-700 rounded-lg focus-within:bg-white dark:focus-within:bg-slate-800 focus-within:border-ma-theme-700 focus-within:ring-2 focus-within:ring-ma-theme-700/20 transition">
+          <i data-lucide="search" class="w-4 h-4 text-ma-atlas-slate-400 shrink-0" aria-hidden="true"></i>
+          <label for="component-search" class="sr-only">Rechercher dans les ressources</label>
+          <input
+            type="text"
+            id="component-search"
+            oninput="filterComponents(this.value)"
+            placeholder="Rechercher : Figma, logo, icône, playground, roadmap (Ctrl+K)..."
+            class="flex-1 min-w-0 py-1 text-sm bg-transparent text-ma-atlas-slate-900 dark:text-white outline-none"
+          />
+          <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-ma-atlas-slate-400 bg-white dark:bg-slate-700 border border-ma-atlas-slate-200 dark:border-slate-600 rounded">Ctrl+K</kbd>
+        </div>
+      </div>
+
+      <div class="portal-brand-logo hidden sm:flex shrink-0 items-center">
+        <img src="assets/img/brand/emblem/logo-emblem-full-rtl_light.svg" class="h-16 brand-logo-light" alt="Logo du portail">
+        <img src="assets/img/brand/emblem/logo-emblem-full-rtl_dark.svg" class="h-16 brand-logo-dark" alt="" aria-hidden="true">
+      </div>
+    </div>
+
+    <!-- Menu principal -->
+    <nav id="primary-navigation" class="hidden lg:block bg-ma-atlas-slate-50 dark:bg-slate-800 border-b border-ma-atlas-slate-200 dark:border-slate-700 shadow-sm max-h-[calc(100vh-4rem)] overflow-y-auto lg:max-h-none lg:overflow-visible" aria-label="Menu principal">
+      <div class="ds-primary-nav-row relative max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col items-stretch gap-0 lg:flex-row lg:flex-wrap lg:items-stretch lg:gap-0">
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="index.html" class="flex-1 lg:flex-none inline-flex items-center text-start px-4 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Accueil</a>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="getting-started.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Prise en main</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-1" aria-label="Sous-menu Prise en main">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-1" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="getting-started.html#sec-intro" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Démarrage rapide</a></li>
+              <li><a href="getting-started.html#sec-designers" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Kit Figma & jetons</a></li>
+              <li><a href="getting-started.html#sec-developpeurs" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Installation & intégration</a></li>
+              <li><a href="getting-started.html#sec-conformite" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Checklist de conformité</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="fundamentals.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Fondamentaux</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-2" aria-label="Sous-menu Fondamentaux">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-2" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="fundamentals.html#cat-foundations" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Toutes les fondations</a></li>
+              <li><a href="1.comp-colors.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Couleurs & jetons</a></li>
+              <li><a href="2.comp-typography.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Typographie & écritures</a></li>
+              <li><a href="3.comp-layout-tokens.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Espacements, rayons & ombres</a></li>
+              <li><a href="4.comp-grid-system.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Grille 12 colonnes</a></li>
+              <li><a href="5.comp-bilingual-rtl.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bilinguisme & RTL</a></li>
+              <li><a href="6.comp-design-tokens.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Jetons de design</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="components.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Composants</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-3" aria-label="Sous-menu Composants">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-3" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="components.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Tous les composants</a></li>
+              <li><a href="components.html#cat-actions" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Actions & déclencheurs</a></li>
+              <li><a href="components.html#cat-forms" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Formulaires administratifs</a></li>
+              <li><a href="components.html#cat-content" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Contenu éditorial & métier</a></li>
+              <li><a href="components.html#cat-status" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Statut & retours</a></li>
+              <li><a href="components.html#cat-navigation" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Navigation & architecture</a></li>
+              <li><a href="components.html#cat-crosscutting" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Éléments transverses</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="page-templates.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Modèles</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-4" aria-label="Sous-menu Modèles">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-4" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="page-templates.html#cat-layout" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Tous les modèles</a></li>
+              <li><a href="1.comp-header.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">En-tête officiel</a></li>
+              <li><a href="3.comp-mega-menu.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Méga-menu principal</a></li>
+              <li><a href="4.comp-footer.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Pied de page</a></li>
+              <li><a href="5.comp-layout-home.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bannière d'accueil</a></li>
+              <li><a href="6.comp-layout-services.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Services</a></li>
+              <li><a href="13.comp-layout-contact.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Contact</a></li>
+              <li><a href="14.comp-layout-errors.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Pages d'erreur</a></li>
+              <li><a href="16.comp-layout-tracking.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Suivi de dossier</a></li>
+              <li><a href="17.comp-layout-auth.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Connexion &amp; inscription</a></li>
+              <li><a href="18.comp-layout-dashboard.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Espace citoyen</a></li>
+              <li><a href="19.comp-layout-wizard.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Démarche multi-étapes</a></li>
+              <li><a href="20.comp-layout-payment.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Paiement &amp; reçu</a></li>
+              <li><a href="21.comp-layout-directory.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Annuaire des agences</a></li>
+              <li><a href="22.comp-layout-appointment.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Prise de rendez-vous</a></li>
+              <li><a href="23.comp-layout-feedback.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Réclamation &amp; avis</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="accessibility.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Accessibilité</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-5" aria-label="Sous-menu Accessibilité">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-5" class="ds-nav-submenu lg:absolute lg:top-full lg:end-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="accessibility.html#sec-intro" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Vue d'ensemble</a></li>
+              <li><a href="accessibility.html#sec-referentiel" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Standards & engagements</a></li>
+              <li><a href="accessibility.html#sec-guides" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bonnes pratiques par métier</a></li>
+              <li><a href="accessibility.html#sec-tests" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Tests & audit</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between bg-ma-theme-50 dark:bg-ma-theme-950/60 border-b-[3px] border-ma-theme-700 dark:border-ma-theme-500 text-ma-theme-700 dark:text-ma-theme-300">
+            <a href="resources.html" aria-current="page" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-theme-700 dark:text-ma-theme-300">Ressources</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-theme-700 dark:text-ma-theme-300 hover:bg-black/5 dark:hover:bg-white/10" aria-expanded="false" aria-controls="nav-sub-6" aria-label="Sous-menu Ressources">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-6" class="ds-nav-submenu lg:absolute lg:top-full lg:end-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="resources.html#sec-assets" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bibliothèques & actifs</a></li>
+              <li><a href="resources.html#sec-playground" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Studio interactif</a></li>
+              <li><a href="resources.html#sec-changelog" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Historique des versions</a></li>
+              <li><a href="resources.html#sec-licence" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Licence & cadre d'usage</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="about.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">À propos</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-7" aria-label="Sous-menu À propos">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-7" class="ds-nav-submenu lg:absolute lg:top-full lg:end-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="about.html#sec-intro" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Présentation ADD</a></li>
+              <li><a href="about.html#sec-projet" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Vision & principes</a></li>
+              <li><a href="about.html#sec-gouvernance" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Gouvernance & cycle de vie</a></li>
+              <li><a href="about.html#sec-contribuer" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Contribuer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEUR PRINCIPAL : SIDEBAR + CONTENU RESSOURCES                    -->
+  <!-- ===================================================================== -->
+  <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex relative gap-8 flex-1 w-full">
+
+    <!-- SIDEBAR DE NAVIGATION -->
+    <aside id="sidebar" class="overflow-visible h-auto hidden lg:sticky lg:top-[137px] z-30 lg:w-72 self-start bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 shrink-0 my-8 rounded-2xl lg:block" aria-label="Sommaire Ressources">
+      <div class="p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-ma-atlas-slate-500 dark:text-slate-400">Sommaire</span>
+          <span class="px-2 py-0.5 rounded-full bg-ma-royal-green-50 dark:bg-emerald-950 border border-ma-royal-green-200 dark:border-emerald-800 text-[10px] font-bold text-ma-royal-green-700 dark:text-emerald-300">v2.1.0</span>
+        </div>
+
+        <nav class="text-xs space-y-1" aria-label="Navigation thématique : Ressources">
+          <!-- 1. Kit Figma, icônes, logos -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="true" aria-controls="ds-res-1" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-400 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 gov-focus">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span class="truncate">01 · Kits & Assets</span></span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron" aria-hidden="true"></i>
+            </button>
+            <ul id="ds-res-1" class="ds-acc-panel space-y-0.5 text-ma-atlas-slate-700 dark:text-slate-300 mt-0.5">
+              <li><a href="#assets-figma" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">Kit Figma & Tokens JSON</a></li> 
+              <li><a href="#assets-official-emblem" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">Armoiries officielles du Maroc</a></li>
+              <li><a href="#assets-howiya" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">HOWIYA · Mon identité numérique</a></li>
+              <li><a href="#assets-icons" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">Icônes du kit (15+)</a></li>
+            </ul>
+          </div>
+
+          <!-- 2. Playground -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-res-2" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-400 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 gov-focus">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="terminal" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span class="truncate">02 · Playground</span></span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron" aria-hidden="true"></i>
+            </button>
+            <ul id="ds-res-2" class="ds-acc-panel space-y-0.5 text-ma-atlas-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#res-playground-card" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">Bac à sable en direct</a></li>
+            </ul>
+          </div>
+
+          <!-- 3. Changelog et roadmap -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-res-3" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-400 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 gov-focus">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span class="truncate">03 · Changelog & Roadmap</span></span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron" aria-hidden="true"></i>
+            </button>
+            <ul id="ds-res-3" class="ds-acc-panel space-y-0.5 text-ma-atlas-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#changelog-history" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">Journal des versions</a></li>
+              <li><a href="#changelog-roadmap" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">Feuille de route 2027</a></li>
+            </ul>
+          </div>
+
+          <!-- 4. Licence & réutilisation -->
+          <div class="ds-acc-item">
+            <button type="button" aria-expanded="false" aria-controls="ds-res-4" class="ds-acc-head w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-400 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 gov-focus">
+              <span class="flex min-w-0 items-center gap-2 text-start"><i data-lucide="file-badge" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span class="truncate">04 · Licence & Cadre</span></span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ds-acc-chevron" aria-hidden="true"></i>
+            </button>
+            <ul id="ds-res-4" class="ds-acc-panel space-y-0.5 text-ma-atlas-slate-700 dark:text-slate-300 mt-0.5" hidden>
+              <li><a href="#res-licence-card" class="block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">Conditions de réutilisation</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="pt-4 border-t border-ma-atlas-slate-100 dark:border-slate-800 space-y-3">
+          <div class="rounded-xl bg-ma-atlas-slate-50 dark:bg-slate-800/70 p-3 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Dernière version</span>
+              <span class="font-mono font-bold text-ma-royal-green-700 dark:text-emerald-400">v2.1.0</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Porteur</span>
+              <span class="font-bold text-ma-atlas-slate-800 dark:text-white">ADD · Maroc</span>
+            </div>
+          </div>
+          <a href="#sec-playground" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-ma-theme-700 hover:bg-ma-theme-800 text-white text-xs font-bold transition gov-focus">
+            <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Tester dans le Playground</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENU PRINCIPAL                                                     -->
+    <!-- ===================================================================== -->
+    <main id="main-content" class="flex-1 min-w-0 py-8 space-y-12" aria-label="Contenu principal : Ressources">
+
+      <!-- HERO OVERVIEW -->
+      <section class="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-6 sm:p-10 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ma-royal-green-50 dark:bg-emerald-950/60 border border-ma-royal-green-200 dark:border-emerald-800 text-xs font-bold text-ma-royal-green-800 dark:text-emerald-300">
+              <i data-lucide="package" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>DSM v2.1 · Kits, Outils & Suivi des versions</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-light tracking-tight text-ma-atlas-slate-900 dark:text-white">
+              Ressources & Outils
+            </h1>
+            <p class="text-sm sm:text-base text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Téléchargez les ressources graphiques officielles (Kit Figma, logos SVG, icônes, tokens JSON), expérimentez les composants en direct dans le Playground multilingue et suivez l'évolution du Design System porté par l'Agence de Développement du Digital (ADD).
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#sec-assets" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ma-theme-700 hover:bg-ma-theme-800 text-white text-xs font-bold shadow-sm transition gov-focus">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Kits, icônes & logos</span>
+              </a>
+              <a href="#sec-playground" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ma-ocean-blue-700 hover:bg-ma-ocean-blue-800 text-white text-xs font-bold shadow-sm transition gov-focus">
+                <i data-lucide="terminal" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Ouvrir le Playground</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-ma-ocean-blue-50/60 dark:bg-slate-800/50 border-t lg:border-t-0 lg:border-s border-ma-atlas-slate-200 dark:border-slate-800 p-6 flex items-center justify-center h-full">
+            <img src="assets/img/illustrations/schema-ressources.svg" class="w-full max-w-none h-auto" role="img" aria-label="Illustration : palette, documentation et paquets v2.1" alt="">
+          </div>
+        </div>
+        <div class="h-1.5 w-full ds-palette-bar"></div>
+      </section>
+
+      <!-- Accès rapide -->
+      <nav aria-label="Accès rapide aux sections Ressources" class="flex flex-wrap items-center gap-2">
+        <a href="#sec-assets" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-ma-atlas-slate-900 dark:bg-white text-white dark:text-slate-900 transition gov-focus">01 · Kit Figma, icônes & logos</a>
+        <a href="#sec-playground" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-700 dark:text-slate-300 hover:border-ma-theme-700 transition gov-focus">02 · Playground interactif</a>
+        <a href="#sec-changelog" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-700 dark:text-slate-300 hover:border-ma-theme-700 transition gov-focus">03 · Changelog & Roadmap</a>
+        <a href="#sec-licence" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-700 dark:text-slate-300 hover:border-ma-theme-700 transition gov-focus">04 · Licence & Réutilisation</a>
+      </nav>
+
+      <!-- Bandeau recherche -->
+      <div id="res-search-status" class="hidden flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-ma-ocean-blue-50 dark:bg-sky-950/60 border border-ma-ocean-blue-200 dark:border-sky-800 text-xs">
+        <div class="flex items-center gap-2 font-semibold text-ma-ocean-blue-800 dark:text-sky-200">
+          <i data-lucide="filter" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-search-summary>Filtrage actif</span>
+        </div>
+        <button type="button" onclick="clearResSearch()" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-ma-ocean-blue-200 dark:border-sky-700 text-ma-ocean-blue-700 dark:text-sky-300 font-bold hover:bg-ma-ocean-blue-50 transition gov-focus">
+          Effacer la recherche
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 01 : KIT FIGMA, ICÔNES, LOGOS                               -->
+      <!-- =================================================================== -->
+      <section id="sec-assets" data-cat-section="assets" class="ds-category-section space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-royal-green-700 dark:text-emerald-400">01 · Kit Figma, icônes, logos</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Bibliothèques graphiques et actifs officiels</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" lang="ar" dir="rtl">ملفات فيغما والأيقونات والشعارات</span>
+        </div>
+
+        <!-- Kit Figma, Tokens JSON, Pack Intégrateur & Dépôt GitHub -->
+        <div id="assets-figma" class="ds-card res-searchable grid grid-cols-1 md:grid-cols-2 gap-5" data-keywords="figma kit tokens json css variables bibliotheque github depot repository code source open source">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-xl bg-ma-heritage-red-50 dark:bg-red-950 border border-ma-heritage-red-200 dark:border-red-800 flex items-center justify-center text-ma-heritage-red-600 dark:text-red-300">
+                  <span class="ico ico-figma w-5 h-5" aria-hidden="true"></span>
+                </span>
+                <span class="px-2 py-0.5 rounded bg-ma-royal-green-50 dark:bg-emerald-950 text-ma-royal-green-800 dark:text-emerald-300 font-mono text-[10px] font-bold">v2.1 · Figma</span>
               </div>
-              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
-                <span class="text-ma-gold-300">Actualité :</span>
-                <span class="font-normal"> Calendrier électoral et modalités de vote disponibles.</span>
+              <h3 class="text-base font-bold text-ma-atlas-slate-900 dark:text-white">Kit UI Figma Officiel</h3>
+              <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+                76+ composants et modèles avec Auto-Layout, variantes d'états, styles typographiques trilingues (FR/AR/Tifinagh) et modes Clair/Sombre.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-ma-atlas-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <a href="getting-started.html#designers-figma" class="inline-flex items-center gap-1.5 text-xs font-bold text-ma-heritage-red-600 hover:underline gov-focus rounded">
+                <span>Guide d'utilisation Figma</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+              <a href="contact.html" class="px-3 py-1.5 rounded-lg bg-ma-atlas-slate-100 dark:bg-slate-800 hover:bg-ma-atlas-slate-200 dark:hover:bg-slate-700 text-[11px] font-bold transition gov-focus">Demander l'accès ADD</a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-xl bg-ma-ocean-blue-50 dark:bg-sky-950 border border-ma-ocean-blue-200 dark:border-sky-800 flex items-center justify-center text-ma-ocean-blue-700 dark:text-sky-300">
+                  <i data-lucide="braces" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+                <span class="px-2 py-0.5 rounded bg-ma-ocean-blue-50 dark:bg-sky-950 text-ma-ocean-blue-700 dark:text-sky-300 font-mono text-[10px] font-bold">W3C Tokens</span>
               </div>
-              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
-                <span class="text-ma-gold-300">Démarches en ligne :</span>
-                <span class="font-normal"> Idarati.ma disponible 24h/24 pour vos démarches.</span>
+              <h3 class="text-base font-bold text-ma-atlas-slate-900 dark:text-white">Design Tokens (JSON & CSS)</h3>
+              <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+                Export structuré des couleurs souveraines, surfaces Light/Dark, typographies et rayons de bordure prêt pour Style Dictionary ou Figma Tokens.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-ma-atlas-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+              <button type="button" id="download-tokens-json" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ma-ocean-blue-700 hover:bg-ma-ocean-blue-800 text-white text-[11px] font-bold transition gov-focus">
+                <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Télécharger .json</span>
+              </button>
+              <button type="button" id="copy-tokens-json" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ma-atlas-slate-100 dark:bg-slate-800 hover:bg-ma-atlas-slate-200 dark:hover:bg-slate-700 text-[11px] font-bold transition gov-focus">
+                <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Copier JSON</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-xl bg-ma-royal-green-50 dark:bg-emerald-950 border border-ma-royal-green-200 dark:border-emerald-800 flex items-center justify-center text-ma-royal-green-700 dark:text-emerald-300">
+                  <i data-lucide="folder-archive" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+                <span class="px-2 py-0.5 rounded bg-ma-atlas-slate-100 dark:bg-slate-800 text-ma-atlas-slate-700 dark:text-slate-200 font-mono text-[10px] font-bold">HTML/CSS/JS</span>
               </div>
-              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
-                <span class="text-ma-gold-300">Santé publique :</span>
-                <span class="font-normal"> Campagne de vaccination ouverte dans tout le Royaume.</span>
+              <h3 class="text-base font-bold text-ma-atlas-slate-900 dark:text-white">Pack Intégrateur Front-end</h3>
+              <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+                Regroupe <code class="font-mono">tokens.css</code>, <code class="font-mono">base.css</code>, <code class="font-mono">icons.css</code>, <code class="font-mono">tailwind-config.js</code>, les tokens JSON et le guide des 76+ fiches HTML.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-ma-atlas-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" id="download-integrator-pack" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ma-theme-700 hover:bg-ma-theme-800 text-white text-[11px] font-bold transition gov-focus">
+                <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Télécharger le pack (.zip)</span>
+              </button>
+              <a href="components.html" class="inline-flex items-center gap-1 text-[11px] font-bold text-ma-royal-green-700 dark:text-emerald-400 hover:underline gov-focus rounded">
+                <span>Parcourir</span>
+                <i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-xl bg-ma-atlas-slate-100 dark:bg-slate-800 border border-ma-atlas-slate-300 dark:border-slate-700 flex items-center justify-center text-ma-atlas-slate-900 dark:text-white">
+                  <span class="ico ico-github w-5 h-5" aria-hidden="true"></span>
+                </span>
+                <span class="px-2 py-0.5 rounded bg-ma-atlas-slate-100 dark:bg-slate-800 text-ma-atlas-slate-700 dark:text-slate-200 font-mono text-[10px] font-bold">Open Source</span>
               </div>
-              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
-                <span class="text-ma-gold-300">Info trafic :</span>
-                <span class="font-normal"> Travaux sur l'autoroute A3 — circulation alternée.</span>
-              </div>
-              <!-- Doublon du 1er message : glisse jusqu'au bout puis repart de 0 sans transition (boucle invisible) -->
-              <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
-                <span class="text-ma-gold-300">Vigilance météorologique :</span>
-                <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
-              </div>
+              <h3 class="text-base font-bold text-ma-atlas-slate-900 dark:text-white">Dépôt GitHub Officiel</h3>
+              <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+                Code source complet du Design System, suivi des versions (releases), signalement d'anomalies (issues) et contributions via Pull Requests.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-ma-atlas-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ma-atlas-slate-900 hover:bg-ma-atlas-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-[11px] font-bold transition gov-focus">
+                <span class="ico ico-github w-3.5 h-3.5" aria-hidden="true"></span>
+                <span>Accéder au dépôt</span>
+                <i data-lucide="external-link" class="w-3 h-3 opacity-80" aria-hidden="true"></i>
+              </a>
+              <a href="about.html#sec-contribuer" class="inline-flex items-center gap-1 text-[11px] font-bold text-ma-atlas-slate-700 dark:text-slate-300 hover:underline gov-focus rounded">
+                <span>Contribuer</span>
+                <i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="flex items-center h-8 bg-white/10 rounded-md p-0.5 border border-white/25" role="group" aria-label="Sélecteur de langue">
-            <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold bg-white text-ma-green-800 transition" aria-pressed="true">Français</button>
-            <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-arabic transition" aria-pressed="false">العربية</button>
-            <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-tifinagh transition" aria-pressed="false">ⵜⴰⵎⴰⵣⵉⵖⵜ</button>
+        <!-- Galerie des Logos Armoiries officielles du Royaume du Maroc  --> 
+
+        <article id="assets-official-emblem" class="ds-card res-searchable rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6" data-keywords="armoiries officielles royaume maroc emblème logo ltr rtl clair sombre favicon android ios png svg">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-ma-atlas-slate-200 dark:border-slate-700 pb-5">
+            <div class="min-w-0">
+              <h3 class="text-lg font-bold text-ma-atlas-slate-900 dark:text-white">Armoiries officielles du Royaume du Maroc</h3>
+              <p class="mt-2 text-xs leading-relaxed text-ma-atlas-slate-600 dark:text-slate-300">Logos complets en versions LTR et RTL, déclinés pour les fonds clairs et sombres. Chaque fichier source est disponible en PNG et SVG.</p>
+            </div>
+            <div lang="ar" dir="rtl" class="min-w-0 text-right">
+              <h3 class="text-lg font-bold font-arabic text-ma-atlas-slate-900 dark:text-white">الشعار الرسمي للمملكة المغربية</h3>
+              <p class="mt-2 text-xs leading-relaxed font-arabic text-ma-atlas-slate-600 dark:text-slate-300">الشعارات الكاملة بنسختي LTR وRTL، ملائمة للخلفيات الفاتحة والداكنة. تتوفر الملفات بصيغتي PNG وSVG.</p>
+            </div>
           </div>
-          <button onclick="toggleDarkMode()" id="header-theme-btn" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Paramètres d'affichage : Clair / Sombre" title="Paramètres d'affichage : Clair / Sombre">
-            <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4"></i>
-            <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-ma-gold-300 hidden"></i>
-            <span id="theme-label" class="sr-only">Mode Sombre</span>
-          </button>
-          <button onclick="toggleHighContrast()" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Outils d'accessibilité" title="Outils d'accessibilité">
-            <i data-lucide="accessibility" class="w-4 h-4" aria-hidden="true"></i>
-          </button>
-          <button class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Menu utilisateur" title="Menu utilisateur">
-            <i data-lucide="user-round" class="w-4 h-4"></i>
-          </button>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" role="group" aria-label="Variantes sur fond clair">
+                <div class="rounded-xl border border-slate-300 bg-slate-200 overflow-hidden">
+                  <div class="space-y-3 bg-slate-200 p-3 sm:p-4">
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">Small · 128 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/emblem/logo-emblem-full-ltr_light.svg" alt="Armoiries officielles, logo LTR clair, petite taille" class="block w-[128px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">Medium · 256 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/emblem/logo-emblem-full-ltr_light.svg" alt="Armoiries officielles, logo LTR clair, taille moyenne" class="block w-[256px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">Large · 512 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/emblem/logo-emblem-full-ltr_light.svg" alt="Armoiries officielles, logo LTR clair, grande taille" class="block w-[512px] max-w-full h-auto"></div></div>
+                  </div>
+                  <div class="flex flex-wrap gap-2 border-t border-slate-300 bg-slate-100 p-3">
+                    <a href="assets/img/brand/emblem/logo-emblem-full-ltr_light.png" download="logo-emblem-full-ltr_light.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-500 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger PNG</a>
+                    <a href="assets/img/brand/emblem/logo-emblem-full-ltr_light.svg" download="logo-emblem-full-ltr_light.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-700 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-800 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger SVG</a>
+                  </div>
+                </div>
+
+                <div lang="ar" dir="rtl" class="rounded-xl border border-slate-300 bg-slate-200 text-right overflow-hidden">
+                  <div class="space-y-3 bg-slate-200 p-3 sm:p-4">
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">صغير · 128 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/emblem/logo-emblem-full-rtl_light.svg" alt="شعار المملكة المغربية RTL، حجم صغير" class="block w-[128px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">متوسط · 256 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/emblem/logo-emblem-full-rtl_light.svg" alt="شعار المملكة المغربية RTL، حجم متوسط" class="block w-[256px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">كبير · 512 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/emblem/logo-emblem-full-rtl_light.svg" alt="شعار المملكة المغربية RTL، حجم كبير" class="block w-[512px] max-w-full h-auto"></div></div>
+                  </div>
+                  <div dir="rtl" class="flex flex-wrap justify-start gap-2 border-t border-slate-300 bg-slate-100 p-3">
+                    <a href="assets/img/brand/emblem/logo-emblem-full-rtl_light.png" download="logo-emblem-full-rtl_light.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-500 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>تحميل PNG</a>
+                    <a href="assets/img/brand/emblem/logo-emblem-full-rtl_light.svg" download="logo-emblem-full-rtl_light.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-700 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-800 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>تحميل SVG</a>
+                  </div>
+                </div>
+            </div>
+
+            <hr class="border-t border-ma-atlas-slate-300 dark:border-slate-700" aria-hidden="true">
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" role="group" aria-label="Variantes sur fond sombre">
+                <div class="rounded-xl border border-slate-600 bg-slate-700 overflow-hidden">
+                  <div class="space-y-3 bg-slate-700 p-3 sm:p-4">
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">Small · 128 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/emblem/logo-emblem-full-ltr_dark.svg" alt="Armoiries officielles, logo LTR sombre, petite taille" class="block w-[128px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">Medium · 256 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/emblem/logo-emblem-full-ltr_dark.svg" alt="Armoiries officielles, logo LTR sombre, taille moyenne" class="block w-[256px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">Large · 512 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/emblem/logo-emblem-full-ltr_dark.svg" alt="Armoiries officielles, logo LTR sombre, grande taille" class="block w-[512px] max-w-full h-auto"></div></div>
+                  </div>
+                  <div class="flex flex-wrap gap-2 border-t border-slate-600 bg-slate-700 p-3">
+                    <a href="assets/img/brand/emblem/logo-emblem-full-ltr_dark.png" download="logo-emblem-full-ltr_dark.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-500 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger PNG</a>
+                    <a href="assets/img/brand/emblem/logo-emblem-full-ltr_dark.svg" download="logo-emblem-full-ltr_dark.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-500 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger SVG</a>
+                  </div>
+                </div>
+
+                <div lang="ar" dir="rtl" class="rounded-xl border border-slate-600 bg-slate-700 text-right overflow-hidden">
+                  <div class="space-y-3 bg-slate-700 p-3 sm:p-4">
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">صغير · 128 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/emblem/logo-emblem-full-rtl_dark.svg" alt="شعار المملكة المغربية RTL الداكن، حجم صغير" class="block w-[128px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">متوسط · 256 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/emblem/logo-emblem-full-rtl_dark.svg" alt="شعار المملكة المغربية RTL الداكن، حجم متوسط" class="block w-[256px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">كبير · 512 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/emblem/logo-emblem-full-rtl_dark.svg" alt="شعار المملكة المغربية RTL الداكن، حجم كبير" class="block w-[512px] max-w-full h-auto"></div></div>
+                  </div>
+                  <div dir="rtl" class="flex flex-wrap justify-start gap-2 border-t border-slate-600 bg-slate-700 p-3">
+                    <a href="assets/img/brand/emblem/logo-emblem-full-rtl_dark.png" download="logo-emblem-full-rtl_dark.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-500 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>تحميل PNG</a>
+                    <a href="assets/img/brand/emblem/logo-emblem-full-rtl_dark.svg" download="logo-emblem-full-rtl_dark.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-500 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>تحميل SVG</a>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+          <section class="space-y-4 border-t border-ma-atlas-slate-200 dark:border-slate-800 pt-5" aria-labelledby="emblem-symbol-title">
+            <div>
+              <h4 id="emblem-symbol-title" class="text-base font-bold text-ma-atlas-slate-900 dark:text-white">Symbole · favicon et icônes d’application</h4>
+              <p class="text-xs text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Aperçus du symbole officiel à différentes tailles et dans des interfaces claires ou sombres.</p>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-4">
+                <h5 class="text-sm font-bold text-slate-800">Mode clair</h5>
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                  <div class="text-[11px] font-bold text-slate-700 mb-3">Favicon &amp; symbole · formats d’export</div>
+                  <div class="flex flex-wrap items-end justify-center gap-4 pb-1">
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-4 w-4 object-contain mx-auto"><span class="block text-[9px] text-slate-500">16×16 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-8 w-8 object-contain mx-auto"><span class="block text-[9px] text-slate-500">32×32 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-12 w-12 object-contain mx-auto"><span class="block text-[9px] text-slate-500">48×48 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-16 w-16 object-contain mx-auto"><span class="block text-[9px] text-slate-500">64×64 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-[128px] w-[128px] object-contain mx-auto"><span class="block text-[9px] text-slate-500">128×128 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-[256px] w-[256px] max-w-full object-contain mx-auto"><span class="block text-[9px] text-slate-500">256×256 px</span></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-royal-green-800 shadow-sm"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="Icône mobile Android et iOS du Maroc sur fond vert" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-700">Android / iOS · vert</span></div>
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-heritage-red-600 shadow-sm"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="Icône mobile Android et iOS du Maroc sur fond rouge" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-700">Android / iOS · rouge</span></div>
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-ocean-blue-700 shadow-sm"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="Icône mobile Android et iOS du Maroc sur fond bleu" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-700">Android / iOS · bleu</span></div>
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-sahara-gold-700 shadow-sm"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="Icône mobile Android et iOS du Maroc sur fond or" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-700">Android / iOS · or</span></div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="assets/img/brand/emblem/logo-emblem-symbol.png" download="logo-emblem-symbol.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-500 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger PNG</a>
+                  <a href="assets/img/brand/emblem/logo-emblem-symbol.svg" download="logo-emblem-symbol.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-700 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-800 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger SVG</a>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-slate-700 bg-slate-950 p-4 space-y-4">
+                <h5 class="text-sm font-bold text-white">Mode sombre</h5>
+                <div class="rounded-lg border border-slate-700 bg-slate-900 p-3">
+                  <div class="text-[11px] font-bold text-slate-200 mb-3">Favicon &amp; symbole · formats d’export</div>
+                  <div class="flex flex-wrap items-end justify-center gap-4 pb-1">
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-4 w-4 object-contain mx-auto"><span class="block text-[9px] text-slate-400">16×16 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-8 w-8 object-contain mx-auto"><span class="block text-[9px] text-slate-400">32×32 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-12 w-12 object-contain mx-auto"><span class="block text-[9px] text-slate-400">48×48 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-16 w-16 object-contain mx-auto"><span class="block text-[9px] text-slate-400">64×64 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-[128px] w-[128px] object-contain mx-auto"><span class="block text-[9px] text-slate-400">128×128 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="" class="h-[256px] w-[256px] max-w-full object-contain mx-auto"><span class="block text-[9px] text-slate-400">256×256 px</span></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="rounded-lg border border-slate-700 bg-slate-900 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-royal-green-800 shadow-sm"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="Icône mobile Android et iOS du Maroc sur fond vert" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-200">Android / iOS · vert</span></div>
+                  <div class="rounded-lg border border-slate-700 bg-slate-900 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-heritage-red-600 shadow-sm"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="Icône mobile Android et iOS du Maroc sur fond rouge" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-200">Android / iOS · rouge</span></div>
+                  <div class="rounded-lg border border-slate-700 bg-slate-900 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-ocean-blue-700 shadow-sm"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="Icône mobile Android et iOS du Maroc sur fond bleu" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-200">Android / iOS · bleu</span></div>
+                  <div class="rounded-lg border border-slate-700 bg-slate-900 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-sahara-gold-700 shadow-sm"><img src="assets/img/brand/emblem/logo-emblem-symbol.svg" alt="Icône mobile Android et iOS du Maroc sur fond or" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-200">Android / iOS · or</span></div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="assets/img/brand/emblem/logo-emblem-symbol.png" download="logo-emblem-symbol.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-500 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger PNG</a>
+                  <a href="assets/img/brand/emblem/logo-emblem-symbol.svg" download="logo-emblem-symbol.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-500 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger SVG</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <!-- Galerie du logo HOWIYA · Mon identité numérique -->
+        <article id="assets-howiya" class="ds-card res-searchable rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6" data-keywords="howiya mon identite numerique identité logo ltr rtl clair sombre favicon android ios png svg">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-ma-atlas-slate-200 dark:border-slate-700 pb-5">
+            <div class="min-w-0">
+              <h3 class="text-lg font-bold text-ma-atlas-slate-900 dark:text-white">HOWIYA · Mon identité numérique</h3>
+              <p class="mt-2 text-xs leading-relaxed text-ma-atlas-slate-600 dark:text-slate-300">Logo complet HOWIYA « Mon identité numérique » en versions LTR et RTL, décliné pour les fonds clairs et sombres. Chaque fichier source est disponible en PNG et SVG.</p>
+            </div>
+            <div lang="ar" dir="rtl" class="min-w-0 text-right">
+              <h3 class="text-lg font-bold font-arabic text-ma-atlas-slate-900 dark:text-white">هويتي الرقمية · HOWIYA</h3>
+              <p class="mt-2 text-xs leading-relaxed font-arabic text-ma-atlas-slate-600 dark:text-slate-300">شعار «هويتي الرقمية» HOWIYA بنسختي LTR وRTL، ملائم للخلفيات الفاتحة والداكنة. تتوفر الملفات بصيغتي PNG وSVG.</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" role="group" aria-label="Variantes sur fond clair">
+                <div class="rounded-xl border border-slate-300 bg-slate-200 overflow-hidden">
+                  <div class="space-y-3 bg-slate-200 p-3 sm:p-4">
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">Small · 128 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/howiya/logo-men-ltr_light.svg" alt="Logo HOWIYA · Mon identité numérique, version LTR claire, petite taille" class="block w-[128px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">Medium · 256 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/howiya/logo-men-ltr_light.svg" alt="Logo HOWIYA · Mon identité numérique, version LTR claire, taille moyenne" class="block w-[256px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">Large · 512 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/howiya/logo-men-ltr_light.svg" alt="Logo HOWIYA · Mon identité numérique, version LTR claire, grande taille" class="block w-[512px] max-w-full h-auto"></div></div>
+                  </div>
+                  <div class="flex flex-wrap gap-2 border-t border-slate-300 bg-slate-100 p-3">
+                    <a href="assets/img/brand/howiya/logo-men-ltr_light.png" download="logo-men-ltr_light.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-500 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger PNG</a>
+                    <a href="assets/img/brand/howiya/logo-men-ltr_light.svg" download="logo-men-ltr_light.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-700 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-800 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger SVG</a>
+                  </div>
+                </div>
+
+                <div lang="ar" dir="rtl" class="rounded-xl border border-slate-300 bg-slate-200 text-right overflow-hidden">
+                  <div class="space-y-3 bg-slate-200 p-3 sm:p-4">
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">صغير · 128 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/howiya/logo-men-rtl_light.svg" alt="شعار هويتي الرقمية RTL، حجم صغير" class="block w-[128px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">متوسط · 256 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/howiya/logo-men-rtl_light.svg" alt="شعار هويتي الرقمية RTL، حجم متوسط" class="block w-[256px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-300 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-400 bg-white px-2 py-1 text-[10px] text-slate-700">كبير · 512 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-white p-3"><img src="assets/img/brand/howiya/logo-men-rtl_light.svg" alt="شعار هويتي الرقمية RTL، حجم كبير" class="block w-[512px] max-w-full h-auto"></div></div>
+                  </div>
+                  <div dir="rtl" class="flex flex-wrap justify-start gap-2 border-t border-slate-300 bg-slate-100 p-3">
+                    <a href="assets/img/brand/howiya/logo-men-rtl_light.png" download="logo-men-rtl_light.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-500 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>تحميل PNG</a>
+                    <a href="assets/img/brand/howiya/logo-men-rtl_light.svg" download="logo-men-rtl_light.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-700 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-800 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>تحميل SVG</a>
+                  </div>
+                </div>
+            </div>
+
+            <hr class="border-t border-ma-atlas-slate-300 dark:border-slate-700" aria-hidden="true">
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" role="group" aria-label="Variantes sur fond sombre">
+                <div class="rounded-xl border border-slate-600 bg-slate-700 overflow-hidden">
+                  <div class="space-y-3 bg-slate-700 p-3 sm:p-4">
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">Small · 128 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/howiya/logo-men-ltr_dark.svg" alt="Logo HOWIYA · Mon identité numérique, version LTR sombre, petite taille" class="block w-[128px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">Medium · 256 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/howiya/logo-men-ltr_dark.svg" alt="Logo HOWIYA · Mon identité numérique, version LTR sombre, taille moyenne" class="block w-[256px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">Large · 512 px</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/howiya/logo-men-ltr_dark.svg" alt="Logo HOWIYA · Mon identité numérique, version LTR sombre, grande taille" class="block w-[512px] max-w-full h-auto"></div></div>
+                  </div>
+                  <div class="flex flex-wrap gap-2 border-t border-slate-600 bg-slate-700 p-3">
+                    <a href="assets/img/brand/howiya/logo-men-ltr_dark.png" download="logo-men-ltr_dark.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-500 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger PNG</a>
+                    <a href="assets/img/brand/howiya/logo-men-ltr_dark.svg" download="logo-men-ltr_dark.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-500 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger SVG</a>
+                  </div>
+                </div>
+
+                <div lang="ar" dir="rtl" class="rounded-xl border border-slate-600 bg-slate-700 text-right overflow-hidden">
+                  <div class="space-y-3 bg-slate-700 p-3 sm:p-4">
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">صغير · 128 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/howiya/logo-men-rtl_dark.svg" alt="شعار هويتي الرقمية RTL الداكن، حجم صغير" class="block w-[128px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">متوسط · 256 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/howiya/logo-men-rtl_dark.svg" alt="شعار هويتي الرقمية RTL الداكن، حجم متوسط" class="block w-[256px] max-w-full h-auto"></div></div>
+                    <div class="border-b border-slate-600 pb-3 last:border-0 last:pb-0"><span class="inline-flex rounded-full border border-slate-500 bg-slate-950 px-2 py-1 text-[10px] text-slate-100">كبير · 512 بكسل</span><div class="mt-2 w-fit max-w-full rounded-md bg-slate-950 p-3"><img src="assets/img/brand/howiya/logo-men-rtl_dark.svg" alt="شعار هويتي الرقمية RTL الداكن، حجم كبير" class="block w-[512px] max-w-full h-auto"></div></div>
+                  </div>
+                  <div dir="rtl" class="flex flex-wrap justify-start gap-2 border-t border-slate-600 bg-slate-700 p-3">
+                    <a href="assets/img/brand/howiya/logo-men-rtl_dark.png" download="logo-men-rtl_dark.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-500 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>تحميل PNG</a>
+                    <a href="assets/img/brand/howiya/logo-men-rtl_dark.svg" download="logo-men-rtl_dark.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-500 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>تحميل SVG</a>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+          <section class="space-y-4 border-t border-ma-atlas-slate-200 dark:border-slate-800 pt-5" aria-labelledby="howiya-symbol-title">
+            <div>
+              <h4 id="howiya-symbol-title" class="text-base font-bold text-ma-atlas-slate-900 dark:text-white">Symbole · favicon et icônes d’application</h4>
+              <p class="text-xs text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Aperçus du symbole officiel à différentes tailles et dans des interfaces claires ou sombres.</p>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-4">
+                <h5 class="text-sm font-bold text-slate-800">Mode clair</h5>
+                <div class="rounded-lg border border-slate-200 bg-white p-3">
+                  <div class="text-[11px] font-bold text-slate-700 mb-3">Favicon &amp; symbole · formats d’export</div>
+                  <div class="flex flex-wrap items-end justify-center gap-4 pb-1">
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol.svg" alt="" class="h-4 w-4 object-contain mx-auto"><span class="block text-[9px] text-slate-500">16×16 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol.svg" alt="" class="h-8 w-8 object-contain mx-auto"><span class="block text-[9px] text-slate-500">32×32 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol.svg" alt="" class="h-12 w-12 object-contain mx-auto"><span class="block text-[9px] text-slate-500">48×48 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol.svg" alt="" class="h-16 w-16 object-contain mx-auto"><span class="block text-[9px] text-slate-500">64×64 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol.svg" alt="" class="h-[128px] w-[128px] object-contain mx-auto"><span class="block text-[9px] text-slate-500">128×128 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol.svg" alt="" class="h-[256px] w-[256px] max-w-full object-contain mx-auto"><span class="block text-[9px] text-slate-500">256×256 px</span></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-royal-green-800 shadow-sm"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="Icône mobile Android et iOS HOWIYA sur fond vert" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-700">Android / iOS · vert</span></div>
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-heritage-red-600 shadow-sm"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="Icône mobile Android et iOS HOWIYA sur fond rouge" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-700">Android / iOS · rouge</span></div>
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-ocean-blue-700 shadow-sm"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="Icône mobile Android et iOS HOWIYA sur fond bleu" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-700">Android / iOS · bleu</span></div>
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-sahara-gold-700 shadow-sm"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="Icône mobile Android et iOS HOWIYA sur fond or" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-700">Android / iOS · or</span></div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="assets/img/brand/howiya/logo-men-symbol.png" download="logo-men-symbol.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-500 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger PNG</a>
+                  <a href="assets/img/brand/howiya/logo-men-symbol.svg" download="logo-men-symbol.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-700 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-800 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger SVG</a>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-slate-700 bg-slate-950 p-4 space-y-4">
+                <h5 class="text-sm font-bold text-white">Mode sombre</h5>
+                <div class="rounded-lg border border-slate-700 bg-slate-900 p-3">
+                  <div class="text-[11px] font-bold text-slate-200 mb-3">Favicon &amp; symbole · formats d’export</div>
+                  <div class="flex flex-wrap items-end justify-center gap-4 pb-1">
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="" class="h-4 w-4 object-contain mx-auto"><span class="block text-[9px] text-slate-400">16×16 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="" class="h-8 w-8 object-contain mx-auto"><span class="block text-[9px] text-slate-400">32×32 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="" class="h-12 w-12 object-contain mx-auto"><span class="block text-[9px] text-slate-400">48×48 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="" class="h-16 w-16 object-contain mx-auto"><span class="block text-[9px] text-slate-400">64×64 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="" class="h-[128px] w-[128px] object-contain mx-auto"><span class="block text-[9px] text-slate-400">128×128 px</span></div>
+                    <div class="shrink-0 text-center"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="" class="h-[256px] w-[256px] max-w-full object-contain mx-auto"><span class="block text-[9px] text-slate-400">256×256 px</span></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="rounded-lg border border-slate-700 bg-slate-900 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-royal-green-800 shadow-sm"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="Icône mobile Android et iOS HOWIYA sur fond vert" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-200">Android / iOS · vert</span></div>
+                  <div class="rounded-lg border border-slate-700 bg-slate-900 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-heritage-red-600 shadow-sm"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="Icône mobile Android et iOS HOWIYA sur fond rouge" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-200">Android / iOS · rouge</span></div>
+                  <div class="rounded-lg border border-slate-700 bg-slate-900 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-ocean-blue-700 shadow-sm"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="Icône mobile Android et iOS HOWIYA sur fond bleu" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-200">Android / iOS · bleu</span></div>
+                  <div class="rounded-lg border border-slate-700 bg-slate-900 p-3 text-center"><div class="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-ma-sahara-gold-700 shadow-sm"><img src="assets/img/brand/howiya/logo-men-symbol-dark.svg" alt="Icône mobile Android et iOS HOWIYA sur fond or" class="h-[60px] w-[60px] object-contain"></div><span class="mt-2 block text-[11px] font-semibold text-slate-200">Android / iOS · or</span></div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="assets/img/brand/howiya/logo-men-symbol-dark.png" download="logo-men-symbol-dark.png" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-sahara-gold-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-ma-sahara-gold-500 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger PNG</a>
+                  <a href="assets/img/brand/howiya/logo-men-symbol-dark.svg" download="logo-men-symbol-dark.svg" class="inline-flex items-center gap-1.5 rounded-lg bg-ma-ocean-blue-500 px-3 py-2 text-[11px] font-bold text-white hover:bg-ma-ocean-blue-600 gov-focus"><i data-lucide="download" class="h-3.5 w-3.5" aria-hidden="true"></i>Télécharger SVG</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <!-- Galerie d'icônes du kit -->
+        <article id="assets-icons" class="ds-card res-searchable rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5" data-keywords="icones svg mask icons.css lucide fleche reseaux sociaux">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-ma-atlas-slate-900 dark:text-white">Icônes monochromes du kit (<code class="font-mono text-sm">icons.css</code>)</h3>
+              <p class="text-xs text-ma-atlas-slate-500 dark:text-slate-400 mt-0.5">Les 31 icônes du kit utilisent <code class="font-mono">currentColor</code>. Retrouvez aussi 20 icônes Lucide prêtes à l’emploi ; cliquez sur une icône pour copier sa balise HTML.</p>
+            </div>
+            <div class="w-full sm:w-64">
+              <label for="icon-gallery-search" class="sr-only">Filtrer les icônes</label>
+              <input id="icon-gallery-search" type="text" placeholder="Filtrer une icône (ex. mail, home, arrow)..." class="w-full px-3 py-2 rounded-lg border border-ma-atlas-slate-300 dark:border-slate-700 bg-ma-atlas-slate-50 dark:bg-slate-800 text-xs outline-none gov-focus">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+            <button type="button" data-icon-name="arrow-right" data-copy-value='<span class="ico ico-arrow-right w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-arrow-right w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-arrow-right</span>
+            </button>
+            <button type="button" data-icon-name="arrow-up-right" data-copy-value='<span class="ico ico-arrow-up-right w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-arrow-up-right w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-arrow-up-right</span>
+            </button>
+            <button type="button" data-icon-name="chevron-up" data-copy-value='<span class="ico ico-chevron-up w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-chevron-up w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-chevron-up</span>
+            </button>
+            <button type="button" data-icon-name="link" data-copy-value='<span class="ico ico-link w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-link w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-link</span>
+            </button>
+            <button type="button" data-icon-name="mail" data-copy-value='<span class="ico ico-mail w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-mail w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-mail</span>
+            </button> 
+            <button type="button" data-icon-name="printer" data-copy-value='<span class="ico ico-printer w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-printer w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-printer</span>
+            </button> 
+            <button type="button" data-icon-name="x twitter" data-copy-value='<span class="ico ico-x w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-x w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-x</span>
+            </button>
+            <button type="button" data-icon-name="instagram" data-copy-value='<span class="ico ico-instagram w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-instagram w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-instagram</span>
+            </button>   
+            <button type="button" data-icon-name="whatsapp" data-copy-value='<span class="ico ico-whatsapp w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-whatsapp w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-whatsapp</span>
+            </button> 
+            <button type="button" data-icon-name="arrow-left retour" data-copy-value='<span class="ico ico-arrow-left w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-arrow-left w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-arrow-left</span>
+            </button>
+            <button type="button" data-icon-name="chevron-down bas" data-copy-value='<span class="ico ico-chevron-down w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-chevron-down w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-chevron-down</span>
+            </button>
+            <button type="button" data-icon-name="search rechercher loupe" data-copy-value='<span class="ico ico-search w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-search w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-search</span>
+            </button>
+            <button type="button" data-icon-name="download telecharger" data-copy-value='<span class="ico ico-download w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-download w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-download</span>
+            </button>
+            <button type="button" data-icon-name="upload televerser" data-copy-value='<span class="ico ico-upload w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-upload w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-upload</span>
+            </button>
+            <button type="button" data-icon-name="check valider coche" data-copy-value='<span class="ico ico-check w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-check w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-check</span>
+            </button>
+            <button type="button" data-icon-name="close fermer croix" data-copy-value='<span class="ico ico-close w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-close w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-close</span>
+            </button>
+            <button type="button" data-icon-name="info information" data-copy-value='<span class="ico ico-info w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-info w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-info</span>
+            </button>
+            <button type="button" data-icon-name="alert-triangle alerte attention" data-copy-value='<span class="ico ico-alert-triangle w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-alert-triangle w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-alert-triangle</span>
+            </button>
+            <button type="button" data-icon-name="calendar calendrier date" data-copy-value='<span class="ico ico-calendar w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-calendar w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-calendar</span>
+            </button>
+            <button type="button" data-icon-name="clock horloge heure" data-copy-value='<span class="ico ico-clock w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-clock w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-clock</span>
+            </button>
+            <button type="button" data-icon-name="map-pin adresse lieu" data-copy-value='<span class="ico ico-map-pin w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-map-pin w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-map-pin</span>
+            </button>
+            <button type="button" data-icon-name="phone telephone" data-copy-value='<span class="ico ico-phone w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-phone w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-phone</span>
+            </button>
+            <button type="button" data-icon-name="user utilisateur profil" data-copy-value='<span class="ico ico-user w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-user w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-user</span>
+            </button>
+            <button type="button" data-icon-name="file-text document fichier" data-copy-value='<span class="ico ico-file-text w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-file-text w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-file-text</span>
+            </button>
+            <button type="button" data-icon-name="figma design kit maquette" data-copy-value='<span class="ico ico-figma w-4 h-4" aria-hidden="true"></span>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus">
+              <span class="ico ico-figma w-5 h-5" aria-hidden="true"></span>
+              <span class="text-[11px] font-mono">ico-figma</span>
+            </button>
+              <button type="button" data-icon-name="lucide house home accueil" data-copy-value='<i data-lucide="house" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="house" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">house</span></button>
+              <button type="button" data-icon-name="lucide users-round users équipe" data-copy-value='<i data-lucide="users-round" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="users-round" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">users-round</span></button>
+              <button type="button" data-icon-name="lucide settings parametres" data-copy-value='<i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">settings</span></button>
+              <button type="button" data-icon-name="lucide search rechercher" data-copy-value='<i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">search</span></button>
+              <button type="button" data-icon-name="lucide bell notification alerte" data-copy-value='<i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">bell</span></button>
+              <button type="button" data-icon-name="lucide shield-check sécurité" data-copy-value='<i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">shield-check</span></button>
+              <button type="button" data-icon-name="lucide calendar-days calendrier" data-copy-value='<i data-lucide="calendar-days" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="calendar-days" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">calendar-days</span></button>
+              <button type="button" data-icon-name="lucide clock heure" data-copy-value='<i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">clock</span></button>
+              <button type="button" data-icon-name="lucide map-pin adresse lieu" data-copy-value='<i data-lucide="map-pin" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="map-pin" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">map-pin</span></button>
+              <button type="button" data-icon-name="lucide phone telephone" data-copy-value='<i data-lucide="phone" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="phone" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">phone</span></button>
+              <button type="button" data-icon-name="lucide mail email message" data-copy-value='<i data-lucide="mail" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="mail" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">mail</span></button>
+              <button type="button" data-icon-name="lucide file-text document fichier" data-copy-value='<i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">file-text</span></button>
+              <button type="button" data-icon-name="lucide download telecharger" data-copy-value='<i data-lucide="download" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="download" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">download</span></button>
+              <button type="button" data-icon-name="lucide upload televerser" data-copy-value='<i data-lucide="upload" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="upload" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">upload</span></button>
+              <button type="button" data-icon-name="lucide circle-check valider" data-copy-value='<i data-lucide="circle-check" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="circle-check" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">circle-check</span></button>
+              <button type="button" data-icon-name="lucide circle-alert attention" data-copy-value='<i data-lucide="circle-alert" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="circle-alert" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">circle-alert</span></button>
+              <button type="button" data-icon-name="lucide info information" data-copy-value='<i data-lucide="info" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="info" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">info</span></button>
+              <button type="button" data-icon-name="lucide menu navigation" data-copy-value='<i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">menu</span></button>
+              <button type="button" data-icon-name="lucide external-link lien externe" data-copy-value='<i data-lucide="external-link" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="external-link" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">external-link</span></button>
+              <button type="button" data-icon-name="lucide lock-keyhole securite verrou" data-copy-value='<i data-lucide="lock-keyhole" class="w-5 h-5" aria-hidden="true"></i>' class="res-icon-card p-3.5 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/50 hover:border-ma-theme-600 transition flex flex-col items-center gap-2 text-ma-atlas-slate-800 dark:text-slate-100 gov-focus"><i data-lucide="lock-keyhole" class="w-5 h-5" aria-hidden="true"></i><span class="text-[11px] font-mono">lock-keyhole</span></button>
+            </div>
+
+          <div class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="border-b border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50 dark:bg-slate-800/50 px-4 py-3">
+              <h4 class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Intégrer Lucide via CDN</h4>
+              <p class="mt-1 text-xs text-ma-atlas-slate-500 dark:text-slate-400">Chargez la bibliothèque, placez une balise avec <code class="font-mono">data-lucide</code>, puis initialisez les icônes après le balisage.</p>
+            </div>
+            <pre class="overflow-x-auto bg-slate-950 p-4 text-xs leading-relaxed text-slate-100"><code>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;
+&lt;i data-lucide="house" class="w-5 h-5" aria-hidden="true"&gt;&lt;/i&gt;
+&lt;script&gt;lucide.createIcons();&lt;/script&gt;</code></pre>
+          </div>
+
+          <div id="icon-gallery-empty" class="hidden text-center text-xs text-ma-atlas-slate-500 py-4">Aucune icône ne correspond à cette recherche.</div>
+        </article>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 02 : PLAYGROUND INTERACTIF                                  -->
+      <!-- =================================================================== -->
+      <section id="sec-playground" data-cat-section="playground" class="ds-category-section space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">02 · Playground</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Studio interactif de composants DSM</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" lang="ar" dir="rtl">مساحة التجربة التفاعلية</span>
+        </div>
+
+        <article id="res-playground-card" class="ds-card res-searchable rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6" data-keywords="playground bac a sable bouton alerte carte formulaire rtl code">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="space-y-1">
+              <label for="pg-component" class="block text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400">Composant</label>
+              <select id="pg-component" class="w-full px-3 py-2 rounded-lg border border-ma-atlas-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold outline-none gov-focus">
+                <option value="button">2.1 · Bouton souverain</option>
+                <option value="alert">5.1 · Alerte / Avis</option>
+                <option value="input">3.1 · Champ de saisie</option>
+                <option value="card">4.1 · Carte service public</option>
+                <option value="badge">5.3 · Badge & étiquette</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label for="pg-variant" class="block text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400">Couleur DSM</label>
+              <select id="pg-variant" class="w-full px-3 py-2 rounded-lg border border-ma-atlas-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold outline-none gov-focus">
+                <option value="green">Vert Souverain (#006233)</option>
+                <option value="red">Rouge National (#C1272D)</option>
+                <option value="gold">Or Royal (#C5A059)</option>
+                <option value="ocean">Océan Atlantique (#0F4C81)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label for="pg-dir" class="block text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400">Langue & Direction</label>
+              <select id="pg-dir" class="w-full px-3 py-2 rounded-lg border border-ma-atlas-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold outline-none gov-focus">
+                <option value="ltr">Français (LTR)</option>
+                <option value="rtl">العربية (RTL)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label for="pg-theme" class="block text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400">Surface d'aperçu</label>
+              <select id="pg-theme" class="w-full px-3 py-2 rounded-lg border border-ma-atlas-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold outline-none gov-focus">
+                <option value="light">Mode Clair</option>
+                <option value="dark">Mode Sombre</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label for="pg-label" class="block text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400">Texte personnalisé</label>
+              <input id="pg-label" type="text" placeholder="Laisser vide = texte auto" class="w-full px-3 py-2 rounded-lg border border-ma-atlas-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs outline-none gov-focus">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <!-- Aperçu live -->
+            <div class="lg:col-span-6 space-y-2">
+              <div class="text-xs font-bold text-ma-atlas-slate-700 dark:text-slate-300">Aperçu interactif en direct</div>
+              <div id="pg-stage" class="rounded-xl border p-6 sm:p-8 min-h-[210px] flex items-center justify-center bg-slate-50 border-ma-atlas-slate-200">
+                <div id="pg-preview" class="w-full flex justify-center"></div>
+              </div>
+            </div>
+
+            <!-- Code généré -->
+            <div class="lg:col-span-6 flex flex-col space-y-2">
+              <div class="text-xs font-bold text-ma-atlas-slate-700 dark:text-slate-300">Code HTML / Tailwind généré</div>
+              <div class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 overflow-hidden bg-slate-950 text-slate-100 flex-1 flex flex-col">
+                <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
+                  <span class="text-xs font-mono text-emerald-300">snippet-dsm.html</span>
+                  <button type="button" id="pg-copy-code" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-white transition gov-focus">
+                    <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Copier le code</span>
+                  </button>
+                </div>
+                <pre id="pg-code" class="p-4 text-[11px] font-mono overflow-x-auto leading-relaxed flex-1"></pre>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 03 : CHANGELOG ET ROADMAP                                   -->
+      <!-- =================================================================== -->
+      <section id="sec-changelog" data-cat-section="changelog" class="ds-category-section space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">03 · Changelog et roadmap</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Historique des versions et feuille de route 2027</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" lang="ar" dir="rtl">سجل التغييرات وخارطة الطريق</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Changelog -->
+          <article id="changelog-history" class="ds-card res-searchable lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5" data-keywords="changelog versions v2.1 v2.0 v1.5 nouveautes correctifs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-ma-atlas-slate-900 dark:text-white">Journal des modifications</h3>
+              <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrer le changelog">
+                <button type="button" data-log-filter="all" aria-pressed="true" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-ma-atlas-slate-900 dark:bg-white text-white dark:text-slate-900 transition gov-focus">Tout</button>
+                <button type="button" data-log-filter="feature" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-700 dark:text-slate-300 transition gov-focus">Nouveautés</button>
+                <button type="button" data-log-filter="a11y" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-700 dark:text-slate-300 transition gov-focus">Accessibilité</button>
+                <button type="button" data-log-filter="fix" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-700 dark:text-slate-300 transition gov-focus">Correctifs</button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="changelog-entry p-4 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-800 bg-ma-atlas-slate-50/60 dark:bg-slate-800/40 space-y-2" data-log-type="feature">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-normal text-ma-royal-green-700 dark:text-emerald-400">v2.1.0 · Décembre 2026</span>
+                  <span class="px-2 py-0.5 rounded-full bg-ma-royal-green-50 dark:bg-emerald-950 text-ma-royal-green-800 dark:text-emerald-300 text-[10px] font-bold">Nouveautés</span>
+                </div>
+                <ul class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 space-y-1">
+                  <li>• Pages complètes Prise en main, Accessibilité (calculateur WCAG + checklist), Ressources (Playground) et À propos (ADD).</li>
+                  <li>• Ajout des composants avancés 3.10 Code OTP et 3.11 Curseur double plage.</li>
+                </ul>
+              </div>
+
+              <div class="changelog-entry p-4 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-800 bg-ma-atlas-slate-50/60 dark:bg-slate-800/40 space-y-2" data-log-type="a11y">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-normal text-ma-ocean-blue-700 dark:text-sky-400">v2.0.0 · Octobre 2026</span>
+                  <span class="px-2 py-0.5 rounded-full bg-ma-ocean-blue-50 dark:bg-sky-950 text-ma-ocean-blue-700 dark:text-sky-300 text-[10px] font-bold">Accessibilité & RTL</span>
+                </div>
+                <ul class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 space-y-1">
+                  <li>• Refonte complète des tokens Light/Dark pour garantir WCAG 2.1 AA/AAA sur tous les fonds.</li>
+                  <li>• Support trilingue natif (FR, AR <code class="font-mono">dir="rtl"</code>, Amazighe Tifinagh) et propriétés logiques CSS.</li>
+                </ul>
+              </div>
+
+              <div class="changelog-entry p-4 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-800 bg-ma-atlas-slate-50/60 dark:bg-slate-800/40 space-y-2" data-log-type="fix">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-normal text-ma-sahara-gold-700 dark:text-amber-400">v1.5.2 · Juillet 2026</span>
+                  <span class="px-2 py-0.5 rounded-full bg-ma-sahara-gold-50 dark:bg-amber-950 text-ma-sahara-gold-700 dark:text-amber-300 text-[10px] font-bold">Correctifs</span>
+                </div>
+                <ul class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 space-y-1">
+                  <li>• Correction du défilement horizontal du flash d'actualités sur mobile 320 px.</li>
+                  <li>• Amélioration du contraste de l'anneau <code class="font-mono">.gov-focus</code> sur les boutons vert souverain.</li>
+                </ul>
+              </div>
+
+              <div class="changelog-entry p-4 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-800 bg-ma-atlas-slate-50/60 dark:bg-slate-800/40 space-y-2" data-log-type="feature">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-normal text-ma-heritage-red-600 dark:text-red-400">v1.0.0 · Mars 2026</span>
+                  <span class="px-2 py-0.5 rounded-full bg-ma-heritage-red-50 dark:bg-red-950 text-ma-heritage-red-700 dark:text-red-300 text-[10px] font-bold">Version initiale</span>
+                </div>
+                <ul class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 space-y-1">
+                  <li>• Lancement du socle DSM par l'Agence de Développement du Digital (ADD) : palette souveraine, grille 12 colonnes et premiers composants formulaires.</li>
+                  <li>• Publication des gabarits institutionnels de base (bandeau d'État, en-tête portail et pied de page normalisé).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Roadmap 2027 -->
+          <article id="changelog-roadmap" class="ds-card res-searchable lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5" data-keywords="roadmap feuille de route 2027 npm react angular add">
+            <div>
+              <h3 class="text-lg font-bold text-ma-atlas-slate-900 dark:text-white">Feuille de route 2027 (ADD)</h3>
+              <p class="text-xs text-ma-atlas-slate-500 dark:text-slate-400 mt-0.5">Évolutions prévues pour accompagner les administrations marocaines.</p>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-4 rounded-xl border border-ma-royal-green-200 dark:border-emerald-800 bg-ma-royal-green-50/50 dark:bg-emerald-950/30 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono font-bold text-ma-royal-green-800 dark:text-emerald-300">T1 2027</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-ma-royal-green-700 dark:text-emerald-300 text-[10px] font-bold">En cours</span>
+                </div>
+                <div class="font-bold text-ma-atlas-slate-900 dark:text-white">Paquets npm <code class="font-mono">@add-maroc/dsm-tokens</code> & CSS</div>
+                <p class="text-ma-atlas-slate-600 dark:text-slate-300">Distribution automatisée des tokens et thèmes pour intégration directe dans les pipelines CI/CD.</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-ma-ocean-blue-200 dark:border-sky-800 bg-ma-ocean-blue-50/50 dark:bg-sky-950/30 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono font-bold text-ma-ocean-blue-700 dark:text-sky-300">T2 2027</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-ma-ocean-blue-700 dark:text-sky-300 text-[10px] font-bold">Planifié</span>
+                </div>
+                <div class="font-bold text-ma-atlas-slate-900 dark:text-white">Kits React, Angular & Web Components</div>
+                <p class="text-ma-atlas-slate-600 dark:text-slate-300">Adaptateurs officiels avec gestion complète ARIA, focus et formulaires réactifs.</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-ma-sahara-gold-300 dark:border-amber-800 bg-ma-sahara-gold-50/50 dark:bg-amber-950/30 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono font-bold text-ma-sahara-gold-700 dark:text-amber-300">T3 2027</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-ma-sahara-gold-700 dark:text-amber-300 text-[10px] font-bold">Planifié</span>
+                </div>
+                <div class="font-bold text-ma-atlas-slate-900 dark:text-white">Gabarits sectoriels (Collectivités & Guichets)</div>
+                <p class="text-ma-atlas-slate-600 dark:text-slate-300">Parcours types complets de prise de rendez-vous, suivi de dossier et paiement public.</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50 dark:bg-slate-800/50 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono font-bold text-ma-atlas-slate-600 dark:text-slate-300">T4 2027</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-ma-atlas-slate-600 dark:text-slate-300 text-[10px] font-bold">À l'étude</span>
+                </div>
+                <div class="font-bold text-ma-atlas-slate-900 dark:text-white">Traduction intégrale de la documentation en Amazighe</div>
+                <p class="text-ma-atlas-slate-600 dark:text-slate-300">Extension complète du portail de documentation en arabe, amazighe et anglais.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 04 : LICENCE & RÉUTILISATION                                -->
+      <!-- =================================================================== -->
+      <section id="sec-licence" data-cat-section="licence" class="ds-category-section space-y-6 pb-10">
+        <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-sahara-gold-700 dark:text-amber-400">04 · Licence & réutilisation</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Cadre d'utilisation pour les portails publics</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" lang="ar" dir="rtl">الترخيص وإعادة الاستخدام</span>
+        </div>
+
+        <article id="res-licence-card" class="ds-card res-searchable rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-keywords="licence add reutilisation administrations publiques logos souverains">
+          <div class="lg:col-span-7 space-y-2.5">
+            <h3 class="text-lg font-bold text-ma-atlas-slate-900 dark:text-white">Réutilisation encouragée, identité protégée</h3>
+            <p class="text-xs sm:text-sm text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+              Les composants techniques, jetons CSS et gabarits mis à disposition par l'<strong>Agence de Développement du Digital (ADD)</strong> sont librement réutilisables par les administrations publiques marocaines et leurs prestataires dans le cadre de projets de service public.
+            </p>
+            <p class="text-xs text-ma-atlas-slate-500 dark:text-slate-400 leading-relaxed">
+              L'usage des marques institutionnelles, armoiries et bandeaux souverains reste strictement réservé aux portails et téléservices officiels de l'État et des collectivités publiques.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-nowrap items-center gap-3 lg:justify-end">
+            <a href="about.html#sec-contribuer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ma-theme-700 hover:bg-ma-theme-800 text-white text-xs font-bold whitespace-nowrap shrink-0 transition gov-focus">
+              <i data-lucide="git-pull-request" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Contribuer au DSM</span>
+            </a>
+            <a href="contact.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-800 border border-ma-atlas-slate-300 dark:border-slate-700 hover:border-ma-ocean-blue-700 text-ma-atlas-slate-800 dark:text-white text-xs font-bold whitespace-nowrap shrink-0 transition gov-focus">
+              <i data-lucide="mail" class="w-4 h-4 text-ma-ocean-blue-700 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
+              <span>Contacter l'ADD</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pied de page (composant 8.4 · Pied de page du kit) -->
+  <footer class="overflow-hidden bg-ma-theme-800 dark:bg-slate-900 text-xs text-white mt-auto">
+    <div class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-7 p-6 sm:grid-cols-2 lg:grid-cols-12 lg:p-7">
+      <!-- 1 · Logo & présentation -->
+      <div class="lg:col-span-4">
+        <div class="mb-4">
+          <a href="index.html" class="inline-flex items-center group gov-focus rounded-lg" aria-label="Design system des services publics marocains ? ???? ????? ??????? ???????? ????????">
+            <img src="assets/img/brand/dsm/logo-egov-dsm_ltr_dark.svg" class="block h-12 w-auto max-w-full" alt="">
+          </a>
+        </div>
+        <p class="leading-relaxed text-white">Projet porté par l'Agence de Développement du Digital (ADD) — Royaume du Maroc, pour offrir aux administrations publiques des fondations visuelles, composants UI et modèles cohérents, multilingues et accessibles. Conçu selon les standards WCAG 2.1, il unifie l'expérience des téléservices en arabe, amazighe, français et anglais tout en simplifiant l'intégration technique des équipes publiques.</p>
+      </div>
+      <!-- 2 · Support technique -->
+      <div class="lg:col-span-3">
+        <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Contactez-nous</h5>
+        <ul class="space-y-3">
+          <li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden="true"></i><a href="contact.html" class="hover:text-white">Quartier Hay Riad, 10000 Rabat - MAROC</a></li>
+          <li class="flex gap-2.5"><i data-lucide="mail" class="h-4 w-4 shrink-0 text-white" aria-hidden="true"></i><a href="mailto:support@add.gov.ma" class="hover:text-white">support@add.gov.ma</a></li>
+          <li class="flex gap-2.5"><i data-lucide="phone" class="h-4 w-4 shrink-0 text-white" aria-hidden="true"></i><a href="tel:+212537000000" class="hover:text-white">+212 (0) 5 37 00 00 00</a></li>
+        </ul>
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Facebook" aria-label="Facebook"><span class="ico ico-facebook h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="X (Twitter)" aria-label="X (Twitter)"><span class="ico ico-x h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Instagram" aria-label="Instagram"><span class="ico ico-instagram h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="LinkedIn" aria-label="LinkedIn"><span class="ico ico-linkedin h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="YouTube" aria-label="YouTube"><span class="ico ico-youtube h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="TikTok" aria-label="TikTok"><span class="ico ico-tiktok h-3.5 w-3.5" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <!-- 3 · Menu principal -->
+      <div class="lg:col-span-2">
+        <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Menu principal</h5>
+        <ul class="space-y-2.5">
+          <li><a href="getting-started.html" class="hover:text-white">Prise en main</a></li>
+          <li><a href="fundamentals.html" class="hover:text-white">Fondamentaux</a></li>
+          <li><a href="components.html" class="hover:text-white">Composants</a></li>
+          <li><a href="page-templates.html" class="hover:text-white">Modèles</a></li>
+          <li><a href="accessibility.html" class="hover:text-white">Accessibilité</a></li>
+          <li><a href="resources.html" class="hover:text-white font-semibold underline underline-offset-4">Ressources</a></li>
+        </ul>
+      </div>
+      <!-- 4 · Liens utiles -->
+      <div class="lg:col-span-3">
+        <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Liens utiles</h5>
+        <ul class="space-y-2.5">
+          <li><a href="https://www.alhalalmadania.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de l'État civil <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.cnie.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">CNIE - Carte Nationale d'Identité <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.passeport.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de passeport biométrique <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.idarati.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Guide des procédures administratives <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.chikaya.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail national des réclamations <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.maroc.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail National du Maroc <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    <!-- Barre de copyright + retour en haut -->
+    <div class="bg-ma-theme-900 dark:bg-slate-950">
+      <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ma-theme-800 dark:border-white/10 px-6 py-3 text-[11px] text-white lg:px-7">
+        <p>©2027 Royaume de MAROC - Tous droits réservés à l'Agence de Développement du Digital</p>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <a href="about.html" class="hover:text-white">À propos</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="terms.html" class="hover:text-white">Conditions d'utilisation</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="legal.html" class="hover:text-white">Mentions légales</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="faq.html" class="hover:text-white">FAQ</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="contact.html" class="hover:text-white me-3">Contactez-nous</a>
+          <span data-back-to-top-slot class="inline-flex h-7 w-7 shrink-0 items-center justify-center"><button type="button" data-back-to-top onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="ds-back-to-top inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 gov-focus" title="Retour en haut" aria-label="Retour en haut de page"><i data-lucide="arrow-up" class="h-3.5 w-3.5" aria-hidden="true"></i></button></span>
         </div>
       </div>
     </div>
-    <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-ma-slate-200 dark:border-slate-800 shadow-sm transition-colors">
-      <!-- Barre principale du Design System -->
-      <div class="max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex justify-between items-center gap-4">
-        <div class="flex items-center gap-3 shrink-0">
-          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-ma-slate-600 dark:text-slate-300 hover:bg-ma-slate-100 dark:hover:bg-slate-800 gov-focus" aria-label="Ouvrir le menu" aria-controls="primary-navigation" aria-expanded="false">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
-
-          <a href="#" class="flex items-center gap-2 group gov-focus rounded-lg my-5">
-            <div>
-              <img src="assets/img/logo-carte.svg" class="block w-12 rounded-lg" alt="">
-            </div>
-            <div class="shrink-0">
-              <div class="flex items-center gap-2">
-                <span class="block whitespace-nowrap font-bold text-ma-slate-900 dark:text-white text-base sm:text-sm tracking-tight">Design system des services publics marocains</span>
-              </div>
-              <p class="text-[1.16rem] text-ma-slate-500 dark:text-slate-400 lg:block">نظام تصميم الخدمات العمومية المغربية</p>
-            </div>
-          </a>
-        </div>
-
-        <!-- Barre de recherche globale de composants -->
-        <div class="hidden md:flex flex-1 min-w-0 items-center">
-          <div class="w-full flex items-center gap-2 px-3 py-1.5 bg-ma-slate-50 dark:bg-slate-800 border border-ma-slate-300 dark:border-slate-700 rounded-lg focus-within:bg-white dark:focus-within:bg-slate-800 focus-within:border-ma-green-700 focus-within:ring-2 focus-within:ring-ma-green-700/20 transition">
-            <i data-lucide="search" class="w-4 h-4 text-ma-slate-400 shrink-0"></i>
-            <input
-              type="text"
-              id="component-search"
-              oninput="filterComponents(this.value)"
-              placeholder="Recherche"
-              class="flex-1 min-w-0 py-1 text-sm bg-transparent text-ma-slate-900 dark:text-white outline-none"
-            />
-          
-          </div>
-        </div>
-        <div class="portal-brand-logo hidden sm:flex shrink-0 items-center">
-        <img src="assets/img/banniere-logo.svg" class="h-16 brand-logo-light" alt="Logo du portail">
-        <img src="assets/img/banniere-logo-sombre.svg" class="h-16 brand-logo-dark" alt="" aria-hidden="true">
-        </div>
-
-      </div>  
-      <!-- Menu principal -->
-      <nav id="primary-navigation" class="hidden lg:block bg-ma-slate-50 dark:bg-slate-800 border-b border-ma-slate-200 dark:border-slate-700 shadow-sm max-h-[calc(100vh-4rem)] overflow-y-auto lg:max-h-none lg:overflow-visible" aria-label="Menu principal">
-  <div class="relative max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col items-stretch gap-0 lg:flex-row lg:flex-wrap lg:items-center lg:gap-1">
-
-    <!-- Accueil -->
-    <a href="index.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Accueil</a>
-
-    <!-- Navigation simple : une entrée par page, sans sous-menu -->
-    <a href="getting-started.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Prise en main</a>
-    <a href="fundamentals.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Fondamentaux</a>
-    <a href="components.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Composants</a>
-    <a href="page-templates.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Modèles</a>
-    <a href="accessibility.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">Accessibilité</a>
-    <a href="resources.html" aria-current="page" class="relative top-[2px] w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-red-700 dark:text-red-400 bg-ma-red-surface dark:bg-red-950 border-b-[3px] border-ma-red-hover transition gov-focus">Ressources</a>
-    <a href="about.html" class="w-full lg:w-auto text-start px-4 py-3 text-sm font-semibold text-ma-slate-600 dark:text-slate-300 border-b-2 border-transparent hover:text-ma-red-700 dark:hover:text-red-400 transition gov-focus">À propos</a>
-
-  </div>
-</nav>
-    </header>
-  <main id="main-content" class="flex-1" aria-label="Contenu principal"></main>
-  <!-- Pied de page (composant 8.4 · Pied de page du kit) -->
-  <footer class="overflow-hidden bg-ma-green-800 text-xs text-white">
-      <div class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-7 p-6 sm:grid-cols-2 lg:grid-cols-12 lg:p-7">
-        <!-- 1 · Logo & présentation -->
-        <div class="lg:col-span-4"> 
-          <div class="mb-4 text-white"> 
-            <a href="#" class="flex items-center gap-2 group gov-focus rounded-lg">
-            <div>
-              <img src="assets/img/logo-carte.svg" class="block w-12 rounded-lg" alt="">
-            </div>
-            <div class="min-w-0 max-w-[132px] lg:max-w-[180px] xl:max-w-none">
-              <div class="flex items-center gap-2">
-                <span class="block truncate font-bold text-base sm:text-sm tracking-tight">Design system des services publics marocains</span>
-              </div>
-              <p class="text-lg hidden lg:block" style="letter-spacing: 2px;"> نظام تصميم الخدمات العمومية المغربية </p>
-            </div>
-          </a>
-          </div>
-          <p class="leading-relaxed text-white">Lorem ipsum dolor sit amet, consectetur adipiscing elit, et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat adipiscing et dolore magna aliqua.  </p> 
-        </div>
-        <!-- 2 · Support technique -->
-        <div class="lg:col-span-3">
-          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Contactez-nous  </h5>
-          <ul class="space-y-3">
-            <li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-white"></i><a href="#" onclick="return false" class="hover:text-white">24 Avenue de Lorem ipsum, Imm. 2511 Appt 1, Hay Riad 10000 Rabat - MAROC</a></li>
-            <li class="flex gap-2.5"><i data-lucide="mail" class="h-4 w-4 shrink-0 text-white"></i><a href="mailto:support@domaine.gov.ma" class="hover:text-white">support@domaine.gov.ma</a></li>
-            <li class="flex gap-2.5"><i data-lucide="phone" class="h-4 w-4 shrink-0 text-white"></i><a href="tel:+212537000000" class="hover:text-white">+212 (0) 5 37 00 00 00</a></li>
-          </ul>
-          <div class="mt-5 flex flex-wrap items-center gap-2"> 
-            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Facebook" aria-label="Facebook"><span class="ico ico-facebook h-3.5 w-3.5" aria-hidden="true"></span></a>
-            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="X (Twitter)" aria-label="X (Twitter)"><span class="ico ico-x h-3.5 w-3.5" aria-hidden="true"></span></a>
-            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Instagram" aria-label="Instagram"><span class="ico ico-instagram h-3.5 w-3.5" aria-hidden="true"></span></a>
-            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="LinkedIn" aria-label="LinkedIn"><span class="ico ico-linkedin h-3.5 w-3.5" aria-hidden="true"></span></a>
-            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="YouTube" aria-label="YouTube"><span class="ico ico-youtube h-3.5 w-3.5" aria-hidden="true"></span></a>
-            <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="TikTok" aria-label="TikTok"><span class="ico ico-tiktok h-3.5 w-3.5" aria-hidden="true"></span></a>
-          </div>
-        </div>
-        <!-- 3 · Menu principal -->
-        <div class="lg:col-span-2">
-          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Menu principal</h5>
-          <ul class="space-y-2.5"> 
-            <li><a href="#" onclick="return false" class="hover:text-white">Prise en main</a></li>
-            <li><a href="#" onclick="return false" class="hover:text-white">Fondamentaux</a></li>
-            <li><a href="#" onclick="return false" class="hover:text-white">Composants</a></li>
-            <li><a href="#" onclick="return false" class="hover:text-white">Modèles</a></li>
-            <li><a href="#" onclick="return false" class="hover:text-white">Accessibilité</a></li>
-            <li><a href="#" onclick="return false" class="hover:text-white">Ressources</a></li> 
-          </ul>
-        </div>
-        <!-- 4 · Liens utiles -->
-        <div class="lg:col-span-3">
-          <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Liens utiles</h5>
-          <ul class="space-y-2.5">
-            <li><a href="https://www.alhalalmadania.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de l'État civil <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
-            <li><a href="https://www.cnie.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">CNIE - Carte Nationale d'Identité <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
-            <li><a href="https://www.passeport.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de passeport biométrique <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
-            <li><a href="https://www.idarati.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Guide des procédures administratives <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
-            <li><a href="https://www.chikaya.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail national des réclamations <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
-            <li><a href="https://www.maroc.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail National du Maroc <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70"></i></a></li>
-          </ul>
-        </div>
-      </div>
-      <!-- Barre de copyright + retour en haut -->
-      <div class="bg-ma-green-900">
-        <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ma-green-800 px-6 py-3 text-[11px] text-white lg:px-7">
-          <p>©2027 Royaume de MAROC - Tous droits réservés à l'Agence de Développement du Digital</p>
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <a href="#" onclick="return false" class="hover:text-white">À propos</a><span class="text-white/70" aria-hidden="true">|</span>
-            <a href="#" onclick="return false" class="hover:text-white">Conditions d'utilisation</a><span class="text-white/70" aria-hidden="true">|</span>
-            <a href="#" onclick="return false" class="hover:text-white">Mentions légales</a><span class="text-white/70" aria-hidden="true">|</span>
-            <a href="#" onclick="return false" class="hover:text-white">FAQ</a><span class="text-white/70" aria-hidden="true">|</span>
-            <a href="#" onclick="return false" class="hover:text-white">Contactez-nous</a>
-            <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="ms-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Retour en haut" aria-label="Retour en haut de page"><i data-lucide="arrow-up" class="h-3.5 w-3.5"></i></button>
-          </div>
-        </div>
-      </div>
   </footer>
+
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/resources.js"></script>
+  <script src="assets/js/sidebar-collapse.js"></script>
 </body>
 </html>

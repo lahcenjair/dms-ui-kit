@@ -5,16 +5,6 @@
       initCodeTabs();
       initTocSpy();
 
-      window.addEventListener('scroll', () => {
-        const btn = document.getElementById('floating-back-to-top');
-        if (window.scrollY > 400) {
-          btn.classList.remove('hidden');
-          btn.classList.add('inline-flex');
-        } else {
-          btn.classList.add('hidden');
-          btn.classList.remove('inline-flex');
-        }
-      });
     });
 
     // 1. Thème clair / sombre & contraste renforcé
@@ -25,13 +15,15 @@
       const label = document.getElementById('theme-label');
 
       if (mode === 'dark') {
-        html.classList.add('dark');
+        html.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('portfolio-theme', 'dark'); } catch (_) {}
         moon.classList.add('hidden');
         sun.classList.remove('hidden');
         label.textContent = 'Mode Clair';
         showToast('Thème Sombre activé', 'info');
       } else {
-        html.classList.remove('dark');
+        html.setAttribute('data-theme', 'light');
+        try { localStorage.setItem('portfolio-theme', 'light'); } catch (_) {}
         sun.classList.add('hidden');
         moon.classList.remove('hidden');
         label.textContent = 'Mode Sombre';
@@ -40,7 +32,7 @@
     }
 
     function toggleDarkMode() {
-      setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+      setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     }
 
     function toggleHighContrast() {
@@ -116,12 +108,12 @@
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const styles = {
-        success: 'bg-ma-green-800 border-ma-green-600 text-white',
-        info: 'bg-ma-slate-900 border-ma-ocean-500 text-white',
-        error: 'bg-ma-red-700 border-ma-red-500 text-white'
+        success: 'bg-ma-royal-green-800 border-ma-royal-green-600 text-white',
+        info: 'bg-ma-atlas-slate-900 border-ma-ocean-blue-500 text-white',
+        error: 'bg-ma-heritage-red-700 border-ma-heritage-red-500 text-white'
       };
       toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-ma-gold-300"></span><span>${message}</span>`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-ma-sahara-gold-300"></span><span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
@@ -154,24 +146,24 @@
 
     // 6. Démo interactive de la fiche
     const DEMO_VARIANTS = {
-      red: {
-        name: 'rouge institutionnel',
-        cls: 'text-white bg-[#C1272D] shadow-sm',
-        code: 'ds-btn ds-btn--primary'
-      },
       green: {
         name: 'vert souverain',
-        cls: 'text-white bg-[#006233] shadow-sm',
+        cls: 'text-white bg-ma-royal-green-700 shadow-sm',
         code: 'ds-btn ds-btn--success'
+      },
+      red: {
+        name: 'rouge institutionnel',
+        cls: 'text-white bg-ma-heritage-red-600 shadow-sm',
+        code: 'ds-btn ds-btn--primary'
       },
       secondary: {
         name: 'secondaire',
-        cls: 'text-ma-slate-800 dark:text-slate-200 bg-ma-slate-100 dark:bg-slate-800 border border-ma-slate-300 dark:border-slate-700',
+        cls: 'text-ma-atlas-slate-800 dark:text-slate-200 bg-ma-atlas-slate-100 dark:bg-slate-800 border border-ma-atlas-slate-300 dark:border-slate-700',
         code: 'ds-btn ds-btn--secondary'
       },
       outline: {
         name: 'outline',
-        cls: 'text-ma-ocean-700 dark:text-sky-300 border border-ma-ocean-700 dark:border-sky-400',
+        cls: 'text-ma-ocean-blue-700 dark:text-sky-300 border border-ma-ocean-blue-700 dark:border-sky-400',
         code: 'ds-btn ds-btn--outline'
       }
     };
@@ -235,8 +227,8 @@
       if (demo.state === 'hover') classes.push('fiche-hover-sim');
       if (demo.state === 'focus') classes.push('fiche-sim-focus');
       if (demo.state === 'loading') classes.push('opacity-80', 'cursor-wait');
-      if (demo.state === 'error') classes.push('ring-2', 'ring-ma-red-500', 'ring-offset-2', 'ring-offset-white', 'dark:ring-offset-slate-900');
-      if (demo.state === 'disabled') classes.push('opacity-60', 'cursor-not-allowed', 'text-ma-slate-400', 'dark:text-slate-500', 'bg-ma-slate-100', 'dark:bg-slate-800', 'border', 'border-ma-slate-200', 'dark:border-slate-700');
+      if (demo.state === 'error') classes.push('ring-2', 'ring-ma-heritage-red-500', 'ring-offset-2', 'ring-offset-white', 'dark:ring-offset-slate-900');
+      if (demo.state === 'disabled') classes.push('opacity-60', 'cursor-not-allowed', 'text-ma-atlas-slate-400', 'dark:text-slate-500', 'bg-ma-atlas-slate-100', 'dark:bg-slate-800', 'border', 'border-ma-atlas-slate-200', 'dark:border-slate-700');
 
       btn.className = classes.join(' ');
       btn.lang = demo.lang;

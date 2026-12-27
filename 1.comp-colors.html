@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-color="royal-green" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/img/brand/dsm/logo-egov-dsm.png">
+  <title>1. Couleurs et jetons de couleur - Fondamentaux - Design System des services publics marocains</title>
+  <meta name="description" content="Palette institutionnelle souveraine (Vert, Rouge, Or, Océan) et tokens Light/Dark WCAG AA/AAA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DSM Maroc v2.1 — Design System des Services Publics Marocains" />
+  <meta property="og:title" content="1. Couleurs et jetons de couleur - Fondamentaux - Design System des services publics marocains" />
+  <meta property="og:description" content="Palette institutionnelle souveraine (Vert, Rouge, Or, Océan) et tokens Light/Dark WCAG AA/AAA." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="1. Couleurs et jetons de couleur - Fondamentaux - Design System des services publics marocains" />
+  <meta name="twitter:description" content="Palette institutionnelle souveraine (Vert, Rouge, Or, Océan) et tokens Light/Dark WCAG AA/AAA." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Polices de caractères : chargement centralisé -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/themes.js"></script>
+
+  <link rel="stylesheet" href="assets/css/colors.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/fiche.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+</head>
+<body class="min-h-screen flex flex-col bg-ma-atlas-slate-50 dark:bg-slate-950 text-ma-atlas-slate-800 dark:text-slate-100 antialiased selection:bg-ma-theme-700 selection:text-white transition-colors duration-200">
+
+  <!-- Liens d'évitement accessibilité -->
+  <div class="sr-only focus-within:not-sr-only focus-within:fixed focus-within:top-2 focus-within:start-2 focus-within:z-50 focus-within:flex focus-within:gap-2 focus-within:bg-ma-atlas-slate-900 focus-within:p-2 focus-within:rounded-lg">
+    <a href="#main-content" class="px-3 py-1.5 bg-ma-sahara-gold-500 text-ma-atlas-slate-900 font-bold text-xs rounded">Aller au contenu principal</a>
+    <a href="#fiche-toc" class="px-3 py-1.5 bg-white text-ma-atlas-slate-900 font-bold text-xs rounded">Aller au sommaire de la fiche</a>
+    <a href="#component-search" class="px-3 py-1.5 bg-white text-ma-atlas-slate-900 font-bold text-xs rounded">Aller à la recherche</a>
+  </div>
+
+  <!-- Conteneur de notifications Toast -->
+  <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+
+  <!-- Bandeau Souverain d'État -->
+  <div class="bg-ma-theme-800 dark:bg-slate-900 text-white text-xs py-1.5 border-b border-ma-sahara-gold-500/40 dark:border-white/10">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center sm:justify-between gap-2">
+      <div class="flex items-center justify-center sm:justify-start gap-2.5 min-w-0 max-w-full sm:flex-1" id="alert-ticker" dir="ltr">
+        <i data-lucide="info" class="w-4 h-4 text-ma-sahara-gold-300 shrink-0" aria-hidden="true"></i>
+        <div class="h-4 overflow-hidden min-w-0 sm:flex-1" id="alert-window" role="status" aria-live="polite">
+          <div id="alert-rotator">
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap">
+              <span class="text-ma-sahara-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Actualité :</span>
+              <span class="font-normal"> Calendrier électoral et modalités de vote disponibles.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Démarches en ligne :</span>
+              <span class="font-normal"> Idarati.ma disponible 24h/24 pour vos démarches.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Santé publique :</span>
+              <span class="font-normal"> Campagne de vaccination ouverte dans tout le Royaume.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Info trafic :</span>
+              <span class="font-normal"> Travaux sur l'autoroute A3 — circulation alternée.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center sm:justify-end gap-2 shrink-0">
+        <div class="flex items-center h-8 bg-white/10 rounded-md p-0.5 border border-white/25" role="group" aria-label="Sélecteur de langue">
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold bg-white text-ma-theme-800 transition" aria-pressed="true"><span class="hidden md:inline">Français</span><span class="md:hidden">FR</span></button>
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-arabic transition" aria-pressed="false"><span class="hidden md:inline">العربية</span><span class="md:hidden font-sans">AR</span></button>
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-tifinagh transition" aria-pressed="false"><span class="hidden md:inline">ⵜⴰⵎⴰⵣⵉⵖⵜ</span><span class="md:hidden font-sans">AMZ</span></button>
+        </div>
+        <button onclick="toggleDarkMode()" id="header-theme-btn" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Paramètres d'affichage : Clair / Sombre" title="Paramètres d'affichage : Clair / Sombre">
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4"></i>
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-ma-sahara-gold-300 hidden"></i>
+          <span id="theme-label" class="sr-only">Mode Sombre</span>
+        </button>
+
+        <div class="relative" data-header-dropdown="color">
+          <button type="button" id="header-color-btn" onclick="toggleHeaderDropdown('header-color-btn', 'header-color-panel', event)" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-haspopup="listbox" aria-expanded="false" aria-controls="header-color-panel" aria-label="Palette institutionnelle : choisir la couleur principale" title="Couleur principale">
+            <i data-lucide="palette" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <div id="header-color-panel" class="hidden absolute end-0 mt-2 w-56 rounded-xl bg-white dark:bg-slate-900 text-ma-atlas-slate-800 dark:text-slate-100 border border-ma-atlas-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50 p-1.5" role="listbox" aria-label="Couleur principale">
+              <button type="button" role="option" data-theme-option="royal-green" aria-selected="true" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-royal-green" aria-hidden="true"></span>
+                <span>Vert Souverain</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="heritage-red" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-heritage-red" aria-hidden="true"></span>
+                <span>Rouge Institutionnel</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="sahara-gold" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-sahara-gold" aria-hidden="true"></span>
+                <span>Or Royal Saharien</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="ocean-blue" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-ocean-blue" aria-hidden="true"></span>
+                <span>Bleu Océan Atlantique</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="atlas-slate" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-atlas-slate" aria-hidden="true"></span>
+                <span>Ardoise de l'Atlas</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+          </div>
+        </div>
+        <button onclick="toggleHighContrast()" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Outils d'accessibilité" title="Outils d'accessibilité">
+          <i data-lucide="accessibility" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Menu utilisateur" title="Menu utilisateur">
+          <i data-lucide="user-round" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header officiel -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-ma-atlas-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex justify-between items-center gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 gov-focus" aria-label="Ouvrir le menu" aria-controls="primary-navigation" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <a href="index.html" class="flex items-center group gov-focus rounded-lg my-5" aria-label="Design system des services publics marocains — Accueil">
+          <span class="portal-brand-logo ds-header-logo">
+            <img src="assets/img/brand/dsm/logo-egov-dsm_ltr_light.svg" class="ds-header-logo-img brand-logo-light h-8 sm:h-9 md:h-10 lg:h-11 w-auto" alt="">
+            <img src="assets/img/brand/dsm/logo-egov-dsm_ltr_dark.svg" class="ds-header-logo-img brand-logo-dark h-8 sm:h-9 md:h-10 lg:h-11 w-auto" alt="" aria-hidden="true">
+          </span>
+        </a>
+      </div>
+
+      <!-- Barre de recherche globale -->
+      <div class="hidden md:flex flex-1 min-w-0 items-center">
+        <div class="w-full flex items-center gap-2 px-3 py-1.5 bg-ma-atlas-slate-50 dark:bg-slate-800 border border-ma-atlas-slate-300 dark:border-slate-700 rounded-lg focus-within:bg-white dark:focus-within:bg-slate-800 focus-within:border-ma-theme-700 focus-within:ring-2 focus-within:ring-ma-theme-700/20 transition">
+          <i data-lucide="search" class="w-4 h-4 text-ma-atlas-slate-400 shrink-0" aria-hidden="true"></i>
+          <label for="component-search" class="sr-only">Rechercher dans la fiche Couleurs et jetons de couleur</label>
+          <input
+            type="text"
+            id="component-search"
+            oninput="filterComponents(this.value)"
+            placeholder="Rechercher dans la fiche Couleurs et jetons de couleur (Ctrl+K)..."
+            class="flex-1 min-w-0 py-1 text-sm bg-transparent text-ma-atlas-slate-900 dark:text-white outline-none"
+          />
+          <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-ma-atlas-slate-400 bg-white dark:bg-slate-700 border border-ma-atlas-slate-200 dark:border-slate-600 rounded">Ctrl+K</kbd>
+        </div>
+      </div>
+
+      <div class="portal-brand-logo hidden sm:flex shrink-0 items-center">
+        <img src="assets/img/brand/emblem/logo-emblem-full-rtl_light.svg" class="h-16 brand-logo-light" alt="Logo du portail">
+        <img src="assets/img/brand/emblem/logo-emblem-full-rtl_dark.svg" class="h-16 brand-logo-dark" alt="" aria-hidden="true">
+      </div>
+    </div>
+
+    <!-- Menu principal -->
+    <nav id="primary-navigation" class="hidden lg:block bg-ma-atlas-slate-50 dark:bg-slate-800 border-b border-ma-atlas-slate-200 dark:border-slate-700 shadow-sm max-h-[calc(100vh-4rem)] overflow-y-auto lg:max-h-none lg:overflow-visible" aria-label="Menu principal">
+      <div class="ds-primary-nav-row relative max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col items-stretch gap-0 lg:flex-row lg:flex-wrap lg:items-stretch lg:gap-0">
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="index.html" class="flex-1 lg:flex-none inline-flex items-center text-start px-4 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Accueil</a>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="getting-started.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Prise en main</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-1" aria-label="Sous-menu Prise en main">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-1" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="getting-started.html#sec-intro" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Démarrage rapide</a></li>
+              <li><a href="getting-started.html#sec-designers" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Kit Figma & jetons</a></li>
+              <li><a href="getting-started.html#sec-developpeurs" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Installation & intégration</a></li>
+              <li><a href="getting-started.html#sec-conformite" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Checklist de conformité</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between bg-ma-theme-50 dark:bg-ma-theme-950/60 border-b-[3px] border-ma-theme-700 dark:border-ma-theme-500 text-ma-theme-700 dark:text-ma-theme-300">
+            <a href="fundamentals.html" aria-current="page" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-theme-700 dark:text-ma-theme-300">Fondamentaux</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-theme-700 dark:text-ma-theme-300 hover:bg-black/5 dark:hover:bg-white/10" aria-expanded="false" aria-controls="nav-sub-2" aria-label="Sous-menu Fondamentaux">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-2" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="fundamentals.html#cat-foundations" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Toutes les fondations</a></li>
+              <li><a href="1.comp-colors.html" aria-current="page" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Couleurs & jetons</a></li>
+              <li><a href="2.comp-typography.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Typographie & écritures</a></li>
+              <li><a href="3.comp-layout-tokens.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Espacements, rayons & ombres</a></li>
+              <li><a href="4.comp-grid-system.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Grille 12 colonnes</a></li>
+              <li><a href="5.comp-bilingual-rtl.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bilinguisme & RTL</a></li>
+              <li><a href="6.comp-design-tokens.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Jetons de design</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="components.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Composants</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-3" aria-label="Sous-menu Composants">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-3" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="components.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Tous les composants</a></li>
+              <li><a href="components.html#cat-actions" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Actions & déclencheurs</a></li>
+              <li><a href="components.html#cat-forms" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Formulaires administratifs</a></li>
+              <li><a href="components.html#cat-content" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Contenu éditorial & métier</a></li>
+              <li><a href="components.html#cat-status" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Statut & retours</a></li>
+              <li><a href="components.html#cat-navigation" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Navigation & architecture</a></li>
+              <li><a href="components.html#cat-crosscutting" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Éléments transverses</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="page-templates.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Modèles</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-4" aria-label="Sous-menu Modèles">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-4" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="page-templates.html#cat-layout" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Tous les modèles</a></li>
+              <li><a href="1.comp-header.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">En-tête officiel</a></li>
+              <li><a href="3.comp-mega-menu.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Méga-menu principal</a></li>
+              <li><a href="4.comp-footer.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Pied de page</a></li>
+              <li><a href="5.comp-layout-home.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bannière d'accueil</a></li>
+              <li><a href="6.comp-layout-services.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Services</a></li>
+              <li><a href="13.comp-layout-contact.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Contact</a></li>
+              <li><a href="14.comp-layout-errors.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Pages d'erreur</a></li>
+              <li><a href="16.comp-layout-tracking.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Suivi de dossier</a></li>
+              <li><a href="17.comp-layout-auth.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Connexion &amp; inscription</a></li>
+              <li><a href="18.comp-layout-dashboard.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Espace citoyen</a></li>
+              <li><a href="19.comp-layout-wizard.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Démarche multi-étapes</a></li>
+              <li><a href="20.comp-layout-payment.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Paiement &amp; reçu</a></li>
+              <li><a href="21.comp-layout-directory.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Annuaire des agences</a></li>
+              <li><a href="22.comp-layout-appointment.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Prise de rendez-vous</a></li>
+              <li><a href="23.comp-layout-feedback.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Réclamation &amp; avis</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="accessibility.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Accessibilité</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-5" aria-label="Sous-menu Accessibilité">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-5" class="ds-nav-submenu lg:absolute lg:top-full lg:end-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="accessibility.html#sec-intro" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Vue d'ensemble</a></li>
+              <li><a href="accessibility.html#sec-referentiel" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Standards & engagements</a></li>
+              <li><a href="accessibility.html#sec-guides" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bonnes pratiques par métier</a></li>
+              <li><a href="accessibility.html#sec-tests" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Tests & audit</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="resources.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Ressources</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-6" aria-label="Sous-menu Ressources">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-6" class="ds-nav-submenu lg:absolute lg:top-full lg:end-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="resources.html#sec-assets" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bibliothèques & actifs</a></li>
+              <li><a href="resources.html#sec-playground" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Studio interactif</a></li>
+              <li><a href="resources.html#sec-changelog" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Historique des versions</a></li>
+              <li><a href="resources.html#sec-licence" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Licence & cadre d'usage</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="about.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">À propos</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-7" aria-label="Sous-menu À propos">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-7" class="ds-nav-submenu lg:absolute lg:top-full lg:end-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="about.html#sec-intro" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Présentation ADD</a></li>
+              <li><a href="about.html#sec-projet" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Vision & principes</a></li>
+              <li><a href="about.html#sec-gouvernance" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Gouvernance & cycle de vie</a></li>
+              <li><a href="about.html#sec-contribuer" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Contribuer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEUR PRINCIPAL : SOMMAIRE DE LA FICHE + CONTENU                 -->
+  <!-- ===================================================================== -->
+  <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex relative gap-8 w-full">
+
+    <!-- SIDEBAR : SOMMAIRE & MÉTADONNÉES -->
+    <aside id="fiche-toc" class="overflow-visible h-auto hidden lg:sticky lg:top-[137px] z-30 lg:w-72 self-start bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 shrink-0 my-8 rounded-2xl lg:block">
+      <div class="p-4 space-y-4">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-widest text-ma-atlas-slate-500 dark:text-slate-400 mb-2">Sommaire de la fiche</div>
+          <nav class="text-xs space-y-0.5" aria-label="Sommaire de la fiche Couleurs et jetons de couleur">
+            <a href="#fiche-origine" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">0. Origine &amp; symbolique</a>
+            <a href="#fiche-apercu" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">1. Aperçu & Démo</a>
+            <a href="#fiche-anatomie" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">2. Anatomie & Jetons</a>
+            <a href="#fiche-variantes" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">3. Variantes, tailles & états</a>
+            <a href="#fiche-usage" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">4. Bonnes pratiques</a>
+            <a href="#fiche-code" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">5. Code & intégration</a>
+            <a href="#fiche-a11y" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">6. Accessibilité</a>
+            <a href="#fiche-tech" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">7. Spécifications techniques</a>
+            <a href="#fiche-contenu" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">8. Rédaction FR / AR / AMZ</a>
+            <a href="#fiche-changelog" class="fiche-toc-link block px-2.5 py-1.5 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 font-medium">9. Historique des versions</a>
+          </nav>
+
+          <div id="toc-empty-state" class="hidden px-2.5 py-3 text-[11px] text-ma-atlas-slate-500 dark:text-slate-400">
+            Aucune rubrique ne correspond à votre recherche.
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-ma-atlas-slate-100 dark:border-slate-800 space-y-3">
+          <div class="rounded-xl bg-ma-atlas-slate-50 dark:bg-slate-800/60 p-3 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Code</span>
+              <span class="font-mono font-bold text-ma-royal-green-700 dark:text-emerald-300">1.</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Rubrique</span>
+              <a href="fundamentals.html#cat-foundations" class="font-bold text-ma-ocean-blue-700 dark:text-sky-400 hover:underline">01 · Fondations</a>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Statut</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ma-royal-green-50 dark:bg-emerald-950 border border-ma-royal-green-200 dark:border-emerald-800 text-ma-royal-green-700 dark:text-emerald-300 font-bold">
+                <i data-lucide="circle-check" class="w-3 h-3"></i> Stable
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Version</span>
+              <span class="font-mono font-bold text-ma-atlas-slate-900 dark:text-white">2.1.0</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Accessibilité</span>
+              <span class="font-bold text-ma-sahara-gold-700 dark:text-amber-300">WCAG 2.2 AA</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-ma-atlas-slate-400 px-1">Fondations & Tokens (6)</div>
+            <ul class="text-[11px] space-y-0.5 text-ma-atlas-slate-600 dark:text-slate-300">
+              <li><span class="block px-2.5 py-1 rounded-md bg-ma-ocean-blue-50 dark:bg-ma-ocean-blue-800 text-ma-ocean-blue-700 dark:text-sky-200 font-bold">1. Couleurs et jetons de couleur</span></li>
+              <li><a href="2.comp-typography.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">2. Typographie et jetons typographiques</a></li>
+              <li><a href="3.comp-layout-tokens.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">3. Espacement, rayons et ombres</a></li>
+              <li><a href="4.comp-grid-system.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">4. Grille responsive à 12 colonnes</a></li>
+              <li><a href="5.comp-bilingual-rtl.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">5. Bilinguisme et RTL</a></li>
+              <li><a href="6.comp-design-tokens.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">6. Jetons de design</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-1">
+            <a href="fundamentals.html" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-ma-atlas-slate-300 dark:border-slate-700 text-xs font-bold text-ma-atlas-slate-700 dark:text-slate-300 hover:bg-ma-atlas-slate-50 dark:hover:bg-slate-800 gov-focus">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5 rtl:rotate-180"></i> Retour au catalogue
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENU PRINCIPAL DE LA FICHE                                         -->
+    <!-- ===================================================================== -->
+    <main id="main-content" class="flex-1 min-w-0 py-8 space-y-10">
+
+      <!-- FIL D'ARIANE -->
+      <nav aria-label="Fil d'Ariane" class="text-xs text-ma-atlas-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
+        <a href="index.html" class="hover:text-ma-ocean-blue-700 dark:hover:text-sky-400 hover:underline">Accueil</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 rtl:rotate-180" aria-hidden="true"></i>
+        <a href="fundamentals.html" class="hover:text-ma-ocean-blue-700 dark:hover:text-sky-400 hover:underline">Fondamentaux</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 rtl:rotate-180" aria-hidden="true"></i>
+        <span aria-current="page" class="font-semibold text-ma-atlas-slate-800 dark:text-slate-200">1. Couleurs et jetons de couleur</span>
+      </nav>
+
+      <!-- HERO SPLIT 50% / 50% -->
+      <section class="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-6 sm:p-10 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ma-ocean-blue-50 dark:bg-sky-950/60 border-ma-ocean-blue-200 dark:border-sky-800 text-ma-ocean-blue-700 dark:text-sky-300 border text-xs font-bold">
+              <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+              <span>1 · Fondamentaux · DSM v2.1 · Stable</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-light tracking-tight text-ma-atlas-slate-900 dark:text-white">
+              Couleurs et jetons de couleur
+            </h1>
+            <p class="text-sm sm:text-base text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Palette institutionnelle souveraine (Vert, Rouge, Or, Océan) et tokens Light/Dark WCAG AA/AAA.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#demo-apercu" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ma-theme-700 hover:bg-ma-theme-800 text-white text-xs font-bold shadow-sm transition gov-focus">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>Essayer la démo</span>
+              </a>
+              <a href="#fiche-code" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-800 border border-ma-atlas-slate-300 dark:border-slate-700 text-ma-atlas-slate-700 dark:text-slate-200 hover:border-ma-ocean-blue-700 dark:hover:border-sky-400 text-xs font-bold transition gov-focus">
+                <i data-lucide="code-2" class="w-4 h-4"></i>
+                <span>Voir le code</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-ma-ocean-blue-50/60 dark:bg-slate-800/50 border-t lg:border-t-0 lg:border-s border-ma-atlas-slate-200 dark:border-slate-800 p-6 sm:p-8 flex items-center justify-center h-full">
+            <img src="assets/img/foundations/1.1.comp-colors.svg" class="w-full max-w-md h-auto rounded-xl shadow-sm border border-ma-atlas-slate-200/80 dark:border-slate-700/80" role="img" aria-label="Illustration : Palette souveraine en 5 couleurs" alt="">
+          </div>
+        </div>
+        <div class="h-1.5 w-full ds-palette-bar"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 00. ORIGINE & SYMBOLIQUE DES COULEURS                               -->
+      <!-- =================================================================== -->
+      <section id="fiche-origine" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">00 · Origine &amp; symbolique</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Identité chromatique du Royaume</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">جذور الألوان ورمزيتها في الهوية المغربية</span>
+        </div>
+
+        <!-- Grille 3 × 2 : 1 carte d'introduction + 5 cartes couleur -->
+        <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-3 gap-5">
+          <!-- Carte 1 : Pourquoi ces couleurs ? -->
+          <article class="rounded-2xl bg-gradient-to-br from-ma-atlas-slate-900 via-[#0B3A63] to-[#004D28] text-white border border-ma-atlas-slate-800 p-6 flex flex-col justify-between gap-5 shadow-sm">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-widest text-ma-sahara-gold-200">
+                <span>5 familles · WCAG 2.2</span>
+              </div>
+              <h3 class="text-lg font-bold leading-snug">Pourquoi ces couleurs ont-elles été choisies&nbsp;?</h3>
+              <p class="text-xs text-slate-200 leading-relaxed">
+                Chaque famille chromatique puise directement dans la géographie, les emblèmes souverains et le patrimoine minéral du Royaume du Maroc — tout en étant calibrée numériquement pour garantir des contrastes conformes à <strong class="text-white">WCAG 2.2 AA/AAA</strong> en mode clair comme en mode sombre.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/15 space-y-2.5">
+              <div class="flex h-2 w-full rounded-full overflow-hidden" aria-hidden="true">
+                <span class="flex-1 bg-[#006233]"></span>
+                <span class="flex-1 bg-[#C1272D]"></span>
+                <span class="flex-1 bg-[#C5A059]"></span>
+                <span class="flex-1 bg-[#0F4C81]"></span>
+                <span class="flex-1 bg-[#64748B]"></span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-slate-300 font-mono">
+                <span>LTR &amp; RTL natifs</span>
+                <span>Light / Dark</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte 2 : Vert Souverain -->
+          <article class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-ma-theme-700/60 transition flex flex-col">
+            <div class="aspect-[640/340] w-full overflow-hidden bg-[#35C48B] border-b border-ma-atlas-slate-200 dark:border-slate-800">
+              <img src="assets/img/foundations/palette-origin-green.svg" alt="Illustration vectorielle d'une oasis et de palmiers évoquant le Vert Souverain" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#006233]" aria-hidden="true"></span>
+                    <h3 class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Vert Souverain</h3>
+                  </div>
+                  <span class="text-[11px] font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">الأخضر السيادي</span>
+                </div>
+                <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+                  Inspiré de l'étoile chérifienne, des oasis du Draâ et des cédraies de l'Atlas, ce vert profond traduit la stabilité et le renouveau. Il porte les actions principales, les validations de formulaires et la confirmation claire de la réussite de chaque démarche.
+                </p>
+              </div>
+              <div class="pt-2.5 border-t border-ma-atlas-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-medium text-ma-atlas-slate-500 dark:text-slate-400">Actions · Succès</span>
+                <button type="button" onclick="copyColor('#006233', '--ma-royal-green')" class="px-2 py-0.5 rounded bg-ma-royal-green-50 dark:bg-emerald-950/60 text-ma-royal-green-700 dark:text-emerald-300 font-mono text-[10px] font-bold hover:opacity-85 transition gov-focus">#006233</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte 3 : Rouge Institutionnel -->
+          <article class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-ma-heritage-red-600/60 transition flex flex-col">
+            <div class="aspect-[640/340] w-full overflow-hidden bg-[#D94A4F] border-b border-ma-atlas-slate-200 dark:border-slate-800">
+              <img src="assets/img/foundations/palette-origin-red.svg" alt="Illustration vectorielle du pavillon et du bassin de la Ménara de Marrakech évoquant le Rouge Institutionnel" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#C1272D]" aria-hidden="true"></span>
+                    <h3 class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Rouge Institutionnel</h3>
+                  </div>
+                  <span class="text-[11px] font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">الأحمر المؤسساتي</span>
+                </div>
+                <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+                  Issu du drapeau national et des remparts ocres de Marrakech, ce rouge souverain incarne l'autorité et la vitalité de l'État. Il est employé avec retenue pour signer l'identité institutionnelle, mettre en relief les alertes critiques et signaler les priorités.
+                </p>
+              </div>
+              <div class="pt-2.5 border-t border-ma-atlas-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-medium text-ma-atlas-slate-500 dark:text-slate-400">Identité · Alertes</span>
+                <button type="button" onclick="copyColor('#C1272D', '--ma-heritage-red')" class="px-2 py-0.5 rounded bg-ma-heritage-red-50 dark:bg-red-950/60 text-ma-heritage-red-700 dark:text-red-300 font-mono text-[10px] font-bold hover:opacity-85 transition gov-focus">#C1272D</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte 4 : Or Royal Saharien -->
+          <article class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-ma-sahara-gold-500/70 transition flex flex-col">
+            <div class="aspect-[640/340] w-full overflow-hidden bg-[#E5A94C] border-b border-ma-atlas-slate-200 dark:border-slate-800">
+              <img src="assets/img/foundations/palette-origin-gold.svg" alt="Illustration vectorielle de dunes dorées et de caravane évoquant l'Or Royal Saharien" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#C5A059]" aria-hidden="true"></span>
+                    <h3 class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Or Royal Saharien</h3>
+                  </div>
+                  <span class="text-[11px] font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">ذهب صحراوي ملكي</span>
+                </div>
+                <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+                  Évocation des dunes dorées du Sahara marocain, de la lumière du Sud et du laiton ciselé des artisans, cet or royal apporte une distinction mesurée. Il habille les anneaux de focus au clavier, les badges d'excellence et les filets d'accentuation officiels.
+                </p>
+              </div>
+              <div class="pt-2.5 border-t border-ma-atlas-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-medium text-ma-atlas-slate-500 dark:text-slate-400">Focus · Accents</span>
+                <button type="button" onclick="copyColor('#C5A059', '--ma-sahara-gold')" class="px-2 py-0.5 rounded bg-ma-sahara-gold-50 dark:bg-amber-950/60 text-ma-sahara-gold-700 dark:text-amber-300 font-mono text-[10px] font-bold hover:opacity-85 transition gov-focus">#C5A059</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte 5 : Bleu Océan Atlantique -->
+          <article class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-ma-ocean-blue-700/60 dark:hover:border-sky-400/60 transition flex flex-col">
+            <div class="aspect-[640/340] w-full overflow-hidden bg-[#1E6DA8] border-b border-ma-atlas-slate-200 dark:border-slate-800">
+              <img src="assets/img/foundations/palette-origin-ocean.svg" alt="Illustration vectorielle d'un phare côtier, d'un voilier et de vagues évoquant le Bleu Océan Atlantique" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#0F4C81]" aria-hidden="true"></span>
+                    <h3 class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Bleu Océan Atlantique</h3>
+                  </div>
+                  <span class="text-[11px] font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">أزرق المحيط الأطلسي</span>
+                </div>
+                <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+                  Puisé dans les deux façades maritimes du Royaume — l'océan Atlantique et la Méditerranée — ce bleu profond inspire confiance et sérénité. Il structure la navigation, identifie les liens interactifs et guide clairement l'usager dans ses parcours numériques.
+                </p>
+              </div>
+              <div class="pt-2.5 border-t border-ma-atlas-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-medium text-ma-atlas-slate-500 dark:text-slate-400">Navigation · Liens</span>
+                <button type="button" onclick="copyColor('#0F4C81', '--ma-ocean-blue')" class="px-2 py-0.5 rounded bg-ma-ocean-blue-50 dark:bg-sky-950/60 text-ma-ocean-blue-700 dark:text-sky-300 font-mono text-[10px] font-bold hover:opacity-85 transition gov-focus">#0F4C81</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte 6 : Ardoise de l'Atlas -->
+          <article class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-ma-atlas-slate-400 transition flex flex-col">
+            <div class="aspect-[640/340] w-full overflow-hidden bg-[#475569] border-b border-ma-atlas-slate-200 dark:border-slate-800">
+              <img src="assets/img/foundations/palette-origin-slate.svg" alt="Illustration vectorielle des sommets enneigés de l'Atlas évoquant l'Ardoise" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#475569]" aria-hidden="true"></span>
+                    <h3 class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Ardoise de l'Atlas</h3>
+                  </div>
+                  <span class="text-[11px] font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">الرمادي الصخري</span>
+                </div>
+                <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">
+                  Née de la pierre taillée de l'Atlas et de l'architecture minérale des médinas, cette ardoise neutre garantit un équilibre sobre et intemporel. Elle hiérarchise les textes, bordures et surfaces afin d'assurer un confort de lecture en mode clair et sombre.
+                </p>
+              </div>
+              <div class="pt-2.5 border-t border-ma-atlas-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-medium text-ma-atlas-slate-500 dark:text-slate-400">Textes · Surfaces</span>
+                <button type="button" onclick="copyColor('#475569', '--ma-text-secondary')" class="px-2 py-0.5 rounded bg-ma-atlas-slate-100 dark:bg-slate-800 text-ma-atlas-slate-700 dark:text-slate-300 font-mono text-[10px] font-bold hover:opacity-85 transition gov-focus">#475569</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 01. APERÇU & DÉMO INTERACTIVE                                       -->
+      <!-- =================================================================== -->
+      <section id="fiche-apercu" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">01 · Aperçu & Démo interactive</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Comportement en conditions réelles (FR &amp; AR RTL)</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">الألوان والرموز · عرض تفاعلي</span>
+        </div>
+
+        <!-- Synthèse bilingue (FR & AR) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400">Français</div>
+            <p class="text-xs font-semibold text-ma-atlas-slate-900 dark:text-white">Couleurs et jetons de couleur</p>
+            <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 leading-relaxed">Palette institutionnelle souveraine (Vert, Rouge, Or, Océan) et tokens Light/Dark WCAG AA/AAA.</p>
+          </div>
+          <div dir="rtl" lang="ar" class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400 font-arabic">العربية</div>
+            <p class="text-xs font-semibold font-arabic text-ma-atlas-slate-900 dark:text-white">الألوان والرموز</p>
+            <p class="text-xs font-arabic text-ma-atlas-slate-600 dark:text-slate-400 leading-relaxed">معيار مؤسساتي موحّد ومتوافق مع القراءة من اليمين إلى اليسار (RTL) ومعايير الولوجيات WCAG 2.2.</p>
+          </div>
+        </div>
+
+        <!-- Scène de démonstration en direct : A → G unifiée -->
+        <div id="demo-apercu" class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden scroll-mt-40 shadow-sm">
+          <!-- En-tête -->
+          <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 border-b border-ma-atlas-slate-200 dark:border-slate-800 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40">
+            <div class="flex items-center gap-2 text-xs font-bold text-ma-atlas-slate-800 dark:text-slate-200">
+              <i data-lucide="palette" class="w-4 h-4 text-ma-ocean-blue-700 dark:text-sky-400" aria-hidden="true"></i>
+              <span>Démonstration interactive · 1. Couleurs et jetons de couleur</span>
+            </div>
+            <span class="text-[11px] font-mono text-ma-atlas-slate-500 dark:text-slate-400">Light / Dark · LTR &amp; RTL natifs</span>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-10">
+            <!-- A. Palette souveraine — cartes éditoriales interactives (6 cartes : 1 intro + 5 familles) -->
+            <section class="space-y-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-300">A. Palette souveraine — cartes éditoriales interactives</h4>
+                <span class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400">Cliquez sur une nuance ou un jeton pour le copier</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- 1. Carte d'introduction -->
+                <article class="rounded-xl border border-ma-atlas-slate-800 bg-gradient-to-br from-ma-atlas-slate-900 via-[#0B3A63] to-[#004D28] text-white p-5 flex flex-col justify-between gap-5 shadow-sm">
+                  <div class="space-y-3">
+                    <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-ma-sahara-gold-200">5 familles · Règle 60 · 30 · 10</div>
+                    <h5 class="text-base font-bold leading-snug">Architecture chromatique du Royaume</h5>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                      Les quatre teintes institutionnelles (<strong class="text-white">Vert Souverain</strong>, <strong class="text-white">Rouge Institutionnel</strong>, <strong class="text-white">Or Royal Saharien</strong>, <strong class="text-white">Bleu Océan Atlantique</strong>) s'appuient sur <strong class="text-white">Ardoise de l'Atlas</strong> pour structurer les surfaces, textes et bordures.
+                    </p>
+                  </div>
+                  <div class="space-y-3 pt-4 border-t border-white/15">
+                    <div class="flex h-2.5 w-full rounded-full overflow-hidden" aria-hidden="true">
+                      <span class="flex-1 bg-[#006233]"></span>
+                      <span class="flex-1 bg-[#C1272D]"></span>
+                      <span class="flex-1 bg-[#C5A059]"></span>
+                      <span class="flex-1 bg-[#0F4C81]"></span>
+                      <span class="flex-1 bg-[#475569]"></span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-300">
+                      <span>55 nuances (50 → 950)</span>
+                      <span>WCAG 2.2 AA/AAA</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 2. Vert Souverain -->
+                <article class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden flex flex-col transition hover:shadow-md">
+                  <button type="button" onclick="copyColor('#006233', '--ma-royal-green')" class="relative h-28 w-full bg-[#006233] p-4 flex flex-col justify-between text-white text-start hover:opacity-95 transition gov-focus">
+                    <div class="flex items-start justify-between gap-2 w-full">
+                      <span class="px-2 py-0.5 rounded bg-black/25 font-mono text-[10px] font-bold">AAA · 7.5:1</span>
+                      <span class="text-3xl font-bold leading-none opacity-30 select-none" aria-hidden="true">Aa</span>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold leading-tight">Vert Souverain</div>
+                      <div class="text-[11px] text-white/85">Validation &amp; conformité</div>
+                    </div>
+                  </button>
+                  <div class="grid grid-cols-3 border-b border-ma-atlas-slate-200 dark:border-slate-700 text-[10px] font-mono">
+                    <button type="button" onclick="copyColor('#ECFDF5', '--ma-royal-green-50')" class="py-2 bg-[#ECFDF5] text-[#004D28] font-semibold hover:brightness-95 transition" title="Copier #ECFDF5">50</button>
+                    <button type="button" onclick="copyColor('#006233', '--ma-royal-green')" class="py-2 bg-[#006233] text-white font-bold hover:brightness-110 transition" title="Copier #006233">700</button>
+                    <button type="button" onclick="copyColor('#004D28', '--ma-royal-green-800')" class="py-2 bg-[#004D28] text-white font-semibold hover:brightness-110 transition" title="Copier #004D28">800</button>
+                  </div>
+                  <div class="p-4 space-y-2 text-[11px] flex-1 flex flex-col justify-center">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">HEX / RGB</span>
+                      <button type="button" onclick="copyColor('#006233', '--ma-royal-green')" class="font-mono font-bold text-ma-atlas-slate-900 dark:text-white hover:text-ma-theme-700 dark:hover:text-ma-theme-400 transition">#006233</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Token</span>
+                      <button type="button" onclick="copyColor('--ma-royal-green', 'Token CSS')" class="font-mono text-ma-royal-green-700 dark:text-emerald-400 hover:underline">--ma-royal-green</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-ma-atlas-slate-100 dark:border-slate-800">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Tailwind</span>
+                      <code class="px-1.5 py-0.5 rounded bg-ma-royal-green-50 dark:bg-emerald-950/40 text-ma-royal-green-700 dark:text-emerald-300 font-mono text-[10px]">bg-ma-royal-green-700</code>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 3. Rouge Institutionnel -->
+                <article class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden flex flex-col transition hover:shadow-md">
+                  <button type="button" onclick="copyColor('#C1272D', '--ma-heritage-red')" class="relative h-28 w-full bg-[#C1272D] p-4 flex flex-col justify-between text-white text-start hover:opacity-95 transition gov-focus">
+                    <div class="flex items-start justify-between gap-2 w-full">
+                      <span class="px-2 py-0.5 rounded bg-black/25 font-mono text-[10px] font-bold">AAA · 5.8:1</span>
+                      <span class="text-3xl font-bold leading-none opacity-30 select-none" aria-hidden="true">Aa</span>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold leading-tight">Rouge Institutionnel</div>
+                      <div class="text-[11px] text-white/85">Emblème, alertes &amp; survol</div>
+                    </div>
+                  </button>
+                  <div class="grid grid-cols-3 border-b border-ma-atlas-slate-200 dark:border-slate-700 text-[10px] font-mono">
+                    <button type="button" onclick="copyColor('#FDF2F2', '--ma-heritage-red-50')" class="py-2 bg-[#FDF2F2] text-[#7F171B] font-semibold hover:brightness-95 transition" title="Copier #FDF2F2">50</button>
+                    <button type="button" onclick="copyColor('#C1272D', '--ma-heritage-red')" class="py-2 bg-[#C1272D] text-white font-bold hover:brightness-110 transition" title="Copier #C1272D">600</button>
+                    <button type="button" onclick="copyColor('#9F1D22', '--ma-heritage-red-700')" class="py-2 bg-[#9F1D22] text-white font-semibold hover:brightness-110 transition" title="Copier #9F1D22">700</button>
+                  </div>
+                  <div class="p-4 space-y-2 text-[11px] flex-1 flex flex-col justify-center">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">HEX / RGB</span>
+                      <button type="button" onclick="copyColor('#C1272D', '--ma-heritage-red')" class="font-mono font-bold text-ma-atlas-slate-900 dark:text-white hover:text-ma-heritage-red-700 dark:hover:text-red-400 transition">#C1272D</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Token</span>
+                      <button type="button" onclick="copyColor('--ma-heritage-red', 'Token CSS')" class="font-mono text-ma-heritage-red-700 dark:text-red-400 hover:underline">--ma-heritage-red</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-ma-atlas-slate-100 dark:border-slate-800">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Tailwind</span>
+                      <code class="px-1.5 py-0.5 rounded bg-ma-heritage-red-50 dark:bg-red-950/40 text-ma-heritage-red-700 dark:text-red-300 font-mono text-[10px]">bg-ma-heritage-red-600</code>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 4. Or Royal Saharien -->
+                <article class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden flex flex-col transition hover:shadow-md">
+                  <button type="button" onclick="copyColor('#C5A059', '--ma-sahara-gold')" class="relative h-28 w-full bg-[#C5A059] p-4 flex flex-col justify-between text-slate-950 text-start hover:opacity-95 transition gov-focus">
+                    <div class="flex items-start justify-between gap-2 w-full">
+                      <span class="px-2 py-0.5 rounded bg-white/65 font-mono text-[10px] font-bold text-slate-900">AAA · 7.3:1</span>
+                      <span class="text-3xl font-bold leading-none opacity-25 select-none" aria-hidden="true">Aa</span>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold leading-tight">Or Royal Saharien</div>
+                      <div class="text-[11px] text-slate-900/80">Focus clavier &amp; distinction</div>
+                    </div>
+                  </button>
+                  <div class="grid grid-cols-3 border-b border-ma-atlas-slate-200 dark:border-slate-700 text-[10px] font-mono">
+                    <button type="button" onclick="copyColor('#FBF8F1', '--ma-sahara-gold-50')" class="py-2 bg-[#FBF8F1] text-[#82642D] font-semibold hover:brightness-95 transition" title="Copier #FBF8F1">50</button>
+                    <button type="button" onclick="copyColor('#C5A059', '--ma-sahara-gold')" class="py-2 bg-[#C5A059] text-slate-950 font-bold hover:brightness-95 transition" title="Copier #C5A059">500</button>
+                    <button type="button" onclick="copyColor('#82642D', '--ma-sahara-gold-700')" class="py-2 bg-[#82642D] text-white font-semibold hover:brightness-110 transition" title="Copier #82642D">700</button>
+                  </div>
+                  <div class="p-4 space-y-2 text-[11px] flex-1 flex flex-col justify-center">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">HEX / RGB</span>
+                      <button type="button" onclick="copyColor('#C5A059', '--ma-sahara-gold')" class="font-mono font-bold text-ma-atlas-slate-900 dark:text-white hover:text-ma-sahara-gold-700 dark:hover:text-ma-sahara-gold-300 transition">#C5A059</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Token</span>
+                      <button type="button" onclick="copyColor('--ma-sahara-gold', 'Token CSS')" class="font-mono text-ma-sahara-gold-700 dark:text-ma-sahara-gold-300 hover:underline">--ma-sahara-gold</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-ma-atlas-slate-100 dark:border-slate-800">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Tailwind</span>
+                      <code class="px-1.5 py-0.5 rounded bg-ma-sahara-gold-50 dark:bg-amber-950/40 text-ma-sahara-gold-700 dark:text-ma-sahara-gold-300 font-mono text-[10px]">bg-ma-sahara-gold-500</code>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 5. Bleu Océan Atlantique -->
+                <article class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden flex flex-col transition hover:shadow-md">
+                  <button type="button" onclick="copyColor('#0F4C81', '--ma-ocean-blue')" class="relative h-28 w-full bg-[#0F4C81] p-4 flex flex-col justify-between text-white text-start hover:opacity-95 transition gov-focus">
+                    <div class="flex items-start justify-between gap-2 w-full">
+                      <span class="px-2 py-0.5 rounded bg-black/25 font-mono text-[10px] font-bold">AAA · 8.9:1</span>
+                      <span class="text-3xl font-bold leading-none opacity-30 select-none" aria-hidden="true">Aa</span>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold leading-tight">Bleu Océan Atlantique</div>
+                      <div class="text-[11px] text-white/85">Navigation, liens &amp; actions</div>
+                    </div>
+                  </button>
+                  <div class="grid grid-cols-3 border-b border-ma-atlas-slate-200 dark:border-slate-700 text-[10px] font-mono">
+                    <button type="button" onclick="copyColor('#EFF6FF', '--ma-ocean-blue-50')" class="py-2 bg-[#EFF6FF] text-[#0F4C81] font-semibold hover:brightness-95 transition" title="Copier #EFF6FF">50</button>
+                    <button type="button" onclick="copyColor('#0F4C81', '--ma-ocean-blue')" class="py-2 bg-[#0F4C81] text-white font-bold hover:brightness-110 transition" title="Copier #0F4C81">700</button>
+                    <button type="button" onclick="copyColor('#0B3A63', '--ma-ocean-blue-800')" class="py-2 bg-[#0B3A63] text-white font-semibold hover:brightness-110 transition" title="Copier #0B3A63">800</button>
+                  </div>
+                  <div class="p-4 space-y-2 text-[11px] flex-1 flex flex-col justify-center">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">HEX / RGB</span>
+                      <button type="button" onclick="copyColor('#0F4C81', '--ma-ocean-blue')" class="font-mono font-bold text-ma-atlas-slate-900 dark:text-white hover:text-ma-ocean-blue-700 dark:hover:text-sky-400 transition">#0F4C81</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Token</span>
+                      <button type="button" onclick="copyColor('--ma-ocean-blue', 'Token CSS')" class="font-mono text-ma-ocean-blue-700 dark:text-sky-400 hover:underline">--ma-ocean-blue</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-ma-atlas-slate-100 dark:border-slate-800">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Tailwind</span>
+                      <code class="px-1.5 py-0.5 rounded bg-ma-ocean-blue-50 dark:bg-sky-950/40 text-ma-ocean-blue-700 dark:text-sky-300 font-mono text-[10px]">bg-ma-ocean-blue-700</code>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 6. Ardoise de l'Atlas -->
+                <article class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden flex flex-col transition hover:shadow-md">
+                  <button type="button" onclick="copyColor('#475569', '--ma-text-secondary')" class="relative h-28 w-full bg-[#475569] p-4 flex flex-col justify-between text-white text-start hover:opacity-95 transition gov-focus">
+                    <div class="flex items-start justify-between gap-2 w-full">
+                      <span class="px-2 py-0.5 rounded bg-black/25 font-mono text-[10px] font-bold">AAA · 7.6:1</span>
+                      <span class="text-3xl font-bold leading-none opacity-30 select-none" aria-hidden="true">Aa</span>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold leading-tight">Ardoise de l'Atlas</div>
+                      <div class="text-[11px] text-white/85">Textes, bordures &amp; surfaces</div>
+                    </div>
+                  </button>
+                  <div class="grid grid-cols-3 border-b border-ma-atlas-slate-200 dark:border-slate-700 text-[10px] font-mono">
+                    <button type="button" onclick="copyColor('#F8FAFC', '--ma-bg-page')" class="py-2 bg-[#F8FAFC] text-[#334155] font-semibold hover:brightness-95 transition" title="Copier #F8FAFC">50</button>
+                    <button type="button" onclick="copyColor('#475569', '--ma-text-secondary')" class="py-2 bg-[#475569] text-white font-bold hover:brightness-110 transition" title="Copier #475569">600</button>
+                    <button type="button" onclick="copyColor('#0F172A', '--ma-text-primary')" class="py-2 bg-[#0F172A] text-white font-semibold hover:brightness-125 transition" title="Copier #0F172A">900</button>
+                  </div>
+                  <div class="p-4 space-y-2 text-[11px] flex-1 flex flex-col justify-center">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">HEX / RGB</span>
+                      <button type="button" onclick="copyColor('#475569', '--ma-text-secondary')" class="font-mono font-bold text-ma-atlas-slate-900 dark:text-white hover:text-ma-atlas-slate-600 dark:hover:text-slate-300 transition">#475569</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Token</span>
+                      <button type="button" onclick="copyColor('--ma-text-secondary', 'Token CSS')" class="font-mono text-ma-atlas-slate-700 dark:text-slate-300 hover:underline">--ma-text-secondary</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-ma-atlas-slate-100 dark:border-slate-800">
+                      <span class="text-ma-atlas-slate-500 dark:text-slate-400">Tailwind</span>
+                      <code class="px-1.5 py-0.5 rounded bg-ma-atlas-slate-100 dark:bg-slate-800 text-ma-atlas-slate-700 dark:text-slate-300 font-mono text-[10px]">bg-ma-atlas-slate-600</code>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- B. Système de couleurs — Variations (50 → 950) & C. Matrice de contraste -->
+            <div id="color-variations-contrast" class="space-y-10 pt-8 border-t border-ma-atlas-slate-200 dark:border-slate-800">
+              <!-- B -->
+              <section class="space-y-4">
+                <div class="flex flex-wrap items-end justify-between gap-2">
+                  <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-300">B. Système de couleurs — Variations (50 → 950)</h4>
+                    <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 mt-1">Chaque ligne représente une famille chromatique de la nuance la plus claire (50) à la plus foncée (950). Cliquez sur un échantillon pour copier son code hexadécimal ou sur une famille pour charger sa matrice.</p>
+                  </div>
+                  <span class="text-[11px] font-mono text-ma-atlas-slate-500 dark:text-slate-400">5 familles · 55 nuances</span>
+                </div>
+                <div id="ma-color-scales" class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-4"></div>
+              </section>
+
+              <!-- C -->
+              <section class="space-y-4 pt-8 border-t border-ma-atlas-slate-200 dark:border-slate-800">
+                <div class="space-y-1.5">
+                  <h4 id="ma-contrast-title" class="text-xs font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-300">C. Matrice de contraste</h4>
+                  <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+                    Sélectionnez une famille chromatique pour vérifier les ratios de contraste WCAG 2.2 calculés entre chaque nuance de texte (ligne) et chaque arrière-plan (colonne). Cliquez sur une cellule pour copier directement la paire CSS prête à l'emploi.
+                  </p>
+                </div>
+
+                <div class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5">
+                  <div id="ma-contrast-tabs" class="flex flex-nowrap overflow-x-auto no-scrollbar whitespace-nowrap border-b border-ma-atlas-slate-200 dark:border-slate-700 text-xs font-semibold gap-1" role="tablist" aria-label="Sélection de la famille de couleurs"></div>
+                  <div id="ma-contrast-matrix" class="overflow-x-auto pb-1"></div>
+
+                  <div class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700/80 bg-ma-atlas-slate-50/80 dark:bg-slate-800/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5"> 
+                    <div class="space-y-2.5 min-w-0">
+                      <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-ma-atlas-slate-700 dark:text-slate-200">Légende de contraste</div>
+                        <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 mt-1">Couleur du texte (ligne) sur arrière-plan (colonne). Chaque cellule affiche le ratio WCAG calculé. Cliquez pour copier la paire CSS.</p>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold">
+                        <span class="inline-flex items-center gap-2 text-emerald-700 dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true"></span>Pass — ratio ≥ 4.5:1</span>
+                        <span class="inline-flex items-center gap-2 text-amber-700 dark:text-amber-400"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 shrink-0" aria-hidden="true"></span>Partiel — 3:1–4.5:1 (grand texte)</span>
+                        <span class="inline-flex items-center gap-2 text-ma-atlas-slate-500 dark:text-slate-400"><span class="w-2.5 h-2.5 rounded-full border-2 border-ma-atlas-slate-400 shrink-0" aria-hidden="true"></span>Échec — ratio &lt; 3:1</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- D. Nuancier de référence & règles d'usage (5 familles incluant Ardoise de l'Atlas) -->
+            <section class="space-y-4 pt-8 border-t border-ma-atlas-slate-200 dark:border-slate-800">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-300">D. Nuancier de référence &amp; règles d'usage</h4>
+                <span class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400">Cliquez sur une pastille ou un jeton pour copier sa valeur</span>
+              </div>
+
+              <div class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 divide-y divide-ma-atlas-slate-200 dark:divide-slate-700 overflow-hidden">
+                <!-- Row 1 : Vert Souverain -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  <button type="button" onclick="copyColor('#006233', '--ma-royal-green')" class="lg:col-span-3 bg-[#006233] text-white p-4 text-start flex flex-col justify-between gap-2 hover:opacity-95 transition gov-focus">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-bold">Vert Souverain</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/25">700</span>
+                    </div>
+                    <div class="flex items-end justify-between gap-2">
+                      <span class="font-mono text-base font-bold tracking-tight">#006233</span>
+                      <span class="text-[10px] font-mono opacity-90">rgb(0,98,51)</span>
+                    </div>
+                  </button>
+                  <div class="lg:col-span-6 p-4 flex flex-col justify-center gap-2 bg-white dark:bg-slate-900">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] leading-relaxed">
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À privilégier :</strong> bandeaux officiels, confirmations de dépôt, statuts « Validé » et badges conformité.</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="x" class="w-3.5 h-3.5 text-ma-heritage-red-600 dark:text-red-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À éviter :</strong> cumuler Vert Souverain et Rouge Institutionnel côte à côte sur le même bouton ou alerte.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lg:col-span-3 p-4 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40 border-t lg:border-t-0 lg:border-s border-ma-atlas-slate-200 dark:border-slate-700 flex flex-col justify-center gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="copyColor('#004D28', '--ma-royal-green-800')" class="flex-1 h-7 rounded bg-[#004D28] text-white font-mono text-[10px] font-semibold hover:brightness-110 transition" title="Hover #004D28">#004D28</button>
+                      <button type="button" onclick="copyColor('#ECFDF5', '--ma-royal-green-50')" class="flex-1 h-7 rounded bg-[#ECFDF5] text-[#004D28] border border-[#A7F3D0] font-mono text-[10px] font-semibold hover:brightness-95 transition" title="Surface #ECFDF5">#ECFDF5</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                      <button type="button" onclick="copyColor('--ma-royal-green', 'Variable CSS')" class="px-2 py-0.5 rounded border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-ma-atlas-slate-700 dark:text-slate-300 hover:border-ma-theme-700">--ma-royal-green</button>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold">AAA 7.5:1</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 2 : Rouge Institutionnel -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  <button type="button" onclick="copyColor('#C1272D', '--ma-heritage-red')" class="lg:col-span-3 bg-[#C1272D] text-white p-4 text-start flex flex-col justify-between gap-2 hover:opacity-95 transition gov-focus">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-bold">Rouge Institutionnel</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/25">600</span>
+                    </div>
+                    <div class="flex items-end justify-between gap-2">
+                      <span class="font-mono text-base font-bold tracking-tight">#C1272D</span>
+                      <span class="text-[10px] font-mono opacity-90">rgb(193,39,45)</span>
+                    </div>
+                  </button>
+                  <div class="lg:col-span-6 p-4 flex flex-col justify-center gap-2 bg-white dark:bg-slate-900">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] leading-relaxed">
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À privilégier :</strong> erreurs critiques, actions destructives, état actif de navigation, repères d'identité.</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="x" class="w-3.5 h-3.5 text-ma-heritage-red-600 dark:text-red-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À éviter :</strong> grands fonds de page saturés ou paragraphes longs en texte rouge.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lg:col-span-3 p-4 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40 border-t lg:border-t-0 lg:border-s border-ma-atlas-slate-200 dark:border-slate-700 flex flex-col justify-center gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="copyColor('#9F1D22', '--ma-heritage-red-700')" class="flex-1 h-7 rounded bg-[#9F1D22] text-white font-mono text-[10px] font-semibold hover:brightness-110 transition" title="Hover #9F1D22">#9F1D22</button>
+                      <button type="button" onclick="copyColor('#FDF2F2', '--ma-heritage-red-50')" class="flex-1 h-7 rounded bg-[#FDF2F2] text-[#7F171B] border border-[#F6C6C8] font-mono text-[10px] font-semibold hover:brightness-95 transition" title="Surface #FDF2F2">#FDF2F2</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                      <button type="button" onclick="copyColor('--ma-heritage-red', 'Variable CSS')" class="px-2 py-0.5 rounded border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-ma-atlas-slate-700 dark:text-slate-300 hover:border-ma-heritage-red-600">--ma-heritage-red</button>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold">AAA 5.8:1</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 3 : Or Royal Saharien -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  <button type="button" onclick="copyColor('#C5A059', '--ma-sahara-gold')" class="lg:col-span-3 bg-[#C5A059] text-slate-950 p-4 text-start flex flex-col justify-between gap-2 hover:opacity-95 transition gov-focus">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-bold">Or Royal Saharien</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/60 text-slate-900">500</span>
+                    </div>
+                    <div class="flex items-end justify-between gap-2">
+                      <span class="font-mono text-base font-bold tracking-tight">#C5A059</span>
+                      <span class="text-[10px] font-mono opacity-80">rgb(197,160,89)</span>
+                    </div>
+                  </button>
+                  <div class="lg:col-span-6 p-4 flex flex-col justify-center gap-2 bg-white dark:bg-slate-900">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] leading-relaxed">
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À privilégier :</strong> anneau de focus clavier (3 px), filets décoratifs fins, textes sombres ou surface sable #FBF8F1.</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="x" class="w-3.5 h-3.5 text-ma-heritage-red-600 dark:text-red-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À éviter :</strong> texte blanc posé directement sur Or Royal Saharien 500 ; préférer la nuance 700 (#82642D).</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lg:col-span-3 p-4 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40 border-t lg:border-t-0 lg:border-s border-ma-atlas-slate-200 dark:border-slate-700 flex flex-col justify-center gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="copyColor('#82642D', '--ma-sahara-gold-700')" class="flex-1 h-7 rounded bg-[#82642D] text-white font-mono text-[10px] font-semibold hover:brightness-110 transition" title="Dark #82642D">#82642D</button>
+                      <button type="button" onclick="copyColor('#FBF8F1', '--ma-sahara-gold-50')" class="flex-1 h-7 rounded bg-[#FBF8F1] text-[#82642D] border border-[#E2CE9B] font-mono text-[10px] font-semibold hover:brightness-95 transition" title="Surface #FBF8F1">#FBF8F1</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                      <button type="button" onclick="copyColor('--ma-sahara-gold', 'Variable CSS')" class="px-2 py-0.5 rounded border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-ma-atlas-slate-700 dark:text-slate-300 hover:border-ma-sahara-gold-600">--ma-sahara-gold</button>
+                      <span class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold">AA 5.5:1</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 4 : Bleu Océan Atlantique -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  <button type="button" onclick="copyColor('#0F4C81', '--ma-ocean-blue')" class="lg:col-span-3 bg-[#0F4C81] text-white p-4 text-start flex flex-col justify-between gap-2 hover:opacity-95 transition gov-focus">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-bold">Bleu Océan Atlantique</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/25">700</span>
+                    </div>
+                    <div class="flex items-end justify-between gap-2">
+                      <span class="font-mono text-base font-bold tracking-tight">#0F4C81</span>
+                      <span class="text-[10px] font-mono opacity-90">rgb(15,76,129)</span>
+                    </div>
+                  </button>
+                  <div class="lg:col-span-6 p-4 flex flex-col justify-center gap-2 bg-white dark:bg-slate-900">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] leading-relaxed">
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À privilégier :</strong> boutons principaux, liens hypertextes, étapes actives, bandeaux d'information.</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="x" class="w-3.5 h-3.5 text-ma-heritage-red-600 dark:text-red-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À éviter :</strong> utiliser pour des alertes d'erreur ou des confirmations de succès.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lg:col-span-3 p-4 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40 border-t lg:border-t-0 lg:border-s border-ma-atlas-slate-200 dark:border-slate-700 flex flex-col justify-center gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="copyColor('#0B3A63', '--ma-ocean-blue-800')" class="flex-1 h-7 rounded bg-[#0B3A63] text-white font-mono text-[10px] font-semibold hover:brightness-110 transition" title="Hover #0B3A63">#0B3A63</button>
+                      <button type="button" onclick="copyColor('#EFF6FF', '--ma-ocean-blue-50')" class="flex-1 h-7 rounded bg-[#EFF6FF] text-[#0F4C81] border border-[#BFDBFE] font-mono text-[10px] font-semibold hover:brightness-95 transition" title="Surface #EFF6FF">#EFF6FF</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                      <button type="button" onclick="copyColor('--ma-ocean-blue', 'Variable CSS')" class="px-2 py-0.5 rounded border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-ma-atlas-slate-700 dark:text-slate-300 hover:border-ma-ocean-blue-700">--ma-ocean-blue</button>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold">AAA 8.9:1</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 5 : Ardoise de l'Atlas -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  <button type="button" onclick="copyColor('#475569', '--ma-text-secondary')" class="lg:col-span-3 bg-[#475569] text-white p-4 text-start flex flex-col justify-between gap-2 hover:opacity-95 transition gov-focus">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-bold">Ardoise de l'Atlas</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/25">600</span>
+                    </div>
+                    <div class="flex items-end justify-between gap-2">
+                      <span class="font-mono text-base font-bold tracking-tight">#475569</span>
+                      <span class="text-[10px] font-mono opacity-90">rgb(71,85,105)</span>
+                    </div>
+                  </button>
+                  <div class="lg:col-span-6 p-4 flex flex-col justify-center gap-2 bg-white dark:bg-slate-900">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] leading-relaxed">
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À privilégier :</strong> textes courants, métadonnées, surfaces neutres (50/900) et bordures nettes en mode sombre.</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <i data-lucide="x" class="w-3.5 h-3.5 text-ma-heritage-red-600 dark:text-red-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <span class="text-ma-atlas-slate-700 dark:text-slate-300"><strong class="text-ma-atlas-slate-900 dark:text-white">À éviter :</strong> nuances trop claires (#CBD5E1 / #94A3B8) pour les corps de texte sur fond blanc.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lg:col-span-3 p-4 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40 border-t lg:border-t-0 lg:border-s border-ma-atlas-slate-200 dark:border-slate-700 flex flex-col justify-center gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="copyColor('#0F172A', '--ma-text-primary')" class="flex-1 h-7 rounded bg-[#0F172A] text-white font-mono text-[10px] font-semibold hover:brightness-125 transition" title="Texte #0F172A">#0F172A</button>
+                      <button type="button" onclick="copyColor('#F8FAFC', '--ma-bg-page')" class="flex-1 h-7 rounded bg-[#F8FAFC] text-[#334155] border border-[#CBD5E1] font-mono text-[10px] font-semibold hover:brightness-95 transition" title="Surface #F8FAFC">#F8FAFC</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                      <button type="button" onclick="copyColor('--ma-text-secondary', 'Variable CSS')" class="px-2 py-0.5 rounded border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-ma-atlas-slate-700 dark:text-slate-300 hover:border-ma-atlas-slate-500">--ma-text-secondary</button>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold">AAA 7.6:1</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- E. Associations sémantiques (statuts système) — 5 cartes -->
+            <section class="space-y-4 pt-8 border-t border-ma-atlas-slate-200 dark:border-slate-800">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-300">E. Associations sémantiques (statuts système)</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+                <button type="button" onclick="copyColor('#EFF6FF / #0F4C81', 'Statut Information')" class="text-start rounded-xl border border-ma-ocean-blue-200 dark:border-sky-800 bg-ma-ocean-blue-50/80 dark:bg-sky-950/35 p-4 hover:shadow-sm transition gov-focus">
+                  <div class="flex items-center gap-2 text-xs font-bold text-ma-ocean-blue-800 dark:text-sky-300">
+                    <i data-lucide="info" class="w-4 h-4 shrink-0" aria-hidden="true"></i> Information
+                  </div>
+                  <p class="text-[11px] text-ma-ocean-blue-800/85 dark:text-sky-200/85 mt-1.5 leading-snug">Avis, aide contextuelle et messages neutres.</p>
+                  <div class="mt-3 flex items-center gap-1.5 font-mono text-[10px] text-ma-ocean-blue-700 dark:text-sky-400">
+                    <span class="w-3 h-3 rounded-sm bg-[#EFF6FF] border border-[#BFDBFE] shrink-0"></span>#EFF6FF → #0F4C81
+                  </div>
+                </button>
+                <button type="button" onclick="copyColor('#ECFDF5 / #006233', 'Statut Succès')" class="text-start rounded-xl border border-ma-royal-green-200 dark:border-emerald-800 bg-ma-royal-green-50/80 dark:bg-emerald-950/35 p-4 hover:shadow-sm transition gov-focus">
+                  <div class="flex items-center gap-2 text-xs font-bold text-ma-royal-green-800 dark:text-emerald-300">
+                    <i data-lucide="circle-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i> Succès &amp; Validé
+                  </div>
+                  <p class="text-[11px] text-ma-royal-green-800/85 dark:text-emerald-200/85 mt-1.5 leading-snug">Dossier enregistré, paiement confirmé.</p>
+                  <div class="mt-3 flex items-center gap-1.5 font-mono text-[10px] text-ma-royal-green-700 dark:text-emerald-400">
+                    <span class="w-3 h-3 rounded-sm bg-[#ECFDF5] border border-[#A7F3D0] shrink-0"></span>#ECFDF5 → #006233
+                  </div>
+                </button>
+                <button type="button" onclick="copyColor('#FBF8F1 / #82642D', 'Statut Avertissement')" class="text-start rounded-xl border border-ma-sahara-gold-300 dark:border-amber-800 bg-ma-sahara-gold-50/90 dark:bg-amber-950/35 p-4 hover:shadow-sm transition gov-focus">
+                  <div class="flex items-center gap-2 text-xs font-bold text-ma-sahara-gold-700 dark:text-ma-sahara-gold-300">
+                    <i data-lucide="triangle-alert" class="w-4 h-4 shrink-0" aria-hidden="true"></i> Avertissement
+                  </div>
+                  <p class="text-[11px] text-ma-sahara-gold-700/90 dark:text-amber-200/85 mt-1.5 leading-snug">Pièce expirant bientôt ou délai proche.</p>
+                  <div class="mt-3 flex items-center gap-1.5 font-mono text-[10px] text-ma-sahara-gold-700 dark:text-ma-sahara-gold-300">
+                    <span class="w-3 h-3 rounded-sm bg-[#FBF8F1] border border-[#E2CE9B] shrink-0"></span>#FBF8F1 → #82642D
+                  </div>
+                </button>
+                <button type="button" onclick="copyColor('#FDF2F2 / #9F1D22', 'Statut Erreur')" class="text-start rounded-xl border border-ma-heritage-red-200 dark:border-red-800 bg-ma-heritage-red-50/90 dark:bg-red-950/35 p-4 hover:shadow-sm transition gov-focus">
+                  <div class="flex items-center gap-2 text-xs font-bold text-ma-heritage-red-700 dark:text-red-300">
+                    <i data-lucide="circle-alert" class="w-4 h-4 shrink-0" aria-hidden="true"></i> Erreur &amp; Alerte
+                  </div>
+                  <p class="text-[11px] text-ma-heritage-red-800/85 dark:text-red-200/85 mt-1.5 leading-snug">Champ invalide ou action bloquante.</p>
+                  <div class="mt-3 flex items-center gap-1.5 font-mono text-[10px] text-ma-heritage-red-700 dark:text-red-400">
+                    <span class="w-3 h-3 rounded-sm bg-[#FDF2F2] border border-[#F6C6C8] shrink-0"></span>#FDF2F2 → #9F1D22
+                  </div>
+                </button>
+                <button type="button" onclick="copyColor('#F8FAFC / #334155', 'Statut Neutre · Ardoise de l\'Atlas')" class="text-start rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50 dark:bg-slate-800/50 p-4 hover:shadow-sm transition gov-focus">
+                  <div class="flex items-center gap-2 text-xs font-bold text-ma-atlas-slate-800 dark:text-slate-200">
+                    <i data-lucide="minus-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i> Neutre &amp; Ardoise
+                  </div>
+                  <p class="text-[11px] text-ma-atlas-slate-600 dark:text-slate-400 mt-1.5 leading-snug">États inactifs, brouillons et métadonnées.</p>
+                  <div class="mt-3 flex items-center gap-1.5 font-mono text-[10px] text-ma-atlas-slate-600 dark:text-slate-300">
+                    <span class="w-3 h-3 rounded-sm bg-[#F8FAFC] border border-[#CBD5E1] shrink-0"></span>#F8FAFC → #334155
+                  </div>
+                </button>
+              </div>
+            </section>
+
+            <!-- F. Mise en situation réelle sur composants (avec les 5 couleurs incluant Ardoise de l'Atlas) -->
+            <section class="space-y-4 pt-8 border-t border-ma-atlas-slate-200 dark:border-slate-800">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-300">F. Mise en situation réelle sur composants</h4>
+                <p class="text-xs text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Testez une couleur d'accent et une surface pour évaluer l'harmonie en direct.</p>
+              </div>
+
+              <div class="rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-ma-atlas-slate-50/70 dark:bg-slate-800/35 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-center gap-2" id="v2-accent-picker" role="group" aria-label="Couleur d'accent">
+                    <button type="button" data-accent="green" class="w-7 h-7 rounded-full bg-[#006233] ring-offset-2 dark:ring-offset-slate-900 opacity-70 hover:opacity-100 transition gov-focus" title="Vert Souverain" aria-label="Vert Souverain" aria-pressed="false"></button>
+                    <button type="button" data-accent="red" class="w-7 h-7 rounded-full bg-[#C1272D] ring-offset-2 dark:ring-offset-slate-900 opacity-70 hover:opacity-100 transition gov-focus" title="Rouge Institutionnel" aria-label="Rouge Institutionnel" aria-pressed="false"></button>
+                    <button type="button" data-accent="gold" class="w-7 h-7 rounded-full bg-[#82642D] ring-offset-2 dark:ring-offset-slate-900 opacity-70 hover:opacity-100 transition gov-focus" title="Or Royal Saharien" aria-label="Or Royal Saharien" aria-pressed="false"></button>
+                    <button type="button" data-accent="ocean" class="w-7 h-7 rounded-full bg-[#0F4C81] ring-2 ring-offset-2 ring-[#0F4C81] dark:ring-offset-slate-900 transition gov-focus" title="Bleu Océan Atlantique" aria-label="Bleu Océan Atlantique" aria-pressed="true"></button>
+                    <button type="button" data-accent="slate" class="w-7 h-7 rounded-full bg-[#475569] ring-offset-2 dark:ring-offset-slate-900 opacity-70 hover:opacity-100 transition gov-focus" title="Ardoise de l'Atlas" aria-label="Ardoise de l'Atlas" aria-pressed="false"></button>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5" id="v2-surface-picker" role="group" aria-label="Type de surface">
+                    <button type="button" data-surface="light" aria-pressed="true" class="px-3 py-1.5 rounded-md text-[11px] font-bold bg-ma-atlas-slate-900 text-white dark:bg-white dark:text-slate-900 transition gov-focus">Surface claire</button>
+                    <button type="button" data-surface="tinted" aria-pressed="false" class="px-3 py-1.5 rounded-md text-[11px] font-semibold bg-white dark:bg-slate-800 border border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-600 dark:text-slate-300 transition gov-focus">Surface teintée</button>
+                    <button type="button" data-surface="dark" aria-pressed="false" class="px-3 py-1.5 rounded-md text-[11px] font-semibold bg-white dark:bg-slate-800 border border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-600 dark:text-slate-300 transition gov-focus">Surface sombre</button>
+                  </div>
+                </div>
+
+                <!-- Carte UI simulée -->
+                <div id="v2-live-card" class="rounded-xl border border-ma-atlas-slate-200 bg-white text-ma-atlas-slate-900 overflow-hidden shadow-sm transition-colors">
+                  <div id="v2-live-band" class="h-1.5 w-full bg-[#0F4C81]"></div>
+                  <div class="p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                      <div class="space-y-1.5">
+                        <span id="v2-live-kicker" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFF6FF] text-[#0F4C81]">Démarche en ligne</span>
+                        <h5 id="v2-live-heading" class="text-base font-bold text-[#0F172A]">Demande d'attestation administrative</h5>
+                      </div>
+                      <span id="v2-live-ratio" class="shrink-0 font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">AAA · 8.9:1</span>
+                    </div>
+                    <p id="v2-live-body" class="text-xs text-[#475569] leading-relaxed max-w-2xl">Déposez votre dossier numérique, recevez un récépissé horodaté et suivez son traitement depuis votre espace citoyen.</p>
+                    <div id="v2-live-alert" class="rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-2.5 text-[11px] font-medium text-[#0B3A63]">
+                      Délai moyen estimé : 48 heures ouvrées après vérification des pièces.
+                    </div>
+                    <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                      <button type="button" id="v2-live-btn-primary" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#0F4C81] text-white hover:opacity-90 transition gov-focus">Commencer la démarche</button>
+                      <button type="button" id="v2-live-btn-secondary" class="px-4 py-2 rounded-lg text-xs font-semibold border border-[#0F4C81] text-[#0F4C81] bg-transparent hover:opacity-80 transition gov-focus">Consulter le guide</button>
+                      <span id="v2-live-focus" class="ms-auto inline-flex items-center gap-1.5 text-[11px] font-mono text-[#475569]">
+                        <span class="w-3 h-3 rounded-sm border-2 border-[#C5A059] bg-transparent" aria-hidden="true"></span> Focus 3px Or Royal Saharien
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- G. Paires adaptatives (Clair | Sombre) enrichies en tableau structuré -->
+            <section class="space-y-4 pt-8 border-t border-ma-atlas-slate-200 dark:border-slate-800">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-300">G. Paires adaptatives (Clair | Sombre)</h4>
+                  <p class="text-xs text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Correspondance exacte des variables neutres Ardoise de l'Atlas et de l'anneau de focus entre les thèmes clair et sombre.</p>
+                </div>
+                <span class="text-[11px] font-mono text-ma-atlas-slate-400">cliquer sur un code = copier</span>
+              </div>
+
+              <div class="overflow-x-auto rounded-xl border border-ma-atlas-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <table class="w-full text-start border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-ma-atlas-slate-50 dark:bg-slate-800/80 border-b border-ma-atlas-slate-200 dark:border-slate-700 text-[10px] font-bold uppercase tracking-wider text-ma-atlas-slate-600 dark:text-slate-300">
+                      <th class="py-3 px-4 text-start">Token CSS</th>
+                      <th class="py-3 px-4 text-start">Rôle UI</th>
+                      <th class="py-3 px-4 text-start">Valeur mode clair</th>
+                      <th class="py-3 px-4 text-start">Valeur mode sombre</th>
+                      <th class="py-3 px-4 text-start">Contraste WCAG</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-ma-atlas-slate-100 dark:divide-slate-800">
+                    <tr class="hover:bg-ma-atlas-slate-50/70 dark:hover:bg-slate-800/40 transition">
+                      <td class="py-3 px-4 font-mono font-bold text-ma-ocean-blue-700 dark:text-sky-400 whitespace-nowrap">
+                        <button type="button" onclick="copyColor('--ma-bg-page', 'Token CSS')" class="hover:underline gov-focus">--ma-bg-page</button>
+                      </td>
+                      <td class="py-3 px-4 text-ma-atlas-slate-700 dark:text-slate-300">Arrière-plan global</td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#F8FAFC', '--ma-bg-page (clair)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-ocean-blue-700 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#F8FAFC] border border-slate-300 shrink-0" aria-hidden="true"></span>#F8FAFC
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#020617', '--ma-bg-page (sombre)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-sky-400 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#020617] border border-slate-600 shrink-0" aria-hidden="true"></span>#020617
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-semibold text-ma-royal-green-700 dark:text-emerald-400 whitespace-nowrap">Base Surface</td>
+                    </tr>
+                    <tr class="hover:bg-ma-atlas-slate-50/70 dark:hover:bg-slate-800/40 transition">
+                      <td class="py-3 px-4 font-mono font-bold text-ma-ocean-blue-700 dark:text-sky-400 whitespace-nowrap">
+                        <button type="button" onclick="copyColor('--ma-bg-surface', 'Token CSS')" class="hover:underline gov-focus">--ma-bg-surface</button>
+                      </td>
+                      <td class="py-3 px-4 text-ma-atlas-slate-700 dark:text-slate-300">Cartes, modales, en-tête</td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#FFFFFF', '--ma-bg-surface (clair)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-ocean-blue-700 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#FFFFFF] border border-slate-300 shrink-0" aria-hidden="true"></span>#FFFFFF
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#0F172A', '--ma-bg-surface (sombre)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-sky-400 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#0F172A] border border-slate-600 shrink-0" aria-hidden="true"></span>#0F172A
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-semibold text-ma-royal-green-700 dark:text-emerald-400 whitespace-nowrap">Surface Élevée</td>
+                    </tr>
+                    <tr class="hover:bg-ma-atlas-slate-50/70 dark:hover:bg-slate-800/40 transition">
+                      <td class="py-3 px-4 font-mono font-bold text-ma-ocean-blue-700 dark:text-sky-400 whitespace-nowrap">
+                        <button type="button" onclick="copyColor('--ma-bg-subtle', 'Token CSS')" class="hover:underline gov-focus">--ma-bg-subtle</button>
+                      </td>
+                      <td class="py-3 px-4 text-ma-atlas-slate-700 dark:text-slate-300">Zone atténuée · Ardoise de l'Atlas</td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#F1F5F9', '--ma-bg-subtle (clair)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-ocean-blue-700 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#F1F5F9] border border-slate-300 shrink-0" aria-hidden="true"></span>#F1F5F9
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#1E293B', '--ma-bg-subtle (sombre)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-sky-400 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#1E293B] border border-slate-600 shrink-0" aria-hidden="true"></span>#1E293B
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-semibold text-ma-atlas-slate-600 dark:text-slate-300 whitespace-nowrap">Surface Secondaire</td>
+                    </tr>
+                    <tr class="hover:bg-ma-atlas-slate-50/70 dark:hover:bg-slate-800/40 transition">
+                      <td class="py-3 px-4 font-mono font-bold text-ma-ocean-blue-700 dark:text-sky-400 whitespace-nowrap">
+                        <button type="button" onclick="copyColor('--ma-text-primary', 'Token CSS')" class="hover:underline gov-focus">--ma-text-primary</button>
+                      </td>
+                      <td class="py-3 px-4 text-ma-atlas-slate-700 dark:text-slate-300">Titres &amp; corps principal</td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#0F172A', '--ma-text-primary (clair)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-ocean-blue-700 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#0F172A] shrink-0" aria-hidden="true"></span>#0F172A
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#F8FAFC', '--ma-text-primary (sombre)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-sky-400 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#F8FAFC] border border-slate-500 shrink-0" aria-hidden="true"></span>#F8FAFC
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-bold text-ma-royal-green-700 dark:text-emerald-400 whitespace-nowrap tabular-nums">AAA (17.1:1)</td>
+                    </tr>
+                    <tr class="hover:bg-ma-atlas-slate-50/70 dark:hover:bg-slate-800/40 transition">
+                      <td class="py-3 px-4 font-mono font-bold text-ma-ocean-blue-700 dark:text-sky-400 whitespace-nowrap">
+                        <button type="button" onclick="copyColor('--ma-text-secondary', 'Token CSS')" class="hover:underline gov-focus">--ma-text-secondary</button>
+                      </td>
+                      <td class="py-3 px-4 text-ma-atlas-slate-700 dark:text-slate-300">Sous-titres &amp; métadonnées</td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#475569', '--ma-text-secondary (clair)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-ocean-blue-700 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#475569] shrink-0" aria-hidden="true"></span>#475569
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#94A3B8', '--ma-text-secondary (sombre)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-sky-400 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#94A3B8] shrink-0" aria-hidden="true"></span>#94A3B8
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-bold text-ma-royal-green-700 dark:text-emerald-400 whitespace-nowrap tabular-nums">AAA (7.2:1)</td>
+                    </tr>
+                    <tr class="hover:bg-ma-atlas-slate-50/70 dark:hover:bg-slate-800/40 transition">
+                      <td class="py-3 px-4 font-mono font-bold text-ma-ocean-blue-700 dark:text-sky-400 whitespace-nowrap">
+                        <button type="button" onclick="copyColor('--ma-border-default', 'Token CSS')" class="hover:underline gov-focus">--ma-border-default</button>
+                      </td>
+                      <td class="py-3 px-4 text-ma-atlas-slate-700 dark:text-slate-300">Champs, cartes &amp; bordures</td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#CBD5E1', '--ma-border-default (clair)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-ocean-blue-700 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#CBD5E1] shrink-0" aria-hidden="true"></span>#CBD5E1
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#334155', '--ma-border-default (sombre)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-sky-400 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#334155] shrink-0" aria-hidden="true"></span>#334155
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 text-ma-atlas-slate-600 dark:text-slate-400 whitespace-nowrap">3:1 Non-Text</td>
+                    </tr>
+                    <tr class="hover:bg-ma-atlas-slate-50/70 dark:hover:bg-slate-800/40 transition">
+                      <td class="py-3 px-4 font-mono font-bold text-ma-sahara-gold-700 dark:text-ma-sahara-gold-300 whitespace-nowrap">
+                        <button type="button" onclick="copyColor('--ma-focus-ring', 'Token CSS')" class="hover:underline gov-focus">--ma-focus-ring</button>
+                      </td>
+                      <td class="py-3 px-4 text-ma-atlas-slate-700 dark:text-slate-300">Halo Focus 3px (Or Royal Saharien)</td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#C5A059', '--ma-focus-ring (clair)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-sahara-gold-300 dark:border-amber-700 hover:bg-ma-sahara-gold-50 dark:hover:bg-amber-950/30 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#C5A059] shrink-0" aria-hidden="true"></span>#C5A059
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-mono text-[11px]">
+                        <button type="button" onclick="copyColor('#C5A059', '--ma-focus-ring (sombre)')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-ma-sahara-gold-300 dark:border-amber-700 hover:bg-ma-sahara-gold-50 dark:hover:bg-amber-950/30 transition gov-focus">
+                          <span class="w-3.5 h-3.5 rounded-sm bg-[#C5A059] shrink-0" aria-hidden="true"></span>#C5A059
+                        </button>
+                      </td>
+                      <td class="py-3 px-4 font-semibold text-ma-royal-green-700 dark:text-emerald-400 whitespace-nowrap">WCAG 2.4.7</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Cartes méta -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400">Statut &amp; gouvernance</div>
+            <div class="mt-1.5 flex items-center gap-2 text-sm font-bold text-ma-royal-green-700 dark:text-emerald-300">
+              <i data-lucide="circle-check" class="w-4 h-4"></i> Stable · Production
+            </div>
+            <p class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Spécification validée sur les portails publics du Royaume (DSM v2.1).</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400">Sémantique cible</div>
+            <div class="mt-1.5 flex items-center gap-2 text-xs font-bold text-ma-atlas-slate-900 dark:text-white font-mono">
+              <i data-lucide="code" class="w-4 h-4 text-ma-ocean-blue-700 dark:text-sky-400 shrink-0"></i>
+              <span class="truncate">:root / tokens.css (palette souveraine)</span>
+            </div>
+            <p class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Structure HTML/CSS standard sans dépendance propriétaire obligatoire.</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-500 dark:text-slate-400">Niveau WCAG 2.2</div>
+            <div class="mt-1.5 flex items-center gap-2 text-sm font-bold text-ma-sahara-gold-700 dark:text-amber-300">
+              <i data-lucide="accessibility" class="w-4 h-4"></i> AA / AAA vérifié
+            </div>
+            <p class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Navigation clavier complète, focus visible et contrastes ≥ 4.5:1.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 02. ANATOMIE & JETONS DE DESIGN                                     -->
+      <!-- =================================================================== -->
+      <section id="fiche-anatomie" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">02 · Anatomie &amp; Jetons</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Structure constitutive et Design Tokens CSS</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">التشريح الهندسي ورموز التصميم</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Schéma anatomique SVG -->
+          <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="px-5 py-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-atlas-slate-700 dark:text-slate-300">
+              Anatomie du composant (Couleurs et jetons de couleur)
+            </div>
+            <div class="p-6 flex items-center justify-center bg-ma-atlas-slate-50/50 dark:bg-slate-950/40">
+              <img src="assets/img/foundations/comp-colors-anatomy.svg" width="560" height="220" class="w-full max-w-xl h-auto rounded-xl" alt="Diagramme anatomique annoté : Couleurs et jetons de couleur">
+            </div>
+          </div>
+
+          <!-- Légende anatomique -->
+          <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-3">
+            <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white">Éléments constitutifs (Couleurs et jetons de couleur)</div>
+            <ol class="space-y-2 text-xs">
+              <li><a href="#fiche-anatomie" data-anatomy-link="1" class="anatomy-legend-link"><span class="w-5 h-5 rounded-full bg-ma-ocean-blue-700 text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span class="text-ma-atlas-slate-700 dark:text-slate-300 leading-relaxed">Couleurs identitaires souveraines (Vert, Rouge, Or, Océan)</span></a></li>
+              <li><a href="#fiche-anatomie" data-anatomy-link="2" class="anatomy-legend-link"><span class="w-5 h-5 rounded-full bg-ma-theme-700 text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span class="text-ma-atlas-slate-700 dark:text-slate-300 leading-relaxed">Couleurs sémantiques d’état (Succès, Information, Avertissement, Erreur)</span></a></li>
+              <li><a href="#fiche-anatomie" data-anatomy-link="3" class="anatomy-legend-link"><span class="w-5 h-5 rounded-full bg-ma-atlas-slate-900 dark:bg-slate-700 text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span class="text-ma-atlas-slate-700 dark:text-slate-300 leading-relaxed">Échelle neutre Slate graduée pour Light Mode et Dark Mode</span></a></li>
+              <li><a href="#fiche-anatomie" data-anatomy-link="4" class="anatomy-legend-link"><span class="w-5 h-5 rounded-full bg-ma-sahara-gold-500 text-ma-atlas-slate-900 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <span class="text-ma-atlas-slate-700 dark:text-slate-300 leading-relaxed">Ratios de contraste vérifiés ≥ 4.5:1 (texte) et ≥ 3:1 (composants UI)</span></a></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Table des Design Tokens -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="px-5 py-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-ma-atlas-slate-700 dark:text-slate-300">Jetons CSS associés (Design Tokens)</span>
+            <span class="text-[10px] text-ma-atlas-slate-500 dark:text-slate-400">Cliquer sur un jeton pour copier son nom</span>
+          </div>
+          <div class="p-5 overflow-x-auto">
+              <table class="w-full text-start border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-500 uppercase text-[10px]">
+                    <th class="py-2 px-3 text-start">Jeton CSS</th>
+                    <th class="py-2 px-3 text-start">Valeur</th>
+                    <th class="py-2 px-3 text-start">Usage</th>
+                    <th class="py-2 px-3 text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ma-atlas-slate-100 dark:divide-slate-800">
+                  
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-semibold text-ma-ocean-blue-700 dark:text-sky-400">--ma-royal-green</td>
+                    <td class="py-2.5 px-3 font-mono"><span class="inline-block w-3 h-3 rounded-sm align-middle me-1.5 border border-black/10 ds-bg-royal-green"></span>#006233</td>
+                    <td class="py-2.5 px-3 text-ma-atlas-slate-600 dark:text-slate-400">Vert Souverain — actions principales et validations</td>
+                    <td class="py-2.5 px-3 text-end"><button type="button" data-copy-token="var(--ma-royal-green)" class="px-2 py-1 rounded border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-theme-700 text-[10px] font-semibold">Copier</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-semibold text-ma-ocean-blue-700 dark:text-sky-400">--ma-heritage-red</td>
+                    <td class="py-2.5 px-3 font-mono"><span class="inline-block w-3 h-3 rounded-sm align-middle me-1.5 border border-black/10 ds-bg-heritage-red"></span>#C1272D</td>
+                    <td class="py-2.5 px-3 text-ma-atlas-slate-600 dark:text-slate-400">Rouge Institutionnel — emblème, alertes et état actif</td>
+                    <td class="py-2.5 px-3 text-end"><button type="button" data-copy-token="var(--ma-heritage-red)" class="px-2 py-1 rounded border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-theme-700 text-[10px] font-semibold">Copier</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-semibold text-ma-ocean-blue-700 dark:text-sky-400">--ma-sahara-gold</td>
+                    <td class="py-2.5 px-3 font-mono"><span class="inline-block w-3 h-3 rounded-sm align-middle me-1.5 border border-black/10 ds-bg-sahara-gold"></span>#C5A059</td>
+                    <td class="py-2.5 px-3 text-ma-atlas-slate-600 dark:text-slate-400">Or Royal Saharien — focus clavier et accents officiels</td>
+                    <td class="py-2.5 px-3 text-end"><button type="button" data-copy-token="var(--ma-sahara-gold)" class="px-2 py-1 rounded border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-theme-700 text-[10px] font-semibold">Copier</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-semibold text-ma-ocean-blue-700 dark:text-sky-400">--ma-ocean-blue</td>
+                    <td class="py-2.5 px-3 font-mono"><span class="inline-block w-3 h-3 rounded-sm align-middle me-1.5 border border-black/10 ds-bg-ocean-blue"></span>#0F4C81</td>
+                    <td class="py-2.5 px-3 text-ma-atlas-slate-600 dark:text-slate-400">Bleu Océan Atlantique — liens, information et navigation</td>
+                    <td class="py-2.5 px-3 text-end"><button type="button" data-copy-token="var(--ma-ocean-blue)" class="px-2 py-1 rounded border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-theme-700 text-[10px] font-semibold">Copier</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-semibold text-ma-ocean-blue-700 dark:text-sky-400">--ma-text-secondary</td>
+                    <td class="py-2.5 px-3 font-mono"><span class="inline-block w-3 h-3 rounded-sm align-middle me-1.5 border border-black/10 ds-bg-atlas-slate-600"></span>#475569</td>
+                    <td class="py-2.5 px-3 text-ma-atlas-slate-600 dark:text-slate-400">Ardoise de l'Atlas — textes secondaires, bordures et surfaces neutres</td>
+                    <td class="py-2.5 px-3 text-end"><button type="button" data-copy-token="var(--ma-text-secondary)" class="px-2 py-1 rounded border border-ma-atlas-slate-200 dark:border-slate-700 hover:border-ma-theme-700 text-[10px] font-semibold">Copier</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 03. VARIANTES, TAILLES & ÉTATS                                      -->
+      <!-- =================================================================== -->
+      <section id="fiche-variantes" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">03 · Variantes, Tailles &amp; États</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Déclinaisons recommandées et états d'interface</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">المتغيرات والأحجام والحالات</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <span class="inline-block px-2 py-0.5 rounded bg-ma-atlas-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-ma-atlas-slate-600 dark:text-slate-300">Variante 01</span>
+            <h3 class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Mode Clair (Jour)</h3>
+            <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 leading-relaxed">Surfaces blanches et slate-50 avec textes slate-900/700</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <span class="inline-block px-2 py-0.5 rounded bg-ma-atlas-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-ma-atlas-slate-600 dark:text-slate-300">Variante 02</span>
+            <h3 class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Mode Sombre (Nuit)</h3>
+            <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 leading-relaxed">Fonds slate-950/900 et accents dorés/émeraude adoucis</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <span class="inline-block px-2 py-0.5 rounded bg-ma-atlas-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-ma-atlas-slate-600 dark:text-slate-300">Variante 03</span>
+            <h3 class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Contraste renforcé</h3>
+            <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 leading-relaxed">Mode haute lisibilité activable depuis le bandeau souverain</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5">
+          <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white mb-3">Couverture des états UI &amp; thèmes</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-ma-atlas-slate-50 dark:bg-slate-800/60 border border-ma-atlas-slate-200 dark:border-slate-700">
+              <div class="font-bold text-ma-atlas-slate-900 dark:text-white">Repos / Survol</div>
+              <p class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Transition 150 ms douce avec contraste maintenu.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-ma-atlas-slate-50 dark:bg-slate-800/60 border border-ma-atlas-slate-200 dark:border-slate-700">
+              <div class="font-bold text-ma-atlas-slate-900 dark:text-white">Focus clavier</div>
+              <p class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Halo or 3 px (<code class="font-mono">:focus-visible</code>) doublé.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-ma-atlas-slate-50 dark:bg-slate-800/60 border border-ma-atlas-slate-200 dark:border-slate-700">
+              <div class="font-bold text-ma-atlas-slate-900 dark:text-white">Mode Sombre</div>
+              <p class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Surfaces slate-900 et textes ≥ AA automatiques.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-ma-atlas-slate-50 dark:bg-slate-800/60 border border-ma-atlas-slate-200 dark:border-slate-700">
+              <div class="font-bold text-ma-atlas-slate-900 dark:text-white">RTL / Mobile</div>
+              <p class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 mt-1">Propriétés logiques et cibles tactiles ≥ 44 px.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 04. BONNES PRATIQUES & ALTERNATIVES                                 -->
+      <!-- =================================================================== -->
+      <section id="fiche-usage" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">04 · Cas d'usage &amp; Bonnes pratiques</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Quand l'utiliser, règles Do / Don't et éléments proches</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">الممارسات الجيدة والبدائل</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-royal-green-700/40 dark:border-emerald-800/60 overflow-hidden">
+            <div class="px-5 py-3 border-b border-ma-royal-green-100 dark:border-emerald-900 bg-ma-royal-green-50/70 dark:bg-emerald-950/40 flex items-center gap-2 text-xs font-bold text-ma-royal-green-800 dark:text-emerald-300">
+              <i data-lucide="circle-check" class="w-4 h-4"></i> À faire (Recommandé)
+            </div>
+            <ul class="p-5 space-y-2.5 text-xs text-ma-atlas-slate-700 dark:text-slate-300">
+              <li class="flex gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-royal-green-700" aria-hidden="true"></i><span>Toujours consommer les variables CSS sémantiques plutôt que des hex bruts</span></li><li class="flex gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-royal-green-700" aria-hidden="true"></i><span>Accompagner chaque couleur d’état d’une icône et d’un libellé textuel</span></li><li class="flex gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-royal-green-700" aria-hidden="true"></i><span>Vérifier les contrastes en mode clair ET sombre (minimum 4.5:1)</span></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-heritage-red-600/40 dark:border-red-900/60 overflow-hidden">
+            <div class="px-5 py-3 border-b border-ma-heritage-red-100 dark:border-red-950 bg-ma-heritage-red-50/70 dark:bg-red-950/40 flex items-center gap-2 text-xs font-bold text-ma-heritage-red-700 dark:text-red-300">
+              <i data-lucide="circle-x" class="w-4 h-4"></i> À éviter (Anti-pattern)
+            </div>
+            <ul class="p-5 space-y-2.5 text-xs text-ma-atlas-slate-700 dark:text-slate-300">
+              <li class="flex gap-2"><i data-lucide="x" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-heritage-red-600" aria-hidden="true"></i><span>Transmettre une erreur ou un statut uniquement par la couleur</span></li><li class="flex gap-2"><i data-lucide="x" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-heritage-red-600" aria-hidden="true"></i><span>Utiliser l’or (#C5A059) en texte fin sur fond blanc pur (contraste insuffisant)</span></li><li class="flex gap-2"><i data-lucide="x" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-ma-heritage-red-600" aria-hidden="true"></i><span>Hardcoder des couleurs Tailwind non mappées pour les surfaces principales</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="px-5 py-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40 text-xs font-bold text-ma-atlas-slate-700 dark:text-slate-300">Éléments complémentaires recommandés</div>
+          <div class="p-5 overflow-x-auto">
+            <table class="w-full text-start border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-500 uppercase text-[10px]">
+                  <th class="py-2 px-3 text-start">Élément associé</th>
+                  <th class="py-2 px-3 text-start">Quand le privilégier</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ma-atlas-slate-100 dark:divide-slate-800">
+                
+                <tr>
+                  <td class="py-2.5 px-3"><a href="6.comp-design-tokens.html" class="font-bold text-ma-ocean-blue-700 dark:text-sky-400 hover:underline">6 Jetons de design</a></td>
+                  <td class="py-2.5 px-3 text-ma-atlas-slate-600 dark:text-slate-400">Pour la couche d’abstraction complète des variables CSS</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3"><a href="4.1.comp-alert.html" class="font-bold text-ma-ocean-blue-700 dark:text-sky-400 hover:underline">4.1 Alerte</a></td>
+                  <td class="py-2.5 px-3 text-ma-atlas-slate-600 dark:text-slate-400">Pour appliquer les couleurs sémantiques dans un message d’état</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 05. CODE & INTÉGRATION                                              -->
+      <!-- =================================================================== -->
+      <section id="fiche-code" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">05 · Code &amp; Intégration</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Exemples prêts à l'emploi par environnement</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">أمثلة الكود والتكامل</span>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ma-atlas-slate-200 dark:border-slate-800 bg-ma-atlas-slate-50/70 dark:bg-slate-800/40 px-3 py-2">
+            <div class="flex flex-wrap gap-1" role="tablist" aria-label="Environnement de code">
+              <button type="button" role="tab" id="tab-html" aria-controls="panel-html" aria-selected="true" class="fiche-tab">HTML / Tailwind</button>
+              <button type="button" role="tab" id="tab-css" aria-controls="panel-css" aria-selected="false" tabindex="-1" class="fiche-tab">CSS Tokens natifs</button>
+              <button type="button" role="tab" id="tab-react" aria-controls="panel-react" aria-selected="false" tabindex="-1" class="fiche-tab">React / Next.js</button>
+              <button type="button" role="tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1" class="fiche-tab">Vue 3</button>
+              <button type="button" role="tab" id="tab-angular" aria-controls="panel-angular" aria-selected="false" tabindex="-1" class="fiche-tab">Angular</button>
+            </div>
+            <button type="button" id="copy-code-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-ma-atlas-slate-300 dark:border-slate-700 text-ma-atlas-slate-700 dark:text-slate-300 hover:border-ma-theme-700 hover:text-ma-theme-700 dark:hover:text-ma-theme-400 transition gov-focus">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier le code
+            </button>
+          </div>
+
+          <div id="panel-html" role="tabpanel" aria-labelledby="tab-html" tabindex="0" class="fiche-code-panel">
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>&lt;!-- 1 · Variables couleurs souveraines (tokens.css) --&gt;
+:root {
+  --ma-heritage-red: #C1272D;
+  --ma-royal-green: #006233;
+  --ma-ocean-blue: #0F4C81;
+  --ma-sahara-gold: #C5A059;
+  --ma-bg-page: #F8FAFC;
+  --ma-bg-surface: #FFFFFF;
+}
+.dark {
+  --ma-bg-page: #020617;
+  --ma-bg-surface: #0F172A;
+}</code></pre>
+          </div>
+          <div id="panel-css" role="tabpanel" aria-labelledby="tab-css" tabindex="0" class="fiche-code-panel" hidden>
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>/* Jetons CSS associés · 1. Couleurs et jetons de couleur */
+:root {
+  --ma-royal-green: #006233; /* Vert Souverain — actions principales et validations */
+  --ma-heritage-red: #C1272D; /* Rouge Institutionnel — emblème, alertes et état actif */
+  --ma-sahara-gold: #C5A059; /* Or Royal Saharien — focus clavier et accents officiels */
+  --ma-ocean-blue: #0F4C81; /* Bleu Océan Atlantique — liens, information et navigation */
+  --ma-text-secondary: #475569; /* Ardoise de l'Atlas — textes secondaires, bordures et surfaces */
+}
+
+.comp-colors {
+  font-family: var(--ma-font-latin);
+  transition: all 150ms ease;
+}
+
+[dir="rtl"] .comp-colors {
+  font-family: var(--ma-font-arabic);
+}</code></pre>
+          </div>
+          <div id="panel-react" role="tabpanel" aria-labelledby="tab-react" tabindex="0" class="fiche-code-panel" hidden>
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>import React from 'react';
+
+export interface DsColorsProps {
+  lang?: 'fr' | 'ar' | 'zgh';
+  title?: string;
+}
+
+export function DsColors({ lang = 'fr', title = 'Couleurs et jetons de couleur' }: DsColorsProps) {
+  return (
+    &lt;section
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      lang={lang}
+      aria-label={title}
+      className="comp-colors rounded-xl border border-ma-atlas-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5"
+    &gt;
+      &lt;h2 className="text-base font-bold text-ma-atlas-slate-900 dark:text-white"&gt;{title}&lt;/h2&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+          </div>
+          <div id="panel-vue" role="tabpanel" aria-labelledby="tab-vue" tabindex="0" class="fiche-code-panel" hidden>
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>&lt;script setup lang="ts"&gt;
+withDefaults(defineProps&lt;{
+  lang?: 'fr' | 'ar' | 'zgh';
+  title?: string;
+}&gt;(), {
+  lang: 'fr',
+  title: 'Couleurs et jetons de couleur',
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;section
+    :dir="lang === 'ar' ? 'rtl' : 'ltr'"
+    :lang="lang"
+    class="comp-colors rounded-xl border border-ma-atlas-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5"
+  &gt;
+    &lt;h2 class="text-base font-bold text-ma-atlas-slate-900 dark:text-white"&gt;{{ title }}&lt;/h2&gt;
+  &lt;/section&gt;
+&lt;/template&gt;</code></pre>
+          </div>
+          <div id="panel-angular" role="tabpanel" aria-labelledby="tab-angular" tabindex="0" class="fiche-code-panel" hidden>
+<pre class="overflow-x-auto p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 bg-slate-950" dir="ltr"><code>import { Component, Input } from '@angular/core';
+
+@Component({
+  selector: 'ds-comp-colors',
+  template: `
+    &lt;section
+      [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'"
+      [attr.lang]="lang"
+      class="comp-colors rounded-xl border border-ma-atlas-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5"&gt;
+      &lt;h2 class="text-base font-bold text-ma-atlas-slate-900 dark:text-white"&gt;{{ title }}&lt;/h2&gt;
+    &lt;/section&gt;
+  `,
+})
+export class DsColorsComponent {
+  @Input() lang: 'fr' | 'ar' | 'zgh' = 'fr';
+  @Input() title = 'Couleurs et jetons de couleur';
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 06. ACCESSIBILITÉ (WCAG 2.2 AA/AAA)                                 -->
+      <!-- =================================================================== -->
+      <section id="fiche-a11y" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">06 · Accessibilité</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Sémantique WAI-ARIA, clavier et contrastes WCAG 2.2</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">الولوجيات وتباين الألوان</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-3">
+            <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white">Rôles &amp; Attributs requis</div>
+            <div class="p-3.5 rounded-xl bg-ma-atlas-slate-50 dark:bg-slate-800/70 border border-ma-atlas-slate-200 dark:border-slate-700 font-mono text-xs text-ma-ocean-blue-700 dark:text-sky-300">
+              Variables CSS sémantiques &amp; contrastes WCAG 2.2 AA/AAA
+            </div>
+            <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 leading-relaxed">
+              Cette spécification respecte les critères WCAG 2.2 AA (contrastes ≥ 4.5:1 pour les textes, ≥ 3:1 pour les bordures actives, focus visible permanent et ordre de lecture préservé en LTR comme en RTL).
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-3">
+            <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white">Interactions clavier &amp; lecteur d'écran</div>
+            <ul class="space-y-2.5 text-xs text-ma-atlas-slate-700 dark:text-slate-300">
+              
+              <li class="flex items-start gap-2.5">
+                <kbd class="px-2 py-0.5 text-[10px] font-mono border border-ma-atlas-slate-300 dark:border-slate-600 rounded shrink-0 bg-ma-atlas-slate-50 dark:bg-slate-800">Tab</kbd>
+                <span>Parcourt chaque pastille interactive pour copier son code hexadécimal et son jeton CSS.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <kbd class="px-2 py-0.5 text-[10px] font-mono border border-ma-atlas-slate-300 dark:border-slate-600 rounded shrink-0 bg-ma-atlas-slate-50 dark:bg-slate-800">Entrée / Espace</kbd>
+                <span>Déclenche copyColor() avec confirmation toast.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 07. SPÉCIFICATIONS TECHNIQUES                                       -->
+      <!-- =================================================================== -->
+      <section id="fiche-tech" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">07 · Spécifications techniques</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Performance, responsive, RTL et compatibilité</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">المواصفات التقنية</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-ma-atlas-slate-900 dark:text-white">
+              <i data-lucide="gauge" class="w-4 h-4 text-ma-royal-green-700"></i> Performance &amp; CSS
+            </div>
+            <ul class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 space-y-1.5 list-disc ps-4">
+              <li>Basé sur les jetons CSS souverains (<code class="font-mono">tokens.css</code>) sans surcharge runtime.</li>
+              <li>Respect natif de <code class="font-mono">prefers-reduced-motion: reduce</code>.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-ma-atlas-slate-900 dark:text-white">
+              <i data-lucide="languages" class="w-4 h-4 text-ma-sahara-gold-600"></i> RTL &amp; Responsive
+            </div>
+            <ul class="text-xs text-ma-atlas-slate-600 dark:text-slate-400 space-y-1.5 list-disc ps-4">
+              <li>Propriétés logiques (<code class="font-mono">ps/pe</code>, <code class="font-mono">ms/me</code>, <code class="font-mono">border-s</code>) et icônes <code class="font-mono">rtl:rotate-180</code>.</li>
+              <li>Rendu vérifié de 320 px à 1600 px en thèmes Clair et Sombre.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 08. RÉDACTION & MICROCOPIE MULTILINGUE                              -->
+      <!-- =================================================================== -->
+      <section id="fiche-contenu" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">08 · Contenu &amp; Microcopie</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Règles éditoriales et correspondances FR / AR / AMZ</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">قواعد الصياغة متعددة اللغات</span>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="p-5 overflow-x-auto">
+            <table class="w-full text-start border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-500 uppercase text-[10px]">
+                  <th class="py-2 px-3 text-start">Français</th>
+                  <th class="py-2 px-3 text-end font-arabic">العربية</th>
+                  <th class="py-2 px-3 text-start">ⵜⴰⵎⴰⵣⵉⵖⵜ</th>
+                  <th class="py-2 px-3 text-start">Règle appliquée</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ma-atlas-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="py-2.5 px-3 font-medium">Vert Souverain (#006233) · Action principale</td>
+                  <td class="py-2.5 px-3 text-end font-arabic" dir="rtl" lang="ar">الأخضر السيادي (#006233) · إجراء رئيسي</td>
+                  <td class="py-2.5 px-3 font-tifinagh" lang="zgh">ⴰⵣⴳⵣⴰⵡ ⴰⵏⴰⵎⵓⵔ (#006233) · ⵜⵉⴳⴰⵡⵜ ⵜⴰⴷⵙⵍⴰⵏⵜ</td>
+                  <td class="py-2.5 px-3 text-ma-atlas-slate-600 dark:text-slate-400">Parité sémantique + chiffres latins (0–9)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 09. JOURNAL DES MODIFICATIONS & NAVIGATION                          -->
+      <!-- =================================================================== -->
+      <section id="fiche-changelog" class="fiche-section space-y-5 scroll-mt-40">
+        <div class="pb-3 border-b border-ma-atlas-slate-200 dark:border-slate-800 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ma-heritage-red-600 dark:text-red-400">09 · Journal des modifications</span>
+            <h2 class="text-2xl font-normal text-ma-atlas-slate-900 dark:text-white mt-0.5">Historique des versions — 1. Couleurs et jetons de couleur</h2>
+          </div>
+          <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400" dir="rtl" lang="ar">سجل التحديثات</span>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 divide-y divide-ma-atlas-slate-100 dark:divide-slate-800">
+          <div class="p-4 sm:p-5 flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-ma-royal-green-50 dark:bg-emerald-950 text-ma-royal-green-700 dark:text-emerald-300 font-mono text-[11px] font-bold">v2.1.0</span>
+                <span class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white">Publication complète sur fiche dédiée &amp; support Sombre/Tifinagh</span>
+              </div>
+              <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400">Validation WCAG 2.2 AA, symétrie RTL complète et jetons CSS normalisés.</p>
+            </div>
+            <span class="text-[11px] font-mono text-ma-atlas-slate-400">Décembre 2026</span>
+          </div>
+          <div class="p-4 sm:p-5 flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-ma-atlas-slate-100 dark:bg-slate-800 text-ma-atlas-slate-700 dark:text-slate-300 font-mono text-[11px] font-bold">v1.0.0</span>
+                <span class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white">Intégration initiale au Design System e-Gov Maroc</span>
+              </div>
+              <p class="text-xs text-ma-atlas-slate-600 dark:text-slate-400">Spécification visuelle et premières variantes bilingues FR / AR.</p>
+            </div>
+            <span class="text-[11px] font-mono text-ma-atlas-slate-400">Janvier 2026</span>
+          </div>
+        </div>
+
+        <!-- Navigation Précédent / Suivant -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          
+          <a href="fundamentals.html" class="group rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 hover:border-ma-ocean-blue-700 dark:hover:border-sky-400 p-5 flex items-center gap-4 transition gov-focus">
+            <div class="w-10 h-10 rounded-xl bg-ma-atlas-slate-100 dark:bg-slate-800 flex items-center justify-center text-ma-atlas-slate-600 dark:text-slate-300 shrink-0">
+              <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-400">Catalogue</div>
+              <div class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white group-hover:text-ma-ocean-blue-700 dark:group-hover:text-sky-400 truncate">Toutes les fondations</div>
+            </div>
+          </a>
+
+          
+          <a href="2.comp-typography.html" class="group rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 hover:border-ma-theme-700 dark:hover:border-ma-theme-400 p-5 flex items-center justify-between gap-4 transition gov-focus">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ma-atlas-slate-400">Élément fondamental suivant</div>
+              <div class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white group-hover:text-ma-theme-700 dark:group-hover:text-ma-theme-400 truncate">2. Typographie et jetons typographiques</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-ma-royal-green-50 dark:bg-emerald-950/60 flex items-center justify-center text-ma-royal-green-700 dark:text-emerald-300 shrink-0">
+              <i data-lucide="arrow-right" class="w-5 h-5 rtl:rotate-180 group-hover:translate-x-0.5 transition-transform"></i>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <div class="h-1.5 w-full rounded-full ds-palette-bar" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <!-- Pied de page (composant 8.4 · Pied de page du kit) -->
+  <footer class="overflow-hidden bg-ma-theme-800 dark:bg-slate-900 text-xs text-white mt-auto">
+    <div class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-7 p-6 sm:grid-cols-2 lg:grid-cols-12 lg:p-7">
+      <!-- 1 · Logo & présentation -->
+      <div class="lg:col-span-4">
+        <div class="mb-4">
+          <a href="index.html" class="inline-flex items-center group gov-focus rounded-lg" aria-label="Design system des services publics marocains ? ???? ????? ??????? ???????? ????????">
+            <img src="assets/img/brand/dsm/logo-egov-dsm_ltr_dark.svg" class="block h-12 w-auto max-w-full" alt="">
+          </a>
+        </div>
+        <p class="leading-relaxed text-white">Projet porté par l'Agence de Développement du Digital (ADD) — Royaume du Maroc, pour offrir aux administrations publiques des fondations visuelles, composants UI et modèles cohérents, multilingues et accessibles. Conçu selon les standards WCAG 2.1, il unifie l'expérience des téléservices en arabe, amazighe, français et anglais tout en simplifiant l'intégration technique des équipes publiques.</p>
+      </div>
+      <!-- 2 · Support technique -->
+      <div class="lg:col-span-3">
+        <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Contactez-nous</h5>
+        <ul class="space-y-3">
+          <li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden="true"></i><a href="contact.html" class="hover:text-white">Quartier Hay Riad, 10000 Rabat - MAROC</a></li>
+          <li class="flex gap-2.5"><i data-lucide="mail" class="h-4 w-4 shrink-0 text-white" aria-hidden="true"></i><a href="mailto:support@add.gov.ma" class="hover:text-white">support@add.gov.ma</a></li>
+          <li class="flex gap-2.5"><i data-lucide="phone" class="h-4 w-4 shrink-0 text-white" aria-hidden="true"></i><a href="tel:+212537000000" class="hover:text-white">+212 (0) 5 37 00 00 00</a></li>
+        </ul>
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Facebook" aria-label="Facebook"><span class="ico ico-facebook h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="X (Twitter)" aria-label="X (Twitter)"><span class="ico ico-x h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Instagram" aria-label="Instagram"><span class="ico ico-instagram h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="LinkedIn" aria-label="LinkedIn"><span class="ico ico-linkedin h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="YouTube" aria-label="YouTube"><span class="ico ico-youtube h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="TikTok" aria-label="TikTok"><span class="ico ico-tiktok h-3.5 w-3.5" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <!-- 3 · Menu principal -->
+      <div class="lg:col-span-2">
+        <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Menu principal</h5>
+        <ul class="space-y-2.5">
+          <li><a href="getting-started.html" class="hover:text-white">Prise en main</a></li>
+          <li><a href="fundamentals.html" class="hover:text-white font-semibold underline underline-offset-4">Fondamentaux</a></li>
+          <li><a href="components.html" class="hover:text-white">Composants</a></li>
+          <li><a href="page-templates.html" class="hover:text-white">Modèles</a></li>
+          <li><a href="accessibility.html" class="hover:text-white">Accessibilité</a></li>
+          <li><a href="resources.html" class="hover:text-white">Ressources</a></li>
+        </ul>
+      </div>
+      <!-- 4 · Liens utiles -->
+      <div class="lg:col-span-3">
+        <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Liens utiles</h5>
+        <ul class="space-y-2.5">
+          <li><a href="https://www.alhalalmadania.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de l'État civil <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.cnie.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">CNIE - Carte Nationale d'Identité <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.passeport.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de passeport biométrique <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.idarati.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Guide des procédures administratives <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.chikaya.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail national des réclamations <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.maroc.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail National du Maroc <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    <!-- Barre de copyright + retour en haut -->
+    <div class="bg-ma-theme-900 dark:bg-slate-950">
+      <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ma-theme-800 dark:border-white/10 px-6 py-3 text-[11px] text-white lg:px-7">
+        <p>©2027 Royaume de MAROC - Tous droits réservés à l'Agence de Développement du Digital</p>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <a href="about.html" class="hover:text-white">À propos</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="terms.html" class="hover:text-white">Conditions d'utilisation</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="legal.html" class="hover:text-white">Mentions légales</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="faq.html" class="hover:text-white">FAQ</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="contact.html" class="hover:text-white me-3">Contactez-nous</a>
+          <span data-back-to-top-slot class="inline-flex h-7 w-7 shrink-0 items-center justify-center"><button type="button" data-back-to-top onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="ds-back-to-top inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 gov-focus" title="Retour en haut" aria-label="Retour en haut de page"><i data-lucide="arrow-up" class="h-3.5 w-3.5" aria-hidden="true"></i></button></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/comp-fiche.js"></script>
+  <script src="assets/js/sidebar-collapse.js"></script>
+</body>
+</html>

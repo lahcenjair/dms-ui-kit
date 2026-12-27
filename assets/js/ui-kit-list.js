@@ -6,16 +6,6 @@
       initSidebarSpy();
       initAlertTicker();
 
-      window.addEventListener('scroll', () => {
-        const btn = document.getElementById('floating-back-to-top');
-        if (window.scrollY > 400) {
-          btn.classList.remove('hidden');
-          btn.classList.add('inline-flex');
-        } else {
-          btn.classList.add('hidden');
-          btn.classList.remove('inline-flex');
-        }
-      });
     });
 
     // 1. Thème Clair / Sombre & Contraste élevé
@@ -26,22 +16,24 @@
       const label = document.getElementById('theme-label');
 
       if (mode === 'dark') {
-        html.classList.add('dark');
-        moon.classList.add('hidden');
-        sun.classList.remove('hidden');
-        label.textContent = 'Mode Clair';
+        html.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('portfolio-theme', 'dark'); } catch (_) {}
+        if (moon) moon.classList.add('hidden');
+        if (sun) sun.classList.remove('hidden');
+        if (label) label.textContent = 'Mode Clair';
         showToast('Thème Sombre activé', 'info');
       } else {
-        html.classList.remove('dark');
-        sun.classList.add('hidden');
-        moon.classList.remove('hidden');
-        label.textContent = 'Mode Sombre';
+        html.setAttribute('data-theme', 'light');
+        try { localStorage.setItem('portfolio-theme', 'light'); } catch (_) {}
+        if (sun) sun.classList.add('hidden');
+        if (moon) moon.classList.remove('hidden');
+        if (label) label.textContent = 'Mode Sombre';
         showToast('Thème Clair activé', 'info');
       }
     }
 
     function toggleDarkMode() {
-      setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+      setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     }
 
     function toggleHighContrast() {
@@ -107,6 +99,7 @@
     function toggleMobileMenu(forceOpen) {
       const menu = document.getElementById('primary-navigation');
       const button = document.getElementById('mobile-menu-btn');
+      if (!menu || !button) return;
       const isOpen = !menu.classList.contains('hidden');
       const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !isOpen;
       menu.classList.toggle('hidden', !shouldOpen);
@@ -239,8 +232,10 @@
         section.classList.toggle('hidden', secVisible === 0);
       });
 
-      document.getElementById('visible-count').textContent = totalVisible;
-      document.getElementById('empty-search-state').classList.toggle('hidden', totalVisible > 0);
+      const vc = document.getElementById('visible-count');
+      if (vc) vc.textContent = totalVisible;
+      const emptyState = document.getElementById('empty-search-state');
+      if (emptyState) emptyState.classList.toggle('hidden', totalVisible > 0);
       filterSidebarMenu(q);
     }
 
@@ -254,7 +249,7 @@
       activeCategoryFilter = cat;
       document.querySelectorAll('.cat-filter-btn').forEach(btn => {
         const isActive = btn.getAttribute('data-cat-btn') === cat;
-        btn.classList.toggle('bg-ma-slate-900', isActive);
+        btn.classList.toggle('bg-ma-atlas-slate-900', isActive);
         btn.classList.toggle('dark:bg-white', isActive);
         btn.classList.toggle('text-white', isActive);
         btn.classList.toggle('dark:text-slate-900', isActive);
@@ -263,9 +258,9 @@
         btn.classList.toggle('bg-white', !isActive);
         btn.classList.toggle('dark:bg-slate-900', !isActive);
         btn.classList.toggle('border', !isActive);
-        btn.classList.toggle('border-ma-slate-200', !isActive);
+        btn.classList.toggle('border-ma-atlas-slate-200', !isActive);
         btn.classList.toggle('dark:border-slate-700', !isActive);
-        btn.classList.toggle('text-ma-slate-700', !isActive);
+        btn.classList.toggle('text-ma-atlas-slate-700', !isActive);
         btn.classList.toggle('dark:text-slate-300', !isActive);
         btn.classList.toggle('font-semibold', !isActive);
       });
@@ -298,14 +293,15 @@
     // 6. Toasts & Raccourci Ctrl+K
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const styles = {
-        success: 'bg-ma-green-800 border-ma-green-600 text-white',
-        info: 'bg-ma-slate-900 border-ma-ocean-500 text-white',
-        error: 'bg-ma-red-700 border-ma-red-500 text-white'
+        success: 'bg-ma-royal-green-800 border-ma-royal-green-600 text-white',
+        info: 'bg-ma-atlas-slate-900 border-ma-ocean-blue-500 text-white',
+        error: 'bg-ma-heritage-red-700 border-ma-heritage-red-500 text-white'
       };
       toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-ma-gold-300"></span><span>${message}</span>`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-ma-sahara-gold-300"></span><span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';

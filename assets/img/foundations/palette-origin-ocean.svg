@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Proposition d'illustration graphique : Bleu Atlantique, phare côtier et vagues géométriques">
+  <defs>
+    <linearGradient id="sky-ocean-v2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E6DA8"/>
+      <stop offset="56%" stop-color="#7BC6EC"/>
+      <stop offset="100%" stop-color="#E6F5FD"/>
+    </linearGradient>
+    <radialGradient id="ocean-sun-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#DDF3FF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#7BC6EC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea-grad-v2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B3A63"/>
+      <stop offset="55%" stop-color="#0F4C81"/>
+      <stop offset="100%" stop-color="#1E74B3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ciel côtier doux -->
+  <rect width="640" height="340" fill="url(#sky-ocean-v2)"/>
+
+  <!-- Halo et disque solaire sur l'horizon -->
+  <circle cx="448" cy="182" r="82" fill="url(#ocean-sun-glow)"/>
+  <circle cx="448" cy="182" r="34" fill="#FFFDF5" opacity="0.96"/>
+
+  <!-- Nuages plats arrondis (même langage graphique que les 4 autres cartes) -->
+  <g fill="#FFFFFF" opacity="0.88">
+    <rect x="268" y="64" width="132" height="17" rx="8.5"/>
+    <circle cx="316" cy="60" r="17"/>
+    <circle cx="354" cy="58" r="13"/>
+    <rect x="492" y="92" width="102" height="14" rx="7"/>
+    <circle cx="536" cy="89" r="13"/>
+    <rect x="42" y="102" width="84" height="13" rx="6.5"/>
+  </g>
+
+  <!-- Oiseaux marins minimalistes -->
+  <g fill="none" stroke="#0B3A63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45">
+    <path d="M236 126 Q244 118 252 126 Q260 118 268 126"/>
+    <path d="M286 144 Q292 138 298 144 Q304 138 310 144"/>
+  </g>
+
+  <!-- Mer lointaine -->
+  <rect y="196" width="640" height="144" fill="url(#sea-grad-v2)"/>
+
+  <!-- Reflet solaire géométrique sur l'eau -->
+  <g fill="#E6F5FD" opacity="0.5">
+    <rect x="410" y="204" width="76" height="4" rx="2"/>
+    <rect x="422" y="214" width="52" height="3.5" rx="1.75"/>
+    <rect x="404" y="224" width="88" height="3.5" rx="1.75"/>
+  </g>
+
+  <!-- Silhouette d'un petit voilier au loin -->
+  <g transform="translate(332 178)">
+    <polygon points="0,18 0,0 13,18" fill="#FFFFFF"/>
+    <polygon points="-2,18 -2,4 -11,18" fill="#DDF3FF"/>
+    <path d="M-14 20 H16 L11 25 H-10 Z" fill="#0B3A63"/>
+  </g>
+
+  <!-- Promontoire côtier et phare inspiré du Maroc atlantique (Cap Spartel / El Hank) -->
+  <g>
+    <!-- Falaise géométrique -->
+    <polygon points="-10,236 96,192 198,216 254,238 -10,256" fill="#0B3A63"/>
+    <polygon points="-10,236 96,192 136,246 -10,256" fill="#185282"/>
+    <!-- Petite muraille / maison blanche côtière -->
+    <rect x="136" y="196" width="46" height="22" fill="#F8FAFC"/>
+    <polygon points="136,196 182,196 182,218 164,218 164,196" fill="#CBD5E1" opacity="0.55"/>
+    <rect x="148" y="203" width="6" height="8" rx="3" fill="#0F4C81"/>
+    <rect x="160" y="203" width="6" height="8" rx="3" fill="#0F4C81"/>
+    <!-- Tour du phare -->
+    <polygon points="94,198 102,108 122,108 130,198" fill="#FFFFFF"/>
+    <polygon points="112,108 122,108 130,198 112,198" fill="#CBD5E1" opacity="0.6"/>
+    <!-- Bandes bleu atlantique du phare -->
+    <polygon points="98,154 126,154 128,172 96,172" fill="#0F4C81"/>
+    <polygon points="100,124 124,124 125,138 99,138" fill="#0F4C81"/>
+    <!-- Plateforme & lanterne -->
+    <rect x="96" y="102" width="32" height="6" rx="2" fill="#0B3A63"/>
+    <rect x="102" y="88" width="20" height="14" fill="#FFF4D6"/>
+    <!-- Faisceau lumineux subtil -->
+    <polygon points="122,92 316,58 316,134 122,99" fill="#FFFDF2" opacity="0.18"/>
+    <!-- Coupole et pointe -->
+    <path d="M100 88 A12 12 0 0 1 124 88 Z" fill="#C1272D"/>
+    <line x1="112" y1="76" x2="112" y2="66" stroke="#0B3A63" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Strates de vagues géométriques harmonisées -->
+  <path d="M0 228 C96 208 192 244 298 226 C404 208 518 242 640 218 L640 340 L0 340 Z" fill="#0F4C81"/>
+  <path d="M0 254 C118 232 224 274 348 250 C464 228 552 266 640 246 L640 340 L0 340 Z" fill="#1B6CA8"/>
+  <path d="M0 280 C106 260 228 302 356 276 C472 252 562 288 640 272 L640 340 L0 340 Z" fill="#2E8BC7"/>
+  <path d="M0 306 C132 286 254 326 392 302 C504 282 578 310 640 298 L640 340 L0 340 Z" fill="#5CB3E2"/>
+
+  <!-- Crêtes fines d'écume minimalistes -->
+  <g fill="none" stroke="#E6F5FD" stroke-width="2.6" stroke-linecap="round" opacity="0.72">
+    <path d="M36 250 Q94 238 156 252"/>
+    <path d="M292 256 Q348 244 410 254"/>
+    <path d="M498 248 Q554 238 608 250"/>
+    <path d="M148 294 Q212 282 276 294"/>
+    <path d="M398 292 Q456 282 518 292"/>
+  </g>
+</svg>

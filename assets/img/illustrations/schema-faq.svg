@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 130">
+  <!-- Carte Question principale -->
+  <rect x="18" y="16" width="132" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="28" y="26" width="26" height="26" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="41" y="44" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#006233">?</text>
+  <rect x="62" y="30" width="76" height="6" rx="3" fill="#0F172A"/>
+  <rect x="62" y="41" width="54" height="4" rx="2" fill="#94A3B8"/>
+
+  <!-- Lignes d'accordéon réponses -->
+  <rect x="28" y="60" width="112" height="20" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="35" y="68" width="66" height="4" rx="2" fill="#0F4C81"/>
+  <circle cx="130" cy="70" r="4" fill="#006233"/>
+
+  <rect x="28" y="86" width="112" height="20" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="35" y="94" width="52" height="4" rx="2" fill="#64748B"/>
+  <circle cx="130" cy="96" r="4" fill="#C5A059"/>
+
+  <!-- Cartes thématiques à droite -->
+  <rect x="158" y="16" width="84" height="28" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="166" y="24" width="12" height="12" rx="4" fill="#C1272D"/>
+  <rect x="184" y="25" width="48" height="4" rx="2" fill="#0F172A"/>
+  <rect x="184" y="33" width="32" height="3" rx="1.5" fill="#94A3B8"/>
+
+  <rect x="158" y="51" width="84" height="28" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="166" y="59" width="12" height="12" rx="4" fill="#0F4C81"/>
+  <rect x="184" y="60" width="46" height="4" rx="2" fill="#0F172A"/>
+  <rect x="184" y="68" width="36" height="3" rx="1.5" fill="#94A3B8"/>
+
+  <rect x="158" y="86" width="84" height="28" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="166" y="94" width="12" height="12" rx="4" fill="#C5A059"/>
+  <rect x="184" y="95" width="42" height="4" rx="2" fill="#0F172A"/>
+  <rect x="184" y="103" width="30" height="3" rx="1.5" fill="#94A3B8"/>
+</svg>

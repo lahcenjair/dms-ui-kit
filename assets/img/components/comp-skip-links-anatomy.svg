@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie des liens d’évitement">
+  <defs>
+    <pattern id="grid-comp-skip-links" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-skip-links)"/>
+  
+    <rect x="76" y="34" width="408" height="148" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="92" y="46" width="300" height="44" rx="8" fill="#0F172A"/>
+    <rect x="102" y="54" width="144" height="28" rx="6" fill="#C5A059"/>
+    <text x="174" y="72" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Aller au contenu</text>
+    <rect x="254" y="54" width="128" height="28" rx="6" fill="#FFFFFF"/>
+    <text x="318" y="72" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Aller au menu</text>
+    <rect x="92" y="104" width="376" height="22" rx="6" fill="#E2E8F0"/>
+    <rect x="92" y="136" width="376" height="34" rx="6" fill="#ECFDF5" stroke="#86EFAC" stroke-dasharray="4 3"/>
+    <text x="108" y="157" fill="#006233" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">#main-content (tabindex="-1")</text>
+    <line x1="92" y1="68" x2="64" y2="68" stroke="#0F4C81" stroke-width="1.5"/><circle cx="52" cy="68" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="52" y="72" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="52" y="91" text-anchor="middle" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">:focus</text>
+    <line x1="174" y1="54" x2="174" y2="34" stroke="#006233" stroke-width="1.5"/><circle cx="174" cy="22" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="174" y="26" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="190" y="26" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">sr-only → visible</text>
+    <line x1="318" y1="54" x2="342" y2="26" stroke="#0F172A" stroke-width="1.5"/><circle cx="350" cy="22" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="350" y="26" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="366" y="26" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Liens prioritaires</text>
+    <line x1="280" y1="170" x2="280" y2="186" stroke="#82642D" stroke-width="1.5"/><circle cx="280" cy="198" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="280" y="202" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="296" y="202" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Saut direct au contenu</text>
+  
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <rect width="480" height="280" rx="14" fill="#F8FAFC"/>
+  <rect x="0.5" y="0.5" width="479" height="279" rx="13.5" stroke="#E2E8F0"/>
+
+  <!-- Center Universal Inclusion Hub -->
+  <circle cx="240" cy="140" r="52" fill="#ECFDF5" stroke="#006233" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="240" cy="140" r="38" fill="#006233"/>
+  <!-- Universal Accessibility Person Icon -->
+  <circle cx="240" cy="123" r="6" fill="#FFFFFF"/>
+  <path d="M222 135H258" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M240 135V149M232 162L240 149L248 162" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="210" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10" font-weight="800" fill="#004D28">WCAG 2.1 · 100 % CITOYENS</text>
+
+  <!-- Connector Lines -->
+  <path d="M168 92L198 112" stroke="#0284C7" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M312 92L282 112" stroke="#006233" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M168 188L198 168" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M312 188L282 168" stroke="#C8102E" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Quadrant 1: Visuel (Top Left) -->
+  <rect x="24" y="24" width="150" height="82" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <rect x="34" y="34" width="32" height="32" rx="8" fill="#EFF6FF"/>
+  <path d="M39 50C42 44.5 46 42 50 42C54 42 58 44.5 61 50C58 55.5 54 58 50 58C46 58 42 55.5 39 50Z" stroke="#0284C7" stroke-width="2"/>
+  <circle cx="50" cy="50" r="3.5" fill="#0284C7"/>
+  <text x="74" y="47" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" fill="#0F172A">Visuel</text>
+  <text x="74" y="61" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0284C7">AA 4.5:1 · 200%</text>
+  <rect x="34" y="76" width="130" height="18" rx="5" fill="#F1F5F9"/>
+  <rect x="40" y="82" width="52" height="6" rx="3" fill="#0F172A"/>
+  <rect x="98" y="82" width="58" height="6" rx="3" fill="#0284C7"/>
+
+  <!-- Quadrant 2: Moteur (Top Right) -->
+  <rect x="306" y="24" width="150" height="82" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="316" y="34" width="32" height="32" rx="8" fill="#ECFDF5"/>
+  <rect x="322" y="43" width="20" height="14" rx="3" stroke="#006233" stroke-width="2"/>
+  <line x1="326" y1="53" x2="338" y2="53" stroke="#006233" stroke-width="2" stroke-linecap="round"/>
+  <text x="356" y="47" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" fill="#0F172A">Moteur</text>
+  <text x="356" y="61" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#006233">Tab · ≥ 44px</text>
+  <rect x="316" y="76" width="44" height="18" rx="5" fill="#006233"/>
+  <text x="338" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">TAB</text>
+  <rect x="366" y="76" width="80" height="18" rx="5" fill="#ECFDF5" stroke="#006233" stroke-width="1.5"/>
+  <rect x="374" y="82" width="50" height="6" rx="3" fill="#006233"/>
+
+  <!-- Quadrant 3: Auditif (Bottom Left) -->
+  <rect x="24" y="174" width="150" height="82" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="34" y="184" width="32" height="32" rx="8" fill="#FEF3C7"/>
+  <rect x="41" y="196" width="4" height="8" rx="2" fill="#D97706"/>
+  <rect x="48" y="191" width="4" height="18" rx="2" fill="#D97706"/>
+  <rect x="55" y="194" width="4" height="12" rx="2" fill="#D97706"/>
+  <text x="74" y="197" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" fill="#0F172A">Auditif</text>
+  <text x="74" y="211" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#B45309">Sous-titres · CC</text>
+  <rect x="34" y="226" width="130" height="18" rx="5" fill="#0F172A"/>
+  <text x="99" y="238" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#FDE68A">[Transcription synchronisée]</text>
+
+  <!-- Quadrant 4: Cognitif & Langue (Bottom Right) -->
+  <rect x="306" y="174" width="150" height="82" rx="10" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+  <rect x="316" y="184" width="32" height="32" rx="8" fill="#FEF2F2"/>
+  <text x="332" y="204" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="12" font-weight="800" fill="#C8102E">ع / A</text>
+  <text x="356" y="197" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" fill="#0F172A">Cognitif</text>
+  <text x="356" y="211" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#C8102E">FR · AR · ⵜⴰⵎ</text>
+  <rect x="316" y="226" width="130" height="18" rx="5" fill="#FEF2F2"/>
+  <text x="381" y="238" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#991B1B">Langage clair &amp; étapes simples</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de l’en-tête officiel">
+  <defs>
+    <pattern id="grid-comp-header" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-header)"/>
+  
+    <rect x="56" y="42" width="448" height="128" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M56 54 a12 12 0 0 1 12 -12 h424 a12 12 0 0 1 12 12 v26 h-448 z" fill="#004D28"/>
+    <rect x="74" y="57" width="168" height="8" rx="4" fill="#E2C58B"/>
+    <rect x="336" y="50" width="90" height="20" rx="5" fill="rgba(255,255,255,0.2)"/>
+    <text x="381" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">FR | AR | AMZ</text>
+    <circle cx="446" cy="60" r="8" fill="rgba(255,255,255,0.22)"/>
+    <circle cx="468" cy="60" r="8" fill="rgba(255,255,255,0.22)"/>
+    <rect x="74" y="96" width="32" height="32" rx="6" fill="#C1272D"/>
+    <rect x="114" y="100" width="108" height="9" rx="4" fill="#0F172A"/>
+    <rect x="114" y="114" width="84" height="7" rx="3.5" fill="#64748B"/>
+    <rect x="242" y="96" width="152" height="30" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="412" y="96" width="72" height="30" rx="6" fill="#ECFDF5" stroke="#86EFAC"/>
+    <line x1="56" y1="142" x2="504" y2="142" stroke="#E2E8F0"/>
+    <text x="150" y="160" fill="#C1272D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Accueil · Composants · Modèles</text>
+    <line x1="140" y1="42" x2="124" y2="30" stroke="#0F4C81" stroke-width="1.5"/><circle cx="118" cy="20" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="118" y="24" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="134" y="24" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Bandeau + fil alerte</text>
+    <line x1="358" y1="50" x2="348" y2="30" stroke="#006233" stroke-width="1.5"/><circle cx="344" cy="20" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="344" y="24" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="360" y="24" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Langues</text>
+    <line x1="468" y1="52" x2="468" y2="30" stroke="#0F172A" stroke-width="1.5"/><circle cx="468" cy="20" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="468" y="24" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="484" y="24" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Outils</text>
+    <line x1="280" y1="170" x2="280" y2="186" stroke="#82642D" stroke-width="1.5"/><circle cx="280" cy="198" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="280" y="202" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="296" y="202" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Barre sticky marque + recherche</text>
+  
+</svg>

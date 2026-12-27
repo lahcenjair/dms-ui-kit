@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130">
+  <rect x="20" y="14" width="220" height="102" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <!-- Calendar grid left -->
+  <rect x="32" y="24" width="92" height="82" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="32" y="24" width="92" height="16" rx="6" fill="#0F4C81"/>
+  <rect x="40" y="48" width="14" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="59" y="48" width="14" height="12" rx="3" fill="#006233"/>
+  <rect x="78" y="48" width="14" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="97" y="48" width="14" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="40" y="66" width="14" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="59" y="66" width="14" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="78" y="66" width="14" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="97" y="66" width="14" height="12" rx="3" fill="#E2E8F0"/>
+  <!-- Time slots right -->
+  <rect x="136" y="24" width="42" height="18" rx="4" fill="#ECFDF5" stroke="#006233"/>
+  <rect x="184" y="24" width="42" height="18" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="136" y="48" width="42" height="18" rx="4" fill="#0F4C81"/>
+  <rect x="184" y="48" width="42" height="18" rx="4" fill="#FDF2F2" stroke="#F6C6C8"/>
+  <rect x="136" y="72" width="42" height="18" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="184" y="72" width="42" height="18" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="136" y="96" width="90" height="10" rx="4" fill="#006233"/>
+</svg>

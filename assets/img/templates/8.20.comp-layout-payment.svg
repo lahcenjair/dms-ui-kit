@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130">
+  <rect x="20" y="14" width="220" height="102" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <!-- Summary left -->
+  <rect x="32" y="24" width="86" height="82" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="42" y="34" width="52" height="5" rx="2.5" fill="#0F172A"/>
+  <rect x="42" y="47" width="66" height="3.5" rx="1.75" fill="#94A3B8"/>
+  <rect x="42" y="56" width="56" height="3.5" rx="1.75" fill="#94A3B8"/>
+  <line x1="42" y1="70" x2="108" y2="70" stroke="#CBD5E1"/>
+  <rect x="42" y="79" width="42" height="8" rx="2" fill="#006233"/>
+  <!-- Card form right -->
+  <rect x="130" y="24" width="98" height="34" rx="6" fill="#0F4C81"/>
+  <rect x="140" y="34" width="16" height="11" rx="2" fill="#C5A059"/>
+  <rect x="164" y="38" width="54" height="3.5" rx="1.75" fill="#FFFFFF" fill-opacity="0.8"/>
+  <rect x="130" y="66" width="98" height="11" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="130" y="81" width="46" height="11" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="182" y="81" width="46" height="11" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="130" y="96" width="98" height="10" rx="3" fill="#006233"/>
+</svg>

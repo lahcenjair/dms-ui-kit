@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de la bannière d’accueil Hero">
+  <defs>
+    <pattern id="grid-comp-layout-home" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-layout-home)"/>
+  
+    <rect x="66" y="38" width="428" height="142" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="280" y="38" width="214" height="142" rx="0" fill="#EFF6FF"/>
+    <rect x="86" y="56" width="110" height="20" rx="10" fill="#ECFDF5"/>
+    <text x="141" y="70" text-anchor="middle" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Portail National v2.1</text>
+    <rect x="86" y="88" width="170" height="14" rx="4" fill="#0F172A"/>
+    <rect x="86" y="108" width="140" height="14" rx="4" fill="#0F172A"/>
+    <rect x="86" y="130" width="160" height="7" rx="3.5" fill="#64748B"/>
+    <rect x="86" y="148" width="84" height="22" rx="6" fill="#006233"/>
+    <rect x="178" y="148" width="78" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <circle cx="388" cy="108" r="42" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+    <text x="388" y="112" text-anchor="middle" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Visuel 50%</text>
+    <line x1="141" y1="56" x2="141" y2="30" stroke="#0F4C81" stroke-width="1.5"/><circle cx="141" cy="20" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="141" y="24" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="157" y="24" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Badge</text>
+    <line x1="86" y1="98" x2="60" y2="98" stroke="#006233" stroke-width="1.5"/><circle cx="48" cy="98" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="48" y="102" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="48" y="121" text-anchor="middle" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">H1 light</text>
+    <line x1="170" y1="170" x2="170" y2="186" stroke="#0F172A" stroke-width="1.5"/><circle cx="170" cy="198" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="170" y="202" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="186" y="202" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Max 2 boutons CTA</text>
+    <line x1="388" y1="66" x2="388" y2="30" stroke="#82642D" stroke-width="1.5"/><circle cx="388" cy="20" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="388" y="24" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="404" y="24" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Panneau 50/50</text>
+  
+</svg>

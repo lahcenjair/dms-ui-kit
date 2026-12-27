@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de la barre de partage">
+  <defs>
+    <pattern id="grid-comp-share" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-share)"/>
+
+  <!-- Conteneur barre de partage fidèle au composant -->
+  <rect x="44" y="70" width="472" height="60" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Bouton Copier avec icône lien -->
+  <rect x="58" y="84" width="76" height="32" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <path d="M72 103 l4 -4 a2.5 2.5 0 0 1 3.5 3.5 l-1.5 1.5 M75 100 l-1.5 1.5 a2.5 2.5 0 0 0 3.5 3.5 l4 -4" fill="none" stroke="#0F4C81" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="108" y="104" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Copier</text>
+
+  <!-- Bouton Courriel avec icône enveloppe -->
+  <rect x="142" y="84" width="84" height="32" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="152" y="94" width="13" height="10" rx="1.5" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <path d="M152 95 l6.5 4.5 l6.5 -4.5" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <text x="196" y="104" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Courriel</text>
+
+  <!-- Bouton Imprimer avec icône imprimante -->
+  <rect x="234" y="84" width="86" height="32" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="244" y="96" width="12" height="7" rx="1" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <path d="M246 96 v-3 h8 v3 M247 101 h6 v4 h-6 z" fill="none" stroke="#475569" stroke-width="1.2"/>
+  <text x="289" y="104" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Imprimer</text>
+
+  <!-- Séparateur -->
+  <line x1="330" y1="86" x2="330" y2="114" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Réseaux sociaux avec icônes (X, LinkedIn, Facebook, WhatsApp, Instagram) -->
+  <rect x="340" y="86" width="28" height="28" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="354" y="104" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">𝕏</text>
+
+  <rect x="374" y="86" width="28" height="28" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="388" y="104" text-anchor="middle" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">in</text>
+
+  <rect x="408" y="86" width="28" height="28" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="422" y="104" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">f</text>
+
+  <rect x="442" y="86" width="28" height="28" rx="7" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <circle cx="456" cy="100" r="6.5" fill="none" stroke="#006233" stroke-width="1.5"/>
+  <path d="M453 98 c0 3 2.5 5 5.5 4.5" fill="none" stroke="#006233" stroke-width="1.4" stroke-linecap="round"/>
+
+  <rect x="476" y="86" width="28" height="28" rx="7" fill="#FDF2F8" stroke="#FBCFE8"/>
+  <rect x="483.5" y="93.5" width="13" height="13" rx="3.5" fill="none" stroke="#C13584" stroke-width="1.5"/>
+  <circle cx="490" cy="100" r="3" fill="none" stroke="#C13584" stroke-width="1.4"/>
+  <circle cx="494" cy="96" r="0.9" fill="#C13584"/>
+
+  <!-- Repères anatomiques -->
+  <line x1="96" y1="84" x2="96" y2="44" stroke="#0F4C81" stroke-width="1.5"/>
+  <circle cx="96" cy="32" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="96" y="36" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text>
+  <text x="112" y="36" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Actions (icône + libellé)</text>
+
+  <line x1="277" y1="84" x2="277" y2="44" stroke="#006233" stroke-width="1.5"/>
+  <circle cx="277" cy="32" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="277" y="36" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text>
+  <text x="293" y="36" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Imprimer (@media print)</text>
+
+  <line x1="422" y1="114" x2="422" y2="164" stroke="#0F172A" stroke-width="1.5"/>
+  <circle cx="422" cy="176" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="422" y="180" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text>
+  <text x="392" y="202" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Réseaux sociaux (incl. Instagram)</text>
+
+  <line x1="150" y1="130" x2="150" y2="164" stroke="#82642D" stroke-width="1.5"/>
+  <circle cx="150" cy="176" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="150" y="180" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text>
+  <text x="166" y="180" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">aria-live + Toast</text>
+</svg>

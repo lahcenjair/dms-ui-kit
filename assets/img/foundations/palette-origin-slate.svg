@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Illustration graphique : Ardoise de l'Atlas, sommets enneigés et reliefs minéraux">
+  <defs>
+    <linearGradient id="sky-slate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="56%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <!-- Ciel d'altitude -->
+  <rect width="640" height="340" fill="url(#sky-slate)"/>
+
+  <!-- Nuages hauts d'altitude -->
+  <g fill="#FFFFFF" opacity="0.88">
+    <rect x="38" y="68" width="124" height="17" rx="8.5"/>
+    <circle cx="80" cy="64" r="17"/>
+    <circle cx="116" cy="62" r="13"/>
+    <rect x="466" y="76" width="132" height="17" rx="8.5"/>
+    <circle cx="514" cy="72" r="18"/>
+    <circle cx="552" cy="70" r="14"/>
+  </g>
+
+  <!-- Massif lointain en brume -->
+  <polygon points="-10,256 96,158 192,232 284,142 384,224 476,162 650,248 650,340 -10,340" fill="#64748B"/>
+
+  <!-- Grand sommet central (Toubkal stylisé, faces éclairées / ombrées) -->
+  <polygon points="150,290 326,86 504,290" fill="#334155"/>
+  <polygon points="326,86 352,210 504,290" fill="#1E293B"/>
+  <!-- Calotte neigeuse géométrique -->
+  <polygon points="274,146 326,86 378,146 348,136 326,156 306,134" fill="#F8FAFC"/>
+  <polygon points="326,86 378,146 348,136 336,144" fill="#CBD5E1"/>
+
+  <!-- Sommet gauche -->
+  <polygon points="-16,306 138,136 296,306" fill="#475569"/>
+  <polygon points="138,136 160,238 296,306" fill="#273449"/>
+  <polygon points="94,185 138,136 182,186 156,178 138,192 120,176" fill="#F1F5F9"/>
+
+  <!-- Sommet droit -->
+  <polygon points="376,306 518,148 656,306" fill="#475569"/>
+  <polygon points="518,148 538,244 656,306" fill="#1E293B"/>
+  <polygon points="478,193 518,148 560,194 536,186 518,199 500,185" fill="#F1F5F9"/>
+
+  <!-- Rubans de brume flottants -->
+  <g fill="#F1F5F9" opacity="0.58">
+    <rect x="64" y="232" width="176" height="14" rx="7"/>
+    <rect x="382" y="242" width="188" height="14" rx="7"/>
+  </g>
+
+  <!-- Contreforts minéraux au premier plan -->
+  <polygon points="0,276 124,252 248,284 378,256 512,286 640,262 640,340 0,340" fill="#1E293B"/>
+  <polygon points="0,308 164,284 326,316 496,292 640,312 640,340 0,340" fill="#0F172A"/>
+  <!-- Arrêtes minérales discrètes -->
+  <polyline points="124,252 152,298 164,284" fill="none" stroke="#64748B" stroke-width="2" opacity="0.5"/>
+  <polyline points="378,256 350,308 326,316" fill="none" stroke="#64748B" stroke-width="2" opacity="0.5"/>
+</svg>

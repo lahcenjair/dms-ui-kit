@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie du sélecteur de créneau horaire">
+  <defs>
+    <pattern id="grid-comp-time-slot" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-time-slot)"/>
+  <rect x="80" y="42" width="400" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="96" y="64" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Créneaux disponibles — Matin</text>
+  <rect x="380" y="50" width="84" height="20" rx="6" fill="#EFF6FF"/>
+  <text x="422" y="63" text-anchor="middle" fill="#0F4C81" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">Jeu 18 Déc</text>
+  <rect x="96" y="76" width="114" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="153" y="98" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">08:30</text>
+  <rect x="223" y="76" width="114" height="36" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="280" y="95" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">09:00</text>
+  <text x="280" y="106" text-anchor="middle" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700">COMPLET</text>
+  <rect x="350" y="76" width="114" height="36" rx="8" fill="#ECFDF5" stroke="#006233" stroke-width="2"/>
+  <text x="407" y="98" text-anchor="middle" fill="#006233" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">09:30 ✓</text>
+  <rect x="96" y="120" width="114" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="153" y="142" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">10:00</text>
+  <rect x="223" y="120" width="114" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="280" y="142" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">10:30</text>
+  <rect x="350" y="120" width="114" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="407" y="142" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">11:00</text>
+  <line x1="153" y1="156" x2="153" y2="184" stroke="#0F4C81" stroke-width="1.5"/>
+  <circle cx="153" cy="196" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="153" y="200" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text>
+  <text x="169" y="200" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Créneau libre</text>
+  <line x1="280" y1="76" x2="280" y2="34" stroke="#006233" stroke-width="1.5"/>
+  <circle cx="280" cy="22" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="280" y="26" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text>
+  <text x="264" y="26" text-anchor="end" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Complet (disabled)</text>
+  <line x1="407" y1="76" x2="407" y2="34" stroke="#0F172A" stroke-width="1.5"/>
+  <circle cx="407" cy="22" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="407" y="26" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text>
+  <text x="423" y="26" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Sélectionné</text>
+  <line x1="350" y1="170" x2="350" y2="184" stroke="#82642D" stroke-width="1.5"/>
+  <circle cx="350" cy="196" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="350" y="200" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text>
+  <text x="366" y="200" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">role="radiogroup"</text>
+</svg>

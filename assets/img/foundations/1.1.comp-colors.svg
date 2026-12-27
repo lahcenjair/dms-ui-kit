@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 228" role="img" aria-label="Palette souveraine en 5 couleurs : Rouge, Vert, Or, Bleu Atlantique et Ardoise">
+  <defs>
+    <filter id="card-shadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    <pattern id="dot-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#94A3B8" opacity="0.32"/>
+    </pattern>
+  </defs>
+
+  <!-- Fond subtil en grille de points -->
+  <rect width="420" height="228" rx="16" fill="#F8FAFC"/>
+  <rect width="420" height="228" rx="16" fill="url(#dot-grid)"/>
+
+  <!-- 5 cartes d'échantillons disposées en éventail équilibré -->
+  <!-- 1. Rouge Marocain -->
+  <g transform="translate(26 30) rotate(-6 36 84)" filter="url(#card-shadow)">
+    <rect width="68" height="152" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <path d="M0 10a10 10 0 0 1 10-10h48a10 10 0 0 1 10 10v68H0V10z" fill="#C1272D"/>
+    <rect y="78" width="68" height="28" fill="#9F1D22"/>
+    <rect y="106" width="68" height="20" fill="#FDF2F2"/>
+    <text x="34" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Rouge</text>
+    <text x="34" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#9F1D22">#C1272D</text>
+  </g>
+
+  <!-- 2. Vert Souverain -->
+  <g transform="translate(100 22) rotate(-3 36 84)" filter="url(#card-shadow)">
+    <rect width="68" height="152" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <path d="M0 10a10 10 0 0 1 10-10h48a10 10 0 0 1 10 10v68H0V10z" fill="#006233"/>
+    <rect y="78" width="68" height="28" fill="#004D28"/>
+    <rect y="106" width="68" height="20" fill="#ECFDF5"/>
+    <text x="34" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Vert</text>
+    <text x="34" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#004D28">#006233</text>
+  </g>
+
+  <!-- 3. Or du Sahara (carte centrale mise en avant) -->
+  <g transform="translate(176 16)" filter="url(#card-shadow)">
+    <rect width="68" height="158" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <path d="M0 10a10 10 0 0 1 10-10h48a10 10 0 0 1 10 10v72H0V10z" fill="#C5A059"/>
+    <rect y="82" width="68" height="29" fill="#82642D"/>
+    <rect y="111" width="68" height="21" fill="#FBF8F1"/>
+    <text x="34" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0F172A">Or</text>
+    <text x="34" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#82642D">#C5A059</text>
+  </g>
+
+  <!-- 4. Bleu Atlantique -->
+  <g transform="translate(252 22) rotate(3 36 84)" filter="url(#card-shadow)">
+    <rect width="68" height="152" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <path d="M0 10a10 10 0 0 1 10-10h48a10 10 0 0 1 10 10v68H0V10z" fill="#0F4C81"/>
+    <rect y="78" width="68" height="28" fill="#0B3A63"/>
+    <rect y="106" width="68" height="20" fill="#EFF6FF"/>
+    <text x="34" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Océan</text>
+    <text x="34" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#0B3A63">#0F4C81</text>
+  </g>
+
+  <!-- 5. Ardoise de l'Atlas -->
+  <g transform="translate(326 30) rotate(6 36 84)" filter="url(#card-shadow)">
+    <rect width="68" height="152" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <path d="M0 10a10 10 0 0 1 10-10h48a10 10 0 0 1 10 10v68H0V10z" fill="#475569"/>
+    <rect y="78" width="68" height="28" fill="#1E293B"/>
+    <rect y="106" width="68" height="20" fill="#F1F5F9"/>
+    <text x="34" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Ardoise</text>
+    <text x="34" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#334155">#475569</text>
+  </g>
+
+  <!-- Barre chromatique synthétique en pied de composition -->
+  <g transform="translate(70 198)">
+    <rect width="56" height="8" rx="4" fill="#C1272D"/>
+    <rect x="56" width="56" height="8" fill="#006233"/>
+    <rect x="112" width="56" height="8" fill="#C5A059"/>
+    <rect x="168" width="56" height="8" fill="#0F4C81"/>
+    <rect x="224" width="56" height="8" rx="4" fill="#475569"/>
+    <!-- Harmonisation des coins centraux -->
+    <rect x="50" width="12" height="8" fill="#C1272D"/>
+    <rect x="218" width="12" height="8" fill="#0F4C81"/>
+    <rect x="56" width="56" height="8" fill="#006233"/>
+    <rect x="112" width="56" height="8" fill="#C5A059"/>
+    <rect x="168" width="56" height="8" fill="#0F4C81"/>
+  </g>
+</svg>

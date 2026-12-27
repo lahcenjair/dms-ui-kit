@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-color="royal-green" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/img/brand/dsm/logo-egov-dsm.png">
+  <title>18. Espace citoyen / Tableau de bord - Modèles - Design System des services publics marocains</title>
+  <meta name="description" content="Vue d&#x27;ensemble authentifiée permettant à l&#x27;usager de suivre ses demandes, télécharger ses documents signés et consulter ses alertes prioritaires." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DSM Maroc v2.1 — Design System des Services Publics Marocains" />
+  <meta property="og:title" content="18. Espace citoyen / Tableau de bord - Modèles - Design System des services publics marocains" />
+  <meta property="og:description" content="Vue d&#x27;ensemble authentifiée permettant à l&#x27;usager de suivre ses demandes, télécharger ses documents signés et consulter ses alertes prioritaires." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="18. Espace citoyen / Tableau de bord - Modèles - Design System des services publics marocains" />
+  <meta name="twitter:description" content="Vue d&#x27;ensemble authentifiée permettant à l&#x27;usager de suivre ses demandes, télécharger ses documents signés et consulter ses alertes prioritaires." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Polices de caractères : chargement centralisé -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/themes.js"></script>
+
+  <link rel="stylesheet" href="assets/css/colors.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/fiche.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+</head>
+<body class="min-h-screen flex flex-col bg-ma-atlas-slate-50 dark:bg-slate-950 text-ma-atlas-slate-800 dark:text-slate-100 antialiased selection:bg-ma-theme-700 selection:text-white transition-colors duration-200">
+
+  <!-- Liens d'évitement accessibilité -->
+  <div class="sr-only focus-within:not-sr-only focus-within:fixed focus-within:top-2 focus-within:start-2 focus-within:z-50 focus-within:flex focus-within:gap-2 focus-within:bg-ma-atlas-slate-900 focus-within:p-2 focus-within:rounded-lg">
+    <a href="#main-content" class="px-3 py-1.5 bg-ma-sahara-gold-500 text-ma-atlas-slate-900 font-bold text-xs rounded">Aller au contenu principal</a>
+    <a href="#fiche-toc" class="px-3 py-1.5 bg-white text-ma-atlas-slate-900 font-bold text-xs rounded">Aller au sommaire de la fiche</a>
+    <a href="#component-search" class="px-3 py-1.5 bg-white text-ma-atlas-slate-900 font-bold text-xs rounded">Aller à la recherche</a>
+  </div>
+
+  <!-- Conteneur de notifications Toast -->
+  <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+
+  <!-- Bandeau Souverain d'État -->
+  <div class="bg-ma-theme-800 dark:bg-slate-900 text-white text-xs py-1.5 border-b border-ma-sahara-gold-500/40 dark:border-white/10">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center sm:justify-between gap-2">
+      <div class="flex items-center justify-center sm:justify-start gap-2.5 min-w-0 max-w-full sm:flex-1" id="alert-ticker" dir="ltr">
+        <i data-lucide="info" class="w-4 h-4 text-ma-sahara-gold-300 shrink-0" aria-hidden="true"></i>
+        <div class="h-4 overflow-hidden min-w-0 sm:flex-1" id="alert-window" role="status" aria-live="polite">
+          <div id="alert-rotator">
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap">
+              <span class="text-ma-sahara-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Actualité :</span>
+              <span class="font-normal"> Calendrier électoral et modalités de vote disponibles.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Démarches en ligne :</span>
+              <span class="font-normal"> Idarati.ma disponible 24h/24 pour vos démarches.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Santé publique :</span>
+              <span class="font-normal"> Campagne de vaccination ouverte dans tout le Royaume.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Info trafic :</span>
+              <span class="font-normal"> Travaux sur l'autoroute A3 — circulation alternée.</span>
+            </div>
+            <div class="alert-item font-medium tracking-wide leading-4 overflow-hidden text-ellipsis whitespace-nowrap" aria-hidden="true">
+              <span class="text-ma-sahara-gold-300">Vigilance météorologique :</span>
+              <span class="font-normal"> fortes pluies attendues dans plusieurs régions du Royaume</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center sm:justify-end gap-2 shrink-0">
+        <div class="flex items-center h-8 bg-white/10 rounded-md p-0.5 border border-white/25" role="group" aria-label="Sélecteur de langue">
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold bg-white text-ma-theme-800 transition" aria-pressed="true"><span class="hidden md:inline">Français</span><span class="md:hidden">FR</span></button>
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-arabic transition" aria-pressed="false"><span class="hidden md:inline">العربية</span><span class="md:hidden font-sans">AR</span></button>
+          <button type="button" class="lang-btn inline-flex items-center h-full px-2 rounded text-xs font-semibold text-white/75 font-tifinagh transition" aria-pressed="false"><span class="hidden md:inline">ⵜⴰⵎⴰⵣⵉⵖⵜ</span><span class="md:hidden font-sans">AMZ</span></button>
+        </div>
+        <button onclick="toggleDarkMode()" id="header-theme-btn" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Paramètres d'affichage : Clair / Sombre" title="Paramètres d'affichage : Clair / Sombre">
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4"></i>
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-ma-sahara-gold-300 hidden"></i>
+          <span id="theme-label" class="sr-only">Mode Sombre</span>
+        </button>
+
+        <div class="relative" data-header-dropdown="color">
+          <button type="button" id="header-color-btn" onclick="toggleHeaderDropdown('header-color-btn', 'header-color-panel', event)" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-haspopup="listbox" aria-expanded="false" aria-controls="header-color-panel" aria-label="Palette institutionnelle : choisir la couleur principale" title="Couleur principale">
+            <i data-lucide="palette" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <div id="header-color-panel" class="hidden absolute end-0 mt-2 w-56 rounded-xl bg-white dark:bg-slate-900 text-ma-atlas-slate-800 dark:text-slate-100 border border-ma-atlas-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50 p-1.5" role="listbox" aria-label="Couleur principale">
+              <button type="button" role="option" data-theme-option="royal-green" aria-selected="true" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-royal-green" aria-hidden="true"></span>
+                <span>Vert Souverain</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="heritage-red" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-heritage-red" aria-hidden="true"></span>
+                <span>Rouge Institutionnel</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="sahara-gold" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-sahara-gold" aria-hidden="true"></span>
+                <span>Or Royal Saharien</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="ocean-blue" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-ocean-blue" aria-hidden="true"></span>
+                <span>Bleu Océan Atlantique</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+              <button type="button" role="option" data-theme-option="atlas-slate" aria-selected="false" class="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 shrink-0 ds-bg-atlas-slate" aria-hidden="true"></span>
+                <span>Ardoise de l'Atlas</span>
+                <span data-theme-check class="ms-auto text-ma-atlas-slate-900 dark:text-white font-bold hidden">✓</span>
+              </button>
+          </div>
+        </div>
+        <button onclick="toggleHighContrast()" class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Outils d'accessibilité" title="Outils d'accessibilité">
+          <i data-lucide="accessibility" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button class="inline-flex items-center justify-center w-8 h-8 text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md transition gov-focus" aria-label="Menu utilisateur" title="Menu utilisateur">
+          <i data-lucide="user-round" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header officiel -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-ma-atlas-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex justify-between items-center gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 gov-focus" aria-label="Ouvrir le menu" aria-controls="primary-navigation" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <a href="index.html" class="flex items-center group gov-focus rounded-lg my-5" aria-label="Design system des services publics marocains — Accueil">
+          <span class="portal-brand-logo ds-header-logo">
+            <img src="assets/img/brand/dsm/logo-egov-dsm_ltr_light.svg" class="ds-header-logo-img brand-logo-light h-8 sm:h-9 md:h-10 lg:h-11 w-auto" alt="">
+            <img src="assets/img/brand/dsm/logo-egov-dsm_ltr_dark.svg" class="ds-header-logo-img brand-logo-dark h-8 sm:h-9 md:h-10 lg:h-11 w-auto" alt="" aria-hidden="true">
+          </span>
+        </a>
+      </div>
+
+      <!-- Barre de recherche globale -->
+      <div class="hidden md:flex flex-1 min-w-0 items-center">
+        <div class="w-full flex items-center gap-2 px-3 py-1.5 bg-ma-atlas-slate-50 dark:bg-slate-800 border border-ma-atlas-slate-300 dark:border-slate-700 rounded-lg focus-within:bg-white dark:focus-within:bg-slate-800 focus-within:border-ma-theme-700 focus-within:ring-2 focus-within:ring-ma-theme-700/20 transition">
+          <i data-lucide="search" class="w-4 h-4 text-ma-atlas-slate-400 shrink-0" aria-hidden="true"></i>
+          <label for="component-search" class="sr-only">Rechercher dans la fiche Suivi de dossier &amp; récépissé</label>
+          <input
+            type="text"
+            id="component-search"
+            oninput="filterComponents(this.value)"
+            placeholder="Rechercher dans la fiche Suivi de dossier &amp; récépissé (Ctrl+K)..."
+            class="flex-1 min-w-0 py-1 text-sm bg-transparent text-ma-atlas-slate-900 dark:text-white outline-none"
+          />
+          <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-ma-atlas-slate-400 bg-white dark:bg-slate-700 border border-ma-atlas-slate-200 dark:border-slate-600 rounded">Ctrl+K</kbd>
+        </div>
+      </div>
+
+      <div class="portal-brand-logo hidden sm:flex shrink-0 items-center">
+        <img src="assets/img/brand/emblem/logo-emblem-full-rtl_light.svg" class="h-16 brand-logo-light" alt="Logo du portail">
+        <img src="assets/img/brand/emblem/logo-emblem-full-rtl_dark.svg" class="h-16 brand-logo-dark" alt="" aria-hidden="true">
+      </div>
+    </div>
+
+    <!-- Menu principal -->
+    <nav id="primary-navigation" class="hidden lg:block bg-ma-atlas-slate-50 dark:bg-slate-800 border-b border-ma-atlas-slate-200 dark:border-slate-700 shadow-sm max-h-[calc(100vh-4rem)] overflow-y-auto lg:max-h-none lg:overflow-visible" aria-label="Menu principal">
+      <div class="ds-primary-nav-row relative max-w-[1600px] mx-auto px-4 lg:px-8 flex flex-col items-stretch gap-0 lg:flex-row lg:flex-wrap lg:items-stretch lg:gap-0">
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="index.html" class="flex-1 lg:flex-none inline-flex items-center text-start px-4 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Accueil</a>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="getting-started.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Prise en main</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-1" aria-label="Sous-menu Prise en main">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-1" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="getting-started.html#sec-intro" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Démarrage rapide</a></li>
+              <li><a href="getting-started.html#sec-designers" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Kit Figma & jetons</a></li>
+              <li><a href="getting-started.html#sec-developpeurs" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Installation & intégration</a></li>
+              <li><a href="getting-started.html#sec-conformite" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Checklist de conformité</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="fundamentals.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Fondamentaux</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-2" aria-label="Sous-menu Fondamentaux">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-2" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="fundamentals.html#cat-foundations" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Toutes les fondations</a></li>
+              <li><a href="1.comp-colors.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Couleurs & jetons</a></li>
+              <li><a href="2.comp-typography.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Typographie & écritures</a></li>
+              <li><a href="3.comp-layout-tokens.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Espacements, rayons & ombres</a></li>
+              <li><a href="4.comp-grid-system.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Grille 12 colonnes</a></li>
+              <li><a href="5.comp-bilingual-rtl.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bilinguisme & RTL</a></li>
+              <li><a href="6.comp-design-tokens.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Jetons de design</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="components.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Composants</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-3" aria-label="Sous-menu Composants">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-3" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="components.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Tous les composants</a></li>
+              <li><a href="components.html#cat-actions" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Actions & déclencheurs</a></li>
+              <li><a href="components.html#cat-forms" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Formulaires administratifs</a></li>
+              <li><a href="components.html#cat-content" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Contenu éditorial & métier</a></li>
+              <li><a href="components.html#cat-status" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Statut & retours</a></li>
+              <li><a href="components.html#cat-navigation" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Navigation & architecture</a></li>
+              <li><a href="components.html#cat-crosscutting" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Éléments transverses</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between bg-ma-theme-50 dark:bg-ma-theme-950/60 border-b-[3px] border-ma-theme-700 dark:border-ma-theme-500 text-ma-theme-700 dark:text-ma-theme-300">
+            <a href="page-templates.html" aria-current="page" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-theme-700 dark:text-ma-theme-300">Modèles</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-theme-700 dark:text-ma-theme-300 hover:bg-black/5 dark:hover:bg-white/10" aria-expanded="false" aria-controls="nav-sub-4" aria-label="Sous-menu Modèles">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-4" class="ds-nav-submenu lg:absolute lg:top-full lg:start-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="page-templates.html#cat-layout" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Tous les modèles</a></li>
+              <li><a href="1.comp-header.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">En-tête officiel</a></li>
+              <li><a href="3.comp-mega-menu.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Méga-menu principal</a></li>
+              <li><a href="4.comp-footer.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Pied de page</a></li>
+              <li><a href="5.comp-layout-home.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bannière d'accueil</a></li>
+              <li><a href="6.comp-layout-services.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Services</a></li>
+              <li><a href="13.comp-layout-contact.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Contact</a></li>
+              <li><a href="14.comp-layout-errors.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Pages d'erreur</a></li>
+              <li><a href="16.comp-layout-tracking.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Suivi de dossier</a></li>
+              <li><a href="17.comp-layout-auth.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Connexion &amp; inscription</a></li>
+              <li><a href="18.comp-layout-dashboard.html" aria-current="page" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Espace citoyen</a></li>
+              <li><a href="19.comp-layout-wizard.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Démarche multi-étapes</a></li>
+              <li><a href="20.comp-layout-payment.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Paiement &amp; reçu</a></li>
+              <li><a href="21.comp-layout-directory.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Annuaire des agences</a></li>
+              <li><a href="22.comp-layout-appointment.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Prise de rendez-vous</a></li>
+              <li><a href="23.comp-layout-feedback.html" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Réclamation &amp; avis</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="accessibility.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Accessibilité</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-5" aria-label="Sous-menu Accessibilité">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-5" class="ds-nav-submenu lg:absolute lg:top-full lg:end-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="accessibility.html#sec-intro" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Vue d'ensemble</a></li>
+              <li><a href="accessibility.html#sec-referentiel" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Standards & engagements</a></li>
+              <li><a href="accessibility.html#sec-guides" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bonnes pratiques par métier</a></li>
+              <li><a href="accessibility.html#sec-tests" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Tests & audit</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="resources.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">Ressources</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-6" aria-label="Sous-menu Ressources">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-6" class="ds-nav-submenu lg:absolute lg:top-full lg:end-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="resources.html#sec-assets" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Bibliothèques & actifs</a></li>
+              <li><a href="resources.html#sec-playground" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Studio interactif</a></li>
+              <li><a href="resources.html#sec-changelog" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Historique des versions</a></li>
+              <li><a href="resources.html#sec-licence" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Licence & cadre d'usage</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-nav-item relative">
+          <div class="flex items-stretch justify-between border-b-2 border-transparent hover:text-ma-theme-700 dark:hover:text-ma-theme-300">
+            <a href="about.html" class="flex-1 lg:flex-none inline-flex items-center text-start ps-4 pe-1.5 py-2 text-xs font-semibold transition gov-focus whitespace-nowrap text-ma-atlas-slate-600 dark:text-slate-300 hover:text-ma-theme-700 dark:hover:text-ma-theme-300">À propos</a>
+            <button type="button" class="ds-nav-toggle inline-flex items-center justify-center px-2 py-2 lg:pe-3 transition gov-focus text-ma-atlas-slate-500 dark:text-slate-400 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 hover:bg-ma-atlas-slate-200/60 dark:hover:bg-slate-700/60" aria-expanded="false" aria-controls="nav-sub-7" aria-label="Sous-menu À propos">
+              <i data-lucide="chevron-down" class="ds-nav-caret w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="nav-sub-7" class="ds-nav-submenu lg:absolute lg:top-full lg:end-0 z-50 lg:min-w-[240px] bg-white dark:bg-slate-900 border-t lg:border border-ma-atlas-slate-200 dark:border-slate-700 lg:rounded-b-xl lg:shadow-xl overflow-hidden">
+            <ul>
+              <li><a href="about.html#sec-intro" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Présentation ADD</a></li>
+              <li><a href="about.html#sec-projet" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Vision & principes</a></li>
+              <li><a href="about.html#sec-gouvernance" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Gouvernance & cycle de vie</a></li>
+              <li><a href="about.html#sec-contribuer" class="block px-3.5 py-2 text-xs font-medium text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-theme-50 dark:hover:bg-ma-theme-950/40 hover:text-ma-theme-700 dark:hover:text-ma-theme-300 transition gov-focus">Contribuer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div class="max-w-[1600px] mx-auto px-4 lg:px-8 flex relative gap-8 w-full">
+    <!-- SIDEBAR : SOMMAIRE & MÉTADONNÉES -->
+    <aside id="fiche-toc" class="overflow-visible h-auto hidden lg:block w-72 shrink-0 py-8">
+      <div class="sticky top-28 space-y-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4 space-y-4">
+          <div class="pb-3 border-b border-ma-atlas-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-ma-atlas-slate-400">
+              <span>MODÈLE · 18</span>
+            </div>
+            <div class="mt-1 text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Espace citoyen / Tableau de bord</div>
+          </div>
+
+          <nav aria-label="Sommaire de la fiche" class="space-y-1 text-xs">
+            <a href="#demo-apercu" class="block px-2.5 py-1.5 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 hover:text-ma-atlas-slate-900 dark:hover:text-white transition gov-focus">01. Démonstration interactive</a>
+            <a href="#bonnes-pratiques" class="block px-2.5 py-1.5 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 hover:text-ma-atlas-slate-900 dark:hover:text-white transition gov-focus">02. Bonnes pratiques</a>
+            <a href="#code" class="block px-2.5 py-1.5 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 hover:text-ma-atlas-slate-900 dark:hover:text-white transition gov-focus">03. Code &amp; intégration</a>
+            <a href="#accessibilite" class="block px-2.5 py-1.5 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 hover:text-ma-atlas-slate-900 dark:hover:text-white transition gov-focus">04. Accessibilité</a>
+            <a href="#redaction" class="block px-2.5 py-1.5 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 hover:text-ma-atlas-slate-900 dark:hover:text-white transition gov-focus">05. Rédaction FR / AR / AMZ</a>
+            <a href="#fiche-tech" class="block px-2.5 py-1.5 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 hover:text-ma-atlas-slate-900 dark:hover:text-white transition gov-focus">06. Spécifications techniques</a>
+            <a href="#fiche-changelog" class="block px-2.5 py-1.5 rounded-lg text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800 hover:text-ma-atlas-slate-900 dark:hover:text-white transition gov-focus">07. Historique des versions</a>
+          </nav>
+
+          <div class="pt-3 border-t border-ma-atlas-slate-100 dark:border-slate-800 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Statut</span>
+              <span class="font-bold text-ma-royal-green-700 dark:text-emerald-400">Recommandé</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Version</span>
+              <span class="font-mono font-bold text-ma-atlas-slate-900 dark:text-white">2.1.0</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-ma-atlas-slate-500 dark:text-slate-400">Accessibilité</span>
+              <span class="font-bold text-ma-sahara-gold-700 dark:text-amber-300">WCAG 2.2 AA</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-ma-atlas-slate-400 px-1">Modèles de page (23)</div>
+            <ul class="text-[11px] space-y-0.5 text-ma-atlas-slate-600 dark:text-slate-300">
+              <li><a href="1.comp-header.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">1. En-tête</a></li>
+              <li><a href="2.comp-brand.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">2. Bloc de marque / logo</a></li>
+              <li><a href="3.comp-mega-menu.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">3. Navigation principale et méga-menu</a></li>
+              <li><a href="4.comp-footer.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">4. Pied de page</a></li>
+              <li><a href="5.comp-layout-home.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">5. Bannière d'accueil</a></li>
+              <li><a href="6.comp-layout-services.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">6. Services</a></li>
+              <li><a href="7.comp-layout-news.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">7. Actualités</a></li>
+              <li><a href="8.comp-layout-articles.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">8. Articles</a></li>
+              <li><a href="9.comp-layout-sliders.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">9. Diaporamas et carrousel</a></li>
+              <li><a href="10.comp-layout-stats.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">10. Chiffres clés</a></li>
+              <li><a href="11.comp-layout-faq.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">11. FAQ</a></li>
+              <li><a href="12.comp-layout-documents.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">12. Documents</a></li>
+              <li><a href="13.comp-layout-contact.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">13. Contact</a></li>
+              <li><a href="14.comp-layout-errors.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">14. Pages d'erreur (404 / 503)</a></li>
+              <li><a href="15.comp-layout-search-results.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">15. Résultats de recherche</a></li>
+              <li><a href="16.comp-layout-tracking.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">16. Suivi de dossier &amp; récépissé</a></li>
+              <li><a href="17.comp-layout-auth.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">17. Connexion &amp; création de compte</a></li>
+              <li><span class="block px-2.5 py-1 rounded-md bg-ma-ocean-blue-50 dark:bg-ma-ocean-blue-800 text-ma-ocean-blue-700 dark:text-sky-200 font-bold">18. Espace citoyen / Tableau de bord</span></li>
+              <li><a href="19.comp-layout-wizard.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">19. Parcours de démarche multi-étapes</a></li>
+              <li><a href="20.comp-layout-payment.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">20. Paiement en ligne &amp; reçu</a></li>
+              <li><a href="21.comp-layout-directory.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">21. Annuaire des agences &amp; guichets</a></li>
+              <li><a href="22.comp-layout-appointment.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">22. Prise de rendez-vous</a></li>
+              <li><a href="23.comp-layout-feedback.html" class="block px-2.5 py-1 rounded-md hover:bg-ma-atlas-slate-100 dark:hover:bg-slate-800">23. Réclamation &amp; satisfaction usager</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-1">
+            <a href="page-templates.html" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-ma-atlas-slate-300 dark:border-slate-700 text-xs font-bold text-ma-atlas-slate-700 dark:text-slate-300 hover:bg-ma-atlas-slate-50 dark:hover:bg-slate-800 gov-focus">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5 rtl:rotate-180"></i> Retour au catalogue
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <main id="main-content" class="flex-1 min-w-0 py-8 space-y-10">
+      <!-- Fil d'Ariane -->
+      <nav aria-label="Fil d'Ariane" class="flex flex-wrap items-center gap-2 text-xs text-ma-atlas-slate-500 dark:text-slate-400">
+        <a href="index.html" class="hover:text-ma-ocean-blue-700 dark:hover:text-sky-400 gov-focus rounded">Accueil</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true"></i>
+        <a href="page-templates.html" class="hover:text-ma-ocean-blue-700 dark:hover:text-sky-400 gov-focus rounded">Modèles de page</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true"></i>
+        <span class="font-semibold text-ma-atlas-slate-800 dark:text-slate-200">18. Espace citoyen / Tableau de bord</span>
+      </nav>
+
+      <!-- Hero Split 50/50 -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-6 lg:p-8 shadow-sm">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-ma-sahara-gold-50 dark:bg-amber-950/60 text-ma-sahara-gold-700 dark:text-amber-300 font-mono text-[11px] font-bold">MODÈLE · 18</span>
+            <span class="text-xs font-arabic text-ma-atlas-slate-500 dark:text-slate-400">لوحة تحكم المرتفق</span>
+          </div>
+          <h1 class="text-2xl lg:text-3xl font-bold text-ma-atlas-slate-900 dark:text-white leading-tight">Espace citoyen / Tableau de bord</h1>
+          <p class="text-sm text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">Vue d'ensemble authentifiée permettant à l'usager de suivre ses demandes, télécharger ses documents signés et consulter ses alertes prioritaires.</p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a href="#demo-apercu" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ma-ocean-blue-700 hover:bg-ma-ocean-blue-800 text-white text-xs font-bold transition gov-focus">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> Tester la démo
+            </a>
+            <a href="#code" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-ma-atlas-slate-300 dark:border-slate-700 text-xs font-bold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-50 dark:hover:bg-slate-800 transition gov-focus">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i> Extrait HTML
+            </a>
+          </div>
+        </div>
+        <div class="rounded-xl bg-ma-atlas-slate-100/80 dark:bg-slate-800/70 border border-ma-atlas-slate-200 dark:border-slate-700 p-4 flex items-center justify-center">
+          <img src="assets/img/templates/8.18.comp-layout-dashboard.svg" class="w-full max-w-md h-auto rounded-xl shadow-sm" role="img" aria-label="Aperçu miniature : Espace citoyen / Tableau de bord" alt="">
+        </div>
+      </section>
+
+      <!-- 01. Démonstration interactive -->
+      <section id="demo-apercu" class="space-y-4 scroll-mt-28">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">01 · Démonstration interactive</div>
+            <h2 class="text-xl font-bold text-ma-atlas-slate-900 dark:text-white mt-0.5">Espace citoyen / Tableau de bord</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-ma-royal-green-50 dark:bg-emerald-950/40 text-ma-royal-green-700 dark:text-emerald-300 text-[11px] font-bold">LTR / RTL · Clair / Sombre</span>
+        </div>
+
+        <div id="tpl-dashboard-root" data-tpl-root="dashboard" data-tpl-lang="fr" class="rounded-2xl bg-ma-atlas-slate-50 dark:bg-slate-950 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-white dark:bg-slate-900 border-b border-ma-atlas-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-ma-ocean-blue-700 text-white font-bold text-xs flex items-center justify-center">YA</div>
+              <div>
+                <div class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white" data-fr="Bonjour, Youssef Amrani" data-ar="مرحباً، يوسف عمراني">Bonjour, Youssef Amrani</div>
+                <div class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400" data-fr="Espace personnel citoyen · CNIE vérifiée" data-ar="الفضاء الشخصي للمرتفق · بطاقة وطنية موثقة">Espace personnel citoyen · CNIE vérifiée</div>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-ma-atlas-slate-100 dark:bg-slate-800 border border-ma-atlas-slate-200 dark:border-slate-700" role="group" aria-label="Langue de la démonstration">
+              <button type="button" data-tpl-lang-btn="fr" aria-pressed="true" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-slate-900 text-ma-atlas-slate-900 dark:text-white shadow-sm transition gov-focus">FR · LTR</button>
+              <button type="button" data-tpl-lang-btn="ar" aria-pressed="false" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-ma-atlas-slate-600 dark:text-slate-300 transition gov-focus font-arabic">AR · RTL</button>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-5">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+                <div class="text-[11px] font-semibold text-ma-atlas-slate-500 dark:text-slate-400" data-fr="Dossiers en cours" data-ar="ملفات قيد المعالجة">Dossiers en cours</div>
+                <div class="mt-1 text-2xl font-bold text-ma-ocean-blue-700 dark:text-sky-400 font-mono">2</div>
+              </div>
+              <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+                <div class="text-[11px] font-semibold text-ma-atlas-slate-500 dark:text-slate-400" data-fr="Documents prêts" data-ar="وثائق جاهزة">Documents prêts</div>
+                <div class="mt-1 text-2xl font-bold text-ma-royal-green-700 dark:text-emerald-400 font-mono">1</div>
+              </div>
+              <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+                <div class="text-[11px] font-semibold text-ma-atlas-slate-500 dark:text-slate-400" data-fr="Action requise" data-ar="إجراء مطلوب">Action requise</div>
+                <div class="mt-1 text-2xl font-bold text-ma-heritage-red-700 dark:text-red-400 font-mono">1</div>
+              </div>
+              <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold text-ma-atlas-slate-500 dark:text-slate-400" data-fr="Notifications" data-ar="الإشعارات">Notifications</span>
+                  <span id="dash-unread-badge" class="px-2 py-0.5 rounded bg-ma-heritage-red-600 text-white text-[10px] font-bold font-mono">2</span>
+                </div>
+                <div class="mt-1 text-xs font-medium text-ma-atlas-slate-600 dark:text-slate-300" data-fr="Messages récents" data-ar="رسائل جديدة">Messages récents</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+              <div class="xl:col-span-2 rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-ma-atlas-slate-200 dark:border-slate-800">
+                  <div class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white"><span data-fr="Mes demandes" data-ar="طلباتي">Mes demandes</span> (<span id="dash-visible-count">4</span>)</div>
+                  <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrer les demandes">
+                    <button type="button" data-dash-filter="all" aria-pressed="true" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition gov-focus" data-fr="Toutes" data-ar="الكل">Toutes</button>
+                    <button type="button" data-dash-filter="pending" aria-pressed="false" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition gov-focus" data-fr="En cours" data-ar="قيد المعالجة">En cours</button>
+                    <button type="button" data-dash-filter="action" aria-pressed="false" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition gov-focus" data-fr="Action requise" data-ar="إجراء مطلوب">Action requise</button>
+                    <button type="button" data-dash-filter="done" aria-pressed="false" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition gov-focus" data-fr="Finalisées" data-ar="مكتملة">Finalisées</button>
+                  </div>
+                </div>
+                <div class="divide-y divide-ma-atlas-slate-100 dark:divide-slate-800">
+                  <div data-dash-row data-dash-status="pending" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white" data-fr="Renouvellement du passeport biométrique" data-ar="تجديد جواز السفر البيومتري">Renouvellement du passeport biométrique</div>
+                      <div class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 font-mono">DEM-2026-48120 · 14 nov. 2026</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded bg-ma-ocean-blue-50 dark:bg-sky-950/50 text-ma-ocean-blue-700 dark:text-sky-300 text-[11px] font-bold" data-fr="En instruction" data-ar="قيد الدراسة">En instruction</span>
+                      <button type="button" data-dash-toast-fr="Ouverture du détail DEM-2026-48120" data-dash-toast-ar="فتح تفاصيل الملف DEM-2026-48120" class="px-2.5 py-1 rounded-lg border border-ma-atlas-slate-200 dark:border-slate-700 text-[11px] font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-50 dark:hover:bg-slate-800 gov-focus" data-fr="Suivre" data-ar="تتبع">Suivre</button>
+                    </div>
+                  </div>
+                  <div data-dash-row data-dash-status="done" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white" data-fr="Extrait d'acte de naissance numérique" data-ar="نسخة موجزة من رسم الولادة الرقمي">Extrait d'acte de naissance numérique</div>
+                      <div class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 font-mono">DEM-2026-47905 · 09 nov. 2026</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded bg-ma-royal-green-50 dark:bg-emerald-950/50 text-ma-royal-green-700 dark:text-emerald-300 text-[11px] font-bold" data-fr="Disponible" data-ar="جاهز">Disponible</span>
+                      <button type="button" data-dash-toast-fr="Téléchargement du PDF signé (DEM-2026-47905)" data-dash-toast-ar="تحميل الوثيقة الموقعة إلكترونياً" class="px-2.5 py-1 rounded-lg bg-ma-theme-700 text-white text-[11px] font-bold hover:bg-ma-theme-800 gov-focus" data-fr="Télécharger" data-ar="تحميل">Télécharger</button>
+                    </div>
+                  </div>
+                  <div data-dash-row data-dash-status="action" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white" data-fr="Attestation de résidence fiscale" data-ar="شهادة الإقامة الجبائية">Attestation de résidence fiscale</div>
+                      <div class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 font-mono">DEM-2026-47311 · 03 nov. 2026</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded bg-ma-heritage-red-50 dark:bg-red-950/50 text-ma-heritage-red-700 dark:text-red-300 text-[11px] font-bold" data-fr="Pièce manquante" data-ar="وثيقة ناقصة">Pièce manquante</span>
+                      <button type="button" data-dash-toast-fr="Accès au dépôt de pièce complémentaire" data-dash-toast-ar="الانتقال لإرفاق الوثيقة الناقصة" class="px-2.5 py-1 rounded-lg bg-ma-heritage-red-600 text-white text-[11px] font-bold hover:bg-ma-heritage-red-hover gov-focus" data-fr="Compléter" data-ar="استكمال">Compléter</button>
+                    </div>
+                  </div>
+                  <div data-dash-row data-dash-status="pending" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white" data-fr="Autorisation de déplacement professionnel" data-ar="رخصة التنقل المهني">Autorisation de déplacement professionnel</div>
+                      <div class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 font-mono">DEM-2026-46890 · 28 oct. 2026</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded bg-ma-ocean-blue-50 dark:bg-sky-950/50 text-ma-ocean-blue-700 dark:text-sky-300 text-[11px] font-bold" data-fr="Validation" data-ar="طور المصادقة">Validation</span>
+                      <button type="button" data-dash-toast-fr="Ouverture du détail DEM-2026-46890" data-dash-toast-ar="فتح تفاصيل الملف DEM-2026-46890" class="px-2.5 py-1 rounded-lg border border-ma-atlas-slate-200 dark:border-slate-700 text-[11px] font-semibold text-ma-atlas-slate-700 dark:text-slate-200 hover:bg-ma-atlas-slate-50 dark:hover:bg-slate-800 gov-focus" data-fr="Suivre" data-ar="تتبع">Suivre</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="dash-empty" hidden class="p-6 text-center text-xs text-ma-atlas-slate-500 dark:text-slate-400" data-fr="Aucune demande pour ce filtre." data-ar="لا توجد طلبات مطابقة لهذا الفلتر.">Aucune demande pour ce filtre.</div>
+              </div>
+
+              <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+                <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-ma-atlas-slate-200 dark:border-slate-800">
+                  <div class="text-sm font-bold text-ma-atlas-slate-900 dark:text-white" data-fr="Centre d'alertes" data-ar="مركز التنبيهات">Centre d'alertes</div>
+                  <button id="dash-mark-read" type="button" class="text-[11px] font-bold text-ma-ocean-blue-700 dark:text-sky-400 hover:underline gov-focus rounded" data-fr="Tout lire" data-ar="تحديد الكل كمقروء">Tout lire</button>
+                </div>
+                <div class="divide-y divide-ma-atlas-slate-100 dark:divide-slate-800 flex-1">
+                  <div data-dash-notif class="px-4 py-3 bg-ma-ocean-blue-50/50 dark:bg-sky-950/25 flex items-start gap-2.5">
+                    <span data-dash-unread-dot class="w-2 h-2 rounded-full bg-ma-heritage-red-600 mt-1.5 shrink-0" aria-hidden="true"></span>
+                    <div class="text-xs">
+                      <div class="font-bold text-ma-atlas-slate-900 dark:text-white" data-fr="Justificatif requis" data-ar="وثيقة تكميلية مطلوبة">Justificatif requis</div>
+                      <p class="text-[11px] text-ma-atlas-slate-600 dark:text-slate-300 mt-0.5" data-fr="Ajoutez votre quittance avant le 25 novembre." data-ar="يرجى إرفاق وصل الأداء قبل 25 نونبر.">Ajoutez votre quittance avant le 25 novembre.</p>
+                    </div>
+                  </div>
+                  <div data-dash-notif class="px-4 py-3 bg-ma-ocean-blue-50/50 dark:bg-sky-950/25 flex items-start gap-2.5">
+                    <span data-dash-unread-dot class="w-2 h-2 rounded-full bg-ma-royal-green-700 mt-1.5 shrink-0" aria-hidden="true"></span>
+                    <div class="text-xs">
+                      <div class="font-bold text-ma-atlas-slate-900 dark:text-white" data-fr="Document signé prêt" data-ar="وثيقة موقعة جاهزة">Document signé prêt</div>
+                      <p class="text-[11px] text-ma-atlas-slate-600 dark:text-slate-300 mt-0.5" data-fr="Votre extrait d'acte de naissance est téléchargeable." data-ar="رسم الولادة جاهز للتحميل بصيغة PDF.">Votre extrait d'acte de naissance est téléchargeable.</p>
+                    </div>
+                  </div>
+                  <div class="px-4 py-3 flex items-start gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-ma-atlas-slate-300 dark:bg-slate-600 mt-1.5 shrink-0" aria-hidden="true"></span>
+                    <div class="text-xs">
+                      <div class="font-semibold text-ma-atlas-slate-700 dark:text-slate-300" data-fr="Rappel rendez-vous" data-ar="تذكير بالموعد">Rappel rendez-vous</div>
+                      <p class="text-[11px] text-ma-atlas-slate-500 dark:text-slate-400 mt-0.5" data-fr="Guichet Rabat-Agdal · Mercredi à 10h30." data-ar="شباك الرباط أكدال · الأربعاء على الساعة 10:30.">Guichet Rabat-Agdal · Mercredi à 10h30.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-ma-atlas-slate-400">Cas d’usage</div>
+          <div class="mt-1 text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Portail usager</div>
+          <p class="mt-1 text-xs text-ma-atlas-slate-600 dark:text-slate-300">Centralise dossiers actifs, pièces disponibles et rappels de rendez-vous.</p>
+        </div>
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-ma-atlas-slate-400">Filtrage</div>
+          <div class="mt-1 text-sm font-bold text-ma-atlas-slate-900 dark:text-white">4 statuts clairs</div>
+          <p class="mt-1 text-xs text-ma-atlas-slate-600 dark:text-slate-300">Toutes, En cours, Action requise et Finalisées avec compteur dynamique.</p>
+        </div>
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-ma-atlas-slate-400">Notifications</div>
+          <div class="mt-1 text-sm font-bold text-ma-atlas-slate-900 dark:text-white">Lecture groupée</div>
+          <p class="mt-1 text-xs text-ma-atlas-slate-600 dark:text-slate-300">Marquage groupé des alertes non lues avec mise à jour du badge.</p>
+        </div>
+        </div>
+      </section>
+
+      <!-- 02. Bonnes pratiques -->
+      <section id="bonnes-pratiques" class="space-y-4 scroll-mt-28">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">02 · Recommandations UX</div>
+          <h2 class="text-xl font-bold text-ma-atlas-slate-900 dark:text-white mt-0.5">Bonnes pratiques d'intégration</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-ma-royal-green-50/60 dark:bg-emerald-950/20 border border-ma-royal-green-200 dark:border-emerald-900/60 p-5 space-y-3">
+            <h3 class="text-sm font-bold text-ma-royal-green-800 dark:text-emerald-300">À faire</h3>
+            <ul class="space-y-2 text-xs text-ma-atlas-slate-700 dark:text-slate-200 leading-relaxed">
+              <li class="flex items-start gap-2"><span class="text-ma-royal-green-700 dark:text-emerald-400 font-bold">✓</span><span>Prioriser visuellement les dossiers nécessitant une action citoyenne.</span></li>
+              <li class="flex items-start gap-2"><span class="text-ma-royal-green-700 dark:text-emerald-400 font-bold">✓</span><span>Afficher la référence unique et la date de dépôt sur chaque ligne.</span></li>
+              <li class="flex items-start gap-2"><span class="text-ma-royal-green-700 dark:text-emerald-400 font-bold">✓</span><span>Proposer un bouton de téléchargement direct pour les documents signés.</span></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-ma-heritage-red-50/60 dark:bg-red-950/20 border border-ma-heritage-red-200 dark:border-red-900/60 p-5 space-y-3">
+            <h3 class="text-sm font-bold text-ma-heritage-red-800 dark:text-red-300">À éviter</h3>
+            <ul class="space-y-2 text-xs text-ma-atlas-slate-700 dark:text-slate-200 leading-relaxed">
+              <li class="flex items-start gap-2"><span class="text-ma-heritage-red-700 dark:text-red-400 font-bold">✕</span><span>Ne pas surcharger la vue initiale avec plus de 4 indicateurs KPI.</span></li>
+              <li class="flex items-start gap-2"><span class="text-ma-heritage-red-700 dark:text-red-400 font-bold">✕</span><span>Ne pas masquer le statut derrière un simple point coloré sans libellé.</span></li>
+              <li class="flex items-start gap-2"><span class="text-ma-heritage-red-700 dark:text-red-400 font-bold">✕</span><span>Ne pas déclencher de suppression irréversible sans confirmation.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Code & intégration -->
+      <section id="code" class="space-y-4 scroll-mt-28">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">03 · Intégration</div>
+          <h2 class="text-xl font-bold text-ma-atlas-slate-900 dark:text-white mt-0.5">Extrait HTML</h2>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-[11px] text-slate-300 font-mono">
+            <span>18.comp-layout-dashboard.html · structure principale</span>
+            <span>Tailwind DSM v2.1</span>
+          </div>
+          <pre class="p-4 text-[11px] leading-relaxed text-slate-100 font-mono whitespace-pre-wrap break-words"><code>&lt;div id=&quot;tpl-dashboard-root&quot; data-tpl-root=&quot;dashboard&quot;&gt;
+  &lt;!-- KPIs 4 colonnes --&gt;
+  &lt;!-- Filtres data-dash-filter=&quot;all|pending|action|done&quot; --&gt;
+  &lt;!-- Lignes data-dash-row data-dash-status=&quot;pending&quot; --&gt;
+  &lt;!-- Alertes + bouton #dash-mark-read --&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 04. Accessibilité -->
+      <section id="accessibilite" class="space-y-4 scroll-mt-28">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">04 · Conformité WCAG 2.2 AA</div>
+          <h2 class="text-xl font-bold text-ma-atlas-slate-900 dark:text-white mt-0.5">Accessibilité intégrée</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+              <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white">États de filtre</div>
+              <p class="mt-1 text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">Chaque bouton de filtre expose aria-pressed pour indiquer le critère actif aux lecteurs d’écran.</p>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+              <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white">Contrastes sémantiques</div>
+              <p class="mt-1 text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">Les statuts associent systématiquement un libellé texte et une couleur à ratio ≥ 4.5:1.</p>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4">
+              <div class="text-xs font-bold text-ma-atlas-slate-900 dark:text-white">Navigation RTL</div>
+              <p class="mt-1 text-xs text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">La grille et les alignements basculent automatiquement via dir="rtl" pour l’arabe.</p>
+            </div>
+        </div>
+      </section>
+
+      <!-- 05. Rédaction multilingue -->
+      <section id="redaction" class="space-y-4 scroll-mt-28">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">05 · Terminologie officielle</div>
+          <h2 class="text-xl font-bold text-ma-atlas-slate-900 dark:text-white mt-0.5">Rédaction FR / AR / AMZ</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">Français (LTR)</div>
+            <p class="text-xs text-ma-atlas-slate-700 dark:text-slate-200 leading-relaxed">Suivez l’avancement de vos démarches et téléchargez vos justificatifs officiels.</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4 space-y-1.5" dir="rtl" lang="ar">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-ma-royal-green-700 dark:text-emerald-400">العربية (RTL)</div>
+            <p class="text-xs text-ma-atlas-slate-700 dark:text-slate-200 leading-relaxed font-arabic">تتبعوا مآل طلباتكم وحمّلوا وثائقكم الرسمية الموقعة إلكترونياً.</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-ma-sahara-gold-700 dark:text-amber-300">ⵜⴰⵎⴰⵣⵉⵖⵜ (Tifinagh)</div>
+            <p class="text-xs text-ma-atlas-slate-700 dark:text-slate-200 leading-relaxed">ⴹⴼⵕⴰⵜ ⴰⵙⵎⵓⵜⵜⴳ ⵏ ⵜⵓⵜⵔⵉⵡⵉⵏ ⵏⵏⵓⵏ ⵜⵙⵙⵓⴼⵖⵎ ⵜⵉⵏⴼⵓⵙⵉⵏ ⵏⵏⵓⵏ.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 06. Spécifications techniques -->
+      <section id="fiche-tech" class="space-y-4 scroll-mt-28">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">06 · Spécifications techniques</div>
+          <h2 class="text-xl font-bold text-ma-atlas-slate-900 dark:text-white mt-0.5">Architecture &amp; attributs clés</h2>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-start text-xs">
+              <thead class="bg-ma-atlas-slate-50 dark:bg-slate-800/70 border-b border-ma-atlas-slate-200 dark:border-slate-700 text-ma-atlas-slate-600 dark:text-slate-300">
+                <tr>
+                  <th class="px-4 py-3 text-start font-bold">Élément</th>
+                  <th class="px-4 py-3 text-start font-bold">Valeur / Sélecteur</th>
+                  <th class="px-4 py-3 text-start font-bold">Rôle</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ma-atlas-slate-100 dark:divide-slate-800 text-ma-atlas-slate-700 dark:text-slate-200">
+                <tr>
+                  <td class="px-4 py-3 font-semibold">Conteneur racine</td>
+                  <td class="px-4 py-3 font-mono text-[11px] text-ma-ocean-blue-700 dark:text-sky-400">#tpl-dashboard-root</td>
+                  <td class="px-4 py-3">Isole l’état interactif, la direction LTR/RTL et la langue FR/AR de la démo.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold">Attribut d’interaction</td>
+                  <td class="px-4 py-3 font-mono text-[11px] text-ma-ocean-blue-700 dark:text-sky-400">data-dash-filter</td>
+                  <td class="px-4 py-3">Contrôles interactifs pilotés par <code>assets/js/comp-templates-new.js</code>.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold">Direction &amp; Thème</td>
+                  <td class="px-4 py-3 font-mono text-[11px]">dir="ltr|rtl" · html[data-theme="dark"]</td>
+                  <td class="px-4 py-3">Support natif bilingue FR/AR et parité complète mode clair / mode sombre.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold">Accessibilité</td>
+                  <td class="px-4 py-3 font-mono text-[11px]">WCAG 2.2 AA</td>
+                  <td class="px-4 py-3">Navigation clavier complète, focus visible et attributs ARIA synchronisés.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. Historique des versions -->
+      <section id="fiche-changelog" class="space-y-4 scroll-mt-28">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-ma-ocean-blue-700 dark:text-sky-400">07 · Suivi des évolutions</div>
+          <h2 class="text-xl font-bold text-ma-atlas-slate-900 dark:text-white mt-0.5">Historique des versions</h2>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-5 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-ma-atlas-slate-100 dark:border-slate-800">
+            <span class="font-mono font-bold text-ma-atlas-slate-900 dark:text-white">v2.1.0 — Décembre 2026</span>
+            <span class="px-2 py-0.5 rounded bg-ma-royal-green-50 dark:bg-emerald-950/50 text-ma-royal-green-700 dark:text-emerald-300 text-[10px] font-bold">Stable</span>
+          </div>
+          <p class="text-ma-atlas-slate-600 dark:text-slate-300 leading-relaxed">Publication initiale du modèle <strong>Espace citoyen / Tableau de bord</strong> avec démonstration interactive FR/AR (LTR/RTL), modes clair/sombre, extrait HTML et contrôle WCAG 2.2 AA.</p>
+        </div>
+      </section>
+
+      <!-- Navigation précédent / suivant -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <a href="17.comp-layout-auth.html" class="group rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4 hover:border-ma-ocean-blue-700 dark:hover:border-sky-400 transition gov-focus">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-ma-atlas-slate-400">Modèle précédent</div>
+            <div class="mt-1 text-sm font-bold text-ma-atlas-slate-900 dark:text-white group-hover:text-ma-ocean-blue-700 dark:group-hover:text-sky-400 flex items-center gap-2">
+              <i data-lucide="arrow-left" class="w-4 h-4 rtl:rotate-180"></i><span>17. Connexion & inscription</span>
+            </div>
+          </a>
+          <a href="19.comp-layout-wizard.html" class="group rounded-xl bg-white dark:bg-slate-900 border border-ma-atlas-slate-200 dark:border-slate-800 p-4 hover:border-ma-ocean-blue-700 dark:hover:border-sky-400 transition gov-focus text-end">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-ma-atlas-slate-400">Modèle suivant</div>
+            <div class="mt-1 text-sm font-bold text-ma-atlas-slate-900 dark:text-white group-hover:text-ma-ocean-blue-700 dark:group-hover:text-sky-400 inline-flex items-center justify-end gap-2">
+              <span>19. Démarche multi-étapes</span><i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-180"></i>
+            </div>
+          </a>
+      </section>
+
+      <div class="h-1.5 w-full rounded-full ds-palette-bar" aria-hidden="true"></div>
+    </main>
+  </div>
+  <!-- Pied de page (composant 8.4 · Pied de page du kit) -->
+  <footer class="overflow-hidden bg-ma-theme-800 dark:bg-slate-900 text-xs text-white mt-auto">
+    <div class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-7 p-6 sm:grid-cols-2 lg:grid-cols-12 lg:p-7">
+      <!-- 1 · Logo & présentation -->
+      <div class="lg:col-span-4">
+        <div class="mb-4">
+          <a href="index.html" class="inline-flex items-center group gov-focus rounded-lg" aria-label="Design system des services publics marocains ? ???? ????? ??????? ???????? ????????">
+            <img src="assets/img/brand/dsm/logo-egov-dsm_ltr_dark.svg" class="block h-12 w-auto max-w-full" alt="">
+          </a>
+        </div>
+        <p class="leading-relaxed text-white">Projet porté par l'Agence de Développement du Digital (ADD) — Royaume du Maroc, pour offrir aux administrations publiques des fondations visuelles, composants UI et modèles cohérents, multilingues et accessibles. Conçu selon les standards WCAG 2.1, il unifie l'expérience des téléservices en arabe, amazighe, français et anglais tout en simplifiant l'intégration technique des équipes publiques.</p>
+      </div>
+      <!-- 2 · Support technique -->
+      <div class="lg:col-span-3">
+        <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Contactez-nous</h5>
+        <ul class="space-y-3">
+          <li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden="true"></i><a href="contact.html" class="hover:text-white">Quartier Hay Riad, 10000 Rabat - MAROC</a></li>
+          <li class="flex gap-2.5"><i data-lucide="mail" class="h-4 w-4 shrink-0 text-white" aria-hidden="true"></i><a href="mailto:support@add.gov.ma" class="hover:text-white">support@add.gov.ma</a></li>
+          <li class="flex gap-2.5"><i data-lucide="phone" class="h-4 w-4 shrink-0 text-white" aria-hidden="true"></i><a href="tel:+212537000000" class="hover:text-white">+212 (0) 5 37 00 00 00</a></li>
+        </ul>
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Facebook" aria-label="Facebook"><span class="ico ico-facebook h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="X (Twitter)" aria-label="X (Twitter)"><span class="ico ico-x h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="Instagram" aria-label="Instagram"><span class="ico ico-instagram h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="LinkedIn" aria-label="LinkedIn"><span class="ico ico-linkedin h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="YouTube" aria-label="YouTube"><span class="ico ico-youtube h-3.5 w-3.5" aria-hidden="true"></span></a>
+          <a href="#" onclick="return false" class="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-white/20" title="TikTok" aria-label="TikTok"><span class="ico ico-tiktok h-3.5 w-3.5" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <!-- 3 · Menu principal -->
+      <div class="lg:col-span-2">
+        <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Menu principal</h5>
+        <ul class="space-y-2.5">
+          <li><a href="getting-started.html" class="hover:text-white">Prise en main</a></li>
+          <li><a href="fundamentals.html" class="hover:text-white">Fondamentaux</a></li>
+          <li><a href="components.html" class="hover:text-white">Composants</a></li>
+          <li><a href="page-templates.html" class="hover:text-white font-semibold underline underline-offset-4">Modèles</a></li>
+          <li><a href="accessibility.html" class="hover:text-white">Accessibilité</a></li>
+          <li><a href="resources.html" class="hover:text-white">Ressources</a></li>
+        </ul>
+      </div>
+      <!-- 4 · Liens utiles -->
+      <div class="lg:col-span-3">
+        <h5 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Liens utiles</h5>
+        <ul class="space-y-2.5">
+          <li><a href="https://www.alhalalmadania.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de l'État civil <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.cnie.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">CNIE - Carte Nationale d'Identité <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.passeport.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail de passeport biométrique <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.idarati.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Guide des procédures administratives <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.chikaya.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail national des réclamations <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.maroc.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white">Portail National du Maroc <i data-lucide="external-link" class="h-3 w-3 shrink-0 opacity-70" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    <!-- Barre de copyright + retour en haut -->
+    <div class="bg-ma-theme-900 dark:bg-slate-950">
+      <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ma-theme-800 dark:border-white/10 px-6 py-3 text-[11px] text-white lg:px-7">
+        <p>©2027 Royaume de MAROC - Tous droits réservés à l'Agence de Développement du Digital</p>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <a href="about.html" class="hover:text-white">À propos</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="terms.html" class="hover:text-white">Conditions d'utilisation</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="legal.html" class="hover:text-white">Mentions légales</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="faq.html" class="hover:text-white">FAQ</a><span class="text-white/70" aria-hidden="true">|</span>
+          <a href="contact.html" class="hover:text-white me-3">Contactez-nous</a>
+          <span data-back-to-top-slot class="inline-flex h-7 w-7 shrink-0 items-center justify-center"><button type="button" data-back-to-top onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="ds-back-to-top inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 gov-focus" title="Retour en haut" aria-label="Retour en haut de page"><i data-lucide="arrow-up" class="h-3.5 w-3.5" aria-hidden="true"></i></button></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/comp-fiche.js"></script>
+  <script src="assets/js/comp-templates-new.js"></script>
+  <script src="assets/js/sidebar-collapse.js"></script>
+</body>
+</html>

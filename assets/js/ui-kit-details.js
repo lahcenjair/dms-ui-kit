@@ -1,5 +1,5 @@
     document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') lucide.createIcons();
       renderAdminTable();
       updateIncomeRange();
       updateChildrenRange();
@@ -7,6 +7,8 @@
       initSidebarAccordion();
       initSidebarSpy();
       initAlertTicker();
+      initInteractiveTabs();
+      initFlatpickrDemos();
       // Sélecteur de langue du bandeau : bascule visuelle de la langue active
       document.querySelectorAll('.lang-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -16,22 +18,12 @@
             const on = b === btn;
             b.setAttribute('aria-pressed', String(on));
             b.classList.toggle('bg-white', on);
-            b.classList.toggle('text-ma-green-800', on);
+            b.classList.toggle('text-ma-royal-green-800', on);
             b.classList.toggle('text-white/75', !on);
           });
         });
       });
 
-      window.addEventListener('scroll', () => {
-        const btn = document.getElementById('floating-back-to-top');
-        if (window.scrollY > 400) {
-          btn.classList.remove('hidden');
-          btn.classList.add('inline-flex');
-        } else {
-          btn.classList.add('hidden');
-          btn.classList.remove('inline-flex');
-        }
-      });
     });
 
     // 1. Thème Clair / Sombre & Contraste élevé
@@ -42,22 +34,24 @@
       const label = document.getElementById('theme-label');
 
       if (mode === 'dark') {
-        html.classList.add('dark');
-        moon.classList.add('hidden');
-        sun.classList.remove('hidden');
-        label.textContent = 'Mode Clair';
+        html.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('portfolio-theme', 'dark'); } catch (_) {}
+        if (moon) moon.classList.add('hidden');
+        if (sun) sun.classList.remove('hidden');
+        if (label) label.textContent = 'Mode Clair';
         showToast('Thème Sombre activé', 'info');
       } else {
-        html.classList.remove('dark');
-        sun.classList.add('hidden');
-        moon.classList.remove('hidden');
-        label.textContent = 'Mode Sombre';
+        html.setAttribute('data-theme', 'light');
+        try { localStorage.setItem('portfolio-theme', 'light'); } catch (_) {}
+        if (sun) sun.classList.add('hidden');
+        if (moon) moon.classList.remove('hidden');
+        if (label) label.textContent = 'Mode Sombre';
         showToast('Thème Clair activé', 'info');
       }
     }
 
     function toggleDarkMode() {
-      const isDark = document.documentElement.classList.contains('dark');
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       setTheme(isDark ? 'light' : 'dark');
     }
 
@@ -142,6 +136,7 @@
     function toggleMobileMenu(forceOpen) {
       const menu = document.getElementById('primary-navigation');
       const button = document.getElementById('mobile-menu-btn');
+      if (!menu || !button) return;
       const isOpen = !menu.classList.contains('hidden');
       const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !isOpen;
       menu.classList.toggle('hidden', !shouldOpen);
@@ -159,8 +154,8 @@
       const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !isOpen;
       panel.classList.toggle('hidden', !shouldOpen);
       button.setAttribute('aria-expanded', String(shouldOpen));
-      button.classList.toggle('border-ma-red-hover', shouldOpen);
-      button.classList.toggle('text-ma-red-700', shouldOpen);
+      button.classList.toggle('border-ma-heritage-red-hover', shouldOpen);
+      button.classList.toggle('text-ma-heritage-red-700', shouldOpen);
       button.classList.toggle('dark:text-red-400', shouldOpen);
       if (chevron) chevron.classList.toggle('rotate-180', shouldOpen);
     }
@@ -337,14 +332,16 @@
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const styles = {
-        success: 'bg-ma-green-800 border-ma-green-600 text-white',
-        info: 'bg-ma-slate-900 border-ma-ocean-500 text-white',
-        error: 'bg-ma-red-700 border-ma-red-500 text-white'
+        success: 'bg-ma-royal-green-800 border-ma-royal-green-600 text-white',
+        info: 'bg-ma-atlas-slate-900 border-ma-ocean-blue-500 text-white',
+        warning: 'bg-amber-600 border-amber-400 text-white',
+        error: 'bg-ma-heritage-red-700 border-ma-heritage-red-500 text-white'
       };
       toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-ma-gold-400"></span><span>${message}</span>`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-ma-sahara-gold-400"></span><span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
@@ -371,33 +368,89 @@
     }
 
     // 4. Interactions formulaires & table
-    function simulateFileUpload() {
-      const list = document.getElementById('uploaded-files-list');
-      const div = document.createElement('div');
-      div.className = 'flex items-center justify-between p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs';
-      div.innerHTML = `<span class="font-medium flex items-center gap-2"><i data-lucide="file-check" class="w-4 h-4 text-ma-green-700"></i> Justificatif_${Math.floor(Math.random()*900+100)}.pdf (850 Ko) — Validé</span><button onclick="this.parentElement.remove()" class="text-ma-slate-400 hover:text-red-600"><i data-lucide="x" class="w-4 h-4"></i></button>`;
-      list.appendChild(div);
-      lucide.createIcons();
-      showToast('Fichier téléversé avec succès', 'success');
+    function openFileUploadPicker(inputId) {
+      const input = document.getElementById(inputId || 'file-upload-input-default');
+      if (input) input.click();
     }
 
-    function togglePasswordVisibility(id) {
+    function handleFileUploadChange(input, listId, lang) {
+      const list = document.getElementById(listId || 'uploaded-files-list');
+      if (!input || !input.files || !input.files.length || !list) return;
+      Array.from(input.files).forEach((file) => {
+        const kb = Math.max(1, Math.round(file.size / 1024));
+        const sizeText = kb >= 1024 ? `${(kb / 1024).toFixed(1)} ${lang === 'ar' ? 'ميغابايت' : 'Mo'}` : `${kb} ${lang === 'ar' ? 'كيلوبايت' : 'Ko'}`;
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between gap-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs';
+        const left = document.createElement('span');
+        left.className = 'font-medium flex items-center gap-2 min-w-0 truncate';
+        left.innerHTML = '<i data-lucide="file-check" class="w-4 h-4 text-ma-royal-green-700 shrink-0"></i>';
+        const nameNode = document.createElement('span');
+        nameNode.className = 'truncate';
+        nameNode.textContent = `${file.name} (${sizeText}) — ${lang === 'ar' ? 'مقبول' : 'Validé'}`;
+        left.appendChild(nameNode);
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'text-ma-atlas-slate-400 hover:text-red-600 shrink-0 gov-focus rounded';
+        rm.setAttribute('aria-label', lang === 'ar' ? 'حذف الملف' : 'Supprimer le fichier');
+        rm.innerHTML = '<i data-lucide="x" class="w-4 h-4"></i>';
+        rm.addEventListener('click', () => div.remove());
+        div.appendChild(left);
+        div.appendChild(rm);
+        list.appendChild(div);
+      });
+      input.value = '';
+      if (window.lucide && typeof window.lucide.createIcons === 'function') lucide.createIcons();
+      showToast(lang === 'ar' ? 'تم تحميل الملف بنجاح' : 'Fichier téléversé avec succès', 'success');
+    }
+
+    function simulateFileUpload(listId, lang) {
+      const list = document.getElementById(listId || 'uploaded-files-list');
+      if (!list) return;
+      const div = document.createElement('div');
+      div.className = 'flex items-center justify-between p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs';
+      div.innerHTML = `<span class="font-medium flex items-center gap-2"><i data-lucide="file-check" class="w-4 h-4 text-ma-royal-green-700 shrink-0"></i> Justificatif_${Math.floor(Math.random()*900+100)}.pdf (850 Ko) — ${lang === 'ar' ? 'مقبول' : 'Validé'}</span><button type="button" onclick="this.parentElement.remove()" class="text-ma-atlas-slate-400 hover:text-red-600" aria-label="Supprimer"><i data-lucide="x" class="w-4 h-4"></i></button>`;
+      list.appendChild(div);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') lucide.createIcons();
+      showToast(lang === 'ar' ? 'تم تحميل الملف بنجاح' : 'Fichier téléversé avec succès', 'success');
+    }
+
+    function togglePasswordVisibility(id, btn) {
       const inp = document.getElementById(id || 'demo-password');
-      inp.type = inp.type === 'password' ? 'text' : 'password';
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      const toggleBtn = btn || (inp.parentElement && inp.parentElement.querySelector('button[aria-label]'));
+      if (toggleBtn) {
+        const isRtl = !!toggleBtn.closest('[dir="rtl"]');
+        toggleBtn.setAttribute('aria-pressed', String(show));
+        toggleBtn.setAttribute('aria-label', isRtl ? (show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور') : (show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'));
+        const oldIcon = toggleBtn.querySelector('svg, i[data-lucide]');
+        if (oldIcon) {
+          const newIcon = document.createElement('i');
+          newIcon.setAttribute('data-lucide', show ? 'eye-off' : 'eye');
+          newIcon.className = 'w-4 h-4';
+          newIcon.setAttribute('aria-hidden', 'true');
+          oldIcon.replaceWith(newIcon);
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            lucide.createIcons({ nodes: [toggleBtn] });
+          }
+        }
+      }
     }
 
     function checkPasswordStrength(val, labelId, lang) {
       const lbl = document.getElementById(labelId || 'pwd-strength-label');
+      if (!lbl) return;
       const ar = lang === 'ar';
       if (val.length >= 10) {
         lbl.textContent = ar ? 'القوة: عالية' : 'Robustesse : Élevée';
-        lbl.className = 'text-[11px] font-bold text-ma-green-700 dark:text-emerald-400';
+        lbl.className = 'text-[11px] font-bold text-ma-royal-green-700 dark:text-emerald-400';
       } else if (val.length >= 6) {
         lbl.textContent = ar ? 'القوة: متوسطة' : 'Robustesse : Moyenne';
         lbl.className = 'text-[11px] font-bold text-amber-600';
       } else {
         lbl.textContent = ar ? 'القوة: ضعيفة' : 'Robustesse : Faible';
-        lbl.className = 'text-[11px] font-bold text-ma-red-600';
+        lbl.className = 'text-[11px] font-bold text-ma-heritage-red-600';
       }
     }
 
@@ -420,12 +473,14 @@
     ];
 
     function renderAdminTable() {
-      const f = document.getElementById('table-status-filter').value;
+      const filterEl = document.getElementById('table-status-filter');
       const tbody = document.getElementById('admin-table-body');
+      if (!filterEl || !tbody) return;
+      const f = filterEl.value;
       const badges = {
-        'Validé': 'bg-emerald-50 text-emerald-800 border-emerald-200',
-        'En cours': 'bg-sky-50 text-sky-800 border-sky-200',
-        'Complément': 'bg-amber-50 text-amber-800 border-amber-200'
+        'Validé': 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+        'En cours': 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+        'Complément': 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800'
       };
       const rows = adminRecords.filter(r => f === 'ALL' || r.status === f);
       const pages = Math.max(1, Math.ceil(rows.length / TABLE_PAGE_SIZE));
@@ -437,21 +492,29 @@
           <td class="py-3 px-5 font-mono font-bold">${r.id}</td>
           <td class="py-3 px-5">${r.citizen}</td>
           <td class="py-3 px-5">${r.service}</td>
-          <td class="py-3 px-5 text-ma-slate-500">${r.region}</td>
-          <td class="py-3 px-5"><span class="px-2.5 py-0.5 text-[11px] font-bold border rounded-full ${badges[r.status] || ''}">${r.status}</span></td>
+          <td class="py-3 px-5 text-ma-atlas-slate-500">${r.region}</td>
+          <td class="py-3 px-5"><span class="inline-flex items-center px-2 py-0.5 text-[10px] leading-tight whitespace-nowrap font-bold border rounded-full ${badges[r.status] || ''}">${r.status}</span></td>
         </tr>
       `).join('');
-      document.getElementById('table-range-label').textContent = rows.length
-        ? `Affichage ${start + 1}–${Math.min(start + TABLE_PAGE_SIZE, rows.length)} sur ${rows.length} dossiers`
-        : 'Aucun dossier';
-      let nums = '';
-      for (let p = 1; p <= pages; p++) {
-        const cur = p === tablePageNum;
-        nums += `<button type="button" onclick="tableGoPage(${p})" class="w-8 h-8 text-[11px] font-bold rounded-lg border transition ${cur ? 'bg-ma-ocean-700 border-ma-ocean-700 text-white' : 'border-ma-slate-300 dark:border-slate-600 text-ma-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700'}"${cur ? ' aria-current="page"' : ''}>${p}</button>`;
+      const rangeLbl = document.getElementById('table-range-label');
+      if (rangeLbl) {
+        rangeLbl.textContent = rows.length
+          ? `Affichage ${start + 1}–${Math.min(start + TABLE_PAGE_SIZE, rows.length)} sur ${rows.length} dossiers`
+          : 'Aucun dossier';
       }
-      document.getElementById('table-page-numbers').innerHTML = nums;
-      document.getElementById('table-prev-btn').disabled = tablePageNum <= 1;
-      document.getElementById('table-next-btn').disabled = tablePageNum >= pages;
+      const pageNums = document.getElementById('table-page-numbers');
+      if (pageNums) {
+        let nums = '';
+        for (let p = 1; p <= pages; p++) {
+          const cur = p === tablePageNum;
+          nums += `<button type="button" onclick="tableGoPage(${p})" class="w-8 h-8 text-[11px] font-bold rounded-lg border transition ${cur ? 'bg-ma-ocean-blue-700 border-ma-ocean-blue-700 text-white' : 'border-ma-atlas-slate-300 dark:border-slate-600 text-ma-atlas-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700'}"${cur ? ' aria-current="page"' : ''}>${p}</button>`;
+        }
+        pageNums.innerHTML = nums;
+      }
+      const prevBtn = document.getElementById('table-prev-btn');
+      const nextBtn = document.getElementById('table-next-btn');
+      if (prevBtn) prevBtn.disabled = tablePageNum <= 1;
+      if (nextBtn) nextBtn.disabled = tablePageNum >= pages;
     }
 
     function tablePageStep(d) {
@@ -472,27 +535,41 @@
     function updateIncomeRange(changed) {
       const minEl = document.getElementById('income-min');
       const maxEl = document.getElementById('income-max');
+      const track = document.getElementById('income-range-track');
+      const out = document.getElementById('income-output');
+      if (!minEl || !maxEl || !track || !out) return;
       let lo = Number(minEl.value);
       let hi = Number(maxEl.value);
       if (lo > hi) {
         if (changed === 'min') { lo = hi; minEl.value = lo; }
         else if (changed === 'max') { hi = lo; maxEl.value = hi; }
       }
-      const span = Number(maxEl.max) - Number(minEl.min);
-      const pct = v => ((v - Number(minEl.min)) / span) * 100;
-      const track = document.getElementById('income-range-track');
+      const minLimit = Number(minEl.min);
+      const maxLimit = Number(maxEl.max);
+      const span = (maxLimit - minLimit) || 1;
+      const pct = v => ((v - minLimit) / span) * 100;
       track.style.left = pct(lo) + '%';
       track.style.width = (pct(hi) - pct(lo)) + '%';
+      if (lo === hi && lo >= maxLimit) {
+        minEl.style.zIndex = '4';
+        maxEl.style.zIndex = '3';
+      } else {
+        minEl.style.zIndex = changed === 'min' ? '4' : '3';
+        maxEl.style.zIndex = changed === 'min' ? '3' : '4';
+      }
       const fmt = v => Number(v).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ');
-      document.getElementById('income-output').textContent = fmt(lo) + ' – ' + fmt(hi) + ' DH';
+      out.textContent = fmt(lo) + ' – ' + fmt(hi) + ' DH';
     }
 
     function updateChildrenRange() {
       const el = document.getElementById('children-count');
-      const span = Number(el.max) - Number(el.min);
+      const track = document.getElementById('children-range-track');
+      const out = document.getElementById('children-count-output');
+      if (!el || !track || !out) return;
+      const span = (Number(el.max) - Number(el.min)) || 1;
       const pct = ((Number(el.value) - Number(el.min)) / span) * 100;
-      document.getElementById('children-range-track').style.width = pct + '%';
-      document.getElementById('children-count-output').textContent = el.value;
+      track.style.width = pct + '%';
+      out.textContent = el.value;
     }
 
     function exportTableCSV() {
@@ -509,11 +586,13 @@
     // 5. Modales (7.1 & 7.3)
     function openGovModal() {
       const m = document.getElementById('gov-modal');
+      if (!m) return;
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
     function closeGovModal() {
       const m = document.getElementById('gov-modal');
+      if (!m) return;
       m.classList.add('hidden');
       m.classList.remove('flex');
     } 
@@ -568,15 +647,14 @@
             Array.from(dotsBox.children).forEach((d, i) => {
               const active = i === index;
               d.style.width = active ? '24px' : '10px';
-              d.style.backgroundColor = active
-                ? (light ? '#ffffff' : '#006233')
-                : (light ? 'rgba(255,255,255,0.5)' : '#cbd5e1');
+              d.classList.toggle('ds-dot--light', light);
+              d.classList.toggle('is-active', active);
               d.setAttribute('aria-selected', active ? 'true' : 'false');
             });
           }
 
           slider.querySelectorAll('.ds-thumb').forEach((t, i) => {
-            t.classList.toggle('border-ma-green-700', i === index);
+            t.classList.toggle('border-ma-royal-green-700', i === index);
             t.classList.toggle('border-transparent', i !== index);
           });
         };
@@ -633,8 +711,11 @@
 
     function filterLayoutDocuments(language = 'fr') {
       const suffix = language === 'ar' ? '-ar' : '';
-      const query = document.getElementById(`layout-doc-search${suffix}`).value.trim().toLowerCase();
-      const category = document.getElementById(`layout-doc-category${suffix}`).value;
+      const sEl = document.getElementById(`layout-doc-search${suffix}`);
+      const cEl = document.getElementById(`layout-doc-category${suffix}`);
+      if (!sEl || !cEl) return;
+      const query = sEl.value.trim().toLowerCase();
+      const category = cEl.value;
       const rows = document.querySelectorAll(`#layout-doc-rows${suffix} tr`);
       let visibleCount = 0;
 
@@ -646,7 +727,8 @@
         if (isVisible) visibleCount++;
       });
 
-      document.getElementById(`layout-doc-empty${suffix}`).classList.toggle('hidden', visibleCount > 0);
+      const empty = document.getElementById(`layout-doc-empty${suffix}`);
+      if (empty) empty.classList.toggle('hidden', visibleCount > 0);
     }
 
     // Démonstration FAQ : sélection d'une catégorie, sans déplacement de page
@@ -659,22 +741,528 @@
         const active = el === btn;
         if (active) el.setAttribute('aria-current', 'true');
         else el.removeAttribute('aria-current');
-        el.classList.toggle('bg-ma-green-700', active);
+        el.classList.toggle('bg-ma-royal-green-700', active);
         el.classList.toggle('text-white', active);
         el.classList.toggle('shadow-sm', active);
         el.classList.toggle('border', !active);
-        el.classList.toggle('border-ma-slate-300', !active);
+        el.classList.toggle('border-ma-atlas-slate-300', !active);
         el.classList.toggle('dark:border-slate-600', !active);
-        el.classList.toggle('text-ma-slate-700', !active);
+        el.classList.toggle('text-ma-atlas-slate-700', !active);
         el.classList.toggle('dark:text-slate-300', !active);
-        el.classList.toggle('hover:bg-ma-slate-50', !active);
+        el.classList.toggle('hover:bg-ma-atlas-slate-50', !active);
         el.classList.toggle('dark:hover:bg-slate-800', !active);
       });
     });
+
+    // 8. Nouveaux helpers : Zone de texte, Autocomplétion (Combobox), Drawer, Progression, Résultats de recherche
+    function updateTextareaCounter(el, outId, max) {
+      const out = document.getElementById(outId);
+      if (!el || !out) return;
+      const limit = Number(max) || 500;
+      const len = el.value.length;
+      out.textContent = len + ' / ' + limit;
+      out.classList.toggle('text-ma-heritage-red-600', len >= limit);
+      out.classList.toggle('text-amber-600', len >= limit * 0.85 && len < limit);
+    }
+
+    function toggleComboboxList(lang, forceOpen) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const list = document.getElementById('combobox-list' + suffix);
+      const input = document.getElementById('combobox-input' + suffix);
+      if (!list || !input) return;
+      const open = typeof forceOpen === 'boolean' ? forceOpen : list.classList.contains('hidden');
+      list.classList.toggle('hidden', !open);
+      input.setAttribute('aria-expanded', String(open));
+    }
+
+    function filterCombobox(lang) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const input = document.getElementById('combobox-input' + suffix);
+      const list = document.getElementById('combobox-list' + suffix);
+      const empty = document.getElementById('combobox-empty' + suffix);
+      if (!input || !list) return;
+      const q = input.value.trim().toLowerCase();
+      let count = 0;
+      list.querySelectorAll('[data-combobox-option]').forEach((opt) => {
+        const match = !q || opt.textContent.toLowerCase().includes(q);
+        opt.classList.toggle('hidden', !match);
+        if (match) count++;
+      });
+      if (empty) empty.classList.toggle('hidden', count > 0);
+      list.classList.remove('hidden');
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    function selectComboboxOption(lang, value) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const input = document.getElementById('combobox-input' + suffix);
+      const list = document.getElementById('combobox-list' + suffix);
+      const chosen = document.getElementById('combobox-selected' + suffix);
+      if (input) {
+        input.value = value;
+        input.setAttribute('aria-expanded', 'false');
+      }
+      if (list) list.classList.add('hidden');
+      if (chosen) chosen.textContent = value;
+      showToast((lang === 'ar' ? 'تم اختيار : ' : 'Sélection confirmée : ') + value, 'success');
+    }
+
+    function openGovDrawer(lang) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const drawer = document.getElementById('gov-drawer' + suffix) || document.getElementById('gov-drawer');
+      if (!drawer) return;
+      if (drawer._closeTimer) {
+        clearTimeout(drawer._closeTimer);
+        drawer._closeTimer = null;
+      }
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        void drawer.offsetWidth;
+      }
+      window.requestAnimationFrame(() => drawer.classList.add('is-open'));
+    }
+
+    function closeGovDrawer(lang) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const drawer = document.getElementById('gov-drawer' + suffix) || document.getElementById('gov-drawer');
+      if (!drawer || drawer.classList.contains('hidden')) return;
+      drawer.classList.remove('is-open');
+      if (drawer._closeTimer) clearTimeout(drawer._closeTimer);
+      drawer._closeTimer = setTimeout(() => {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+        drawer._closeTimer = null;
+      }, 340);
+    }
+
+    function filterSearchDemoResults(lang) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const queryEl = document.getElementById('search-demo-query' + suffix);
+      const rubricEl = document.getElementById('search-demo-rubric' + suffix);
+      const listEl = document.getElementById('search-results-list' + suffix);
+      const countEl = document.getElementById('search-demo-count' + suffix);
+      const emptyEl = document.getElementById('search-filter-empty' + suffix);
+      if (!listEl) return;
+
+      const q = (queryEl ? queryEl.value : '').trim().toLowerCase();
+      const rubric = rubricEl ? rubricEl.value : '';
+      const items = listEl.querySelectorAll('.search-demo-item');
+      let visible = 0;
+
+      items.forEach((item) => {
+        const text = ((item.getAttribute('data-keywords') || '') + ' ' + item.textContent).toLowerCase();
+        const matchesQuery = !q || text.includes(q);
+        const matchesRubric = !rubric || item.getAttribute('data-rubric') === rubric;
+        const show = matchesQuery && matchesRubric;
+        item.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+      if (countEl) {
+        if (lang === 'ar') {
+          countEl.textContent = visible + (visible <= 1 ? ' نتيجة مطابقة' : ' نتائج مطابقة') + (q ? ' لعبارة « ' + queryEl.value.trim() + ' »' : '');
+        } else {
+          countEl.textContent = visible + (visible <= 1 ? ' résultat affiché' : ' résultats affichés') + (q ? ' pour « ' + queryEl.value.trim() + ' »' : '');
+        }
+      }
+    }
+
+    function resetSearchDemo(lang) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const queryEl = document.getElementById('search-demo-query' + suffix);
+      const rubricEl = document.getElementById('search-demo-rubric' + suffix);
+      if (queryEl) queryEl.value = '';
+      if (rubricEl) rubricEl.value = '';
+      filterSearchDemoResults(lang);
+      showToast(lang === 'ar' ? 'تمت إعادة ضبط معايير البحث' : 'Critères de recherche réinitialisés', 'info');
+    }
+
+    // 9. Parité interactive avec site.js (Dropdowns 1.6, Switch 2.5, Flatpickr 2.9, Téléphone 2.14, Créneaux 2.15, Summary 3.11, Empty 4.9, Onglets 5.2)
+    function isDsMenuHidden(menu) {
+      return !menu || menu.hidden || menu.classList.contains('hidden');
+    }
+
+    function setDsMenuOpen(btn, menu, open) {
+      if (btn) btn.setAttribute('aria-expanded', String(!!open));
+      if (menu) {
+        menu.hidden = !open;
+        menu.classList.toggle('hidden', !open);
+      }
+    }
+
+    function getDsTrigger(wrap) {
+      return wrap && (wrap.querySelector('[data-ds-dropdown-trigger]') || wrap.querySelector('[aria-haspopup="menu"]'));
+    }
+
+    function closeAllDsDropdowns(exceptWrap) {
+      document.querySelectorAll('[data-ds-dropdown]').forEach((wrap) => {
+        if (exceptWrap && wrap === exceptWrap) return;
+        setDsMenuOpen(getDsTrigger(wrap), wrap.querySelector('[data-ds-dropdown-menu]'), false);
+      });
+    }
+
+    function toggleDsDropdown(btn, event) {
+      if (event) event.stopPropagation();
+      const wrap = btn && btn.closest('[data-ds-dropdown]');
+      if (!wrap) return;
+      const menu = wrap.querySelector('[data-ds-dropdown-menu]');
+      if (!menu) return;
+      const willOpen = isDsMenuHidden(menu);
+      closeAllDsDropdowns(wrap);
+      setDsMenuOpen(btn, menu, willOpen);
+      if (willOpen) {
+        const firstItem = menu.querySelector('[role="menuitem"]:not([disabled])');
+        if (firstItem) firstItem.focus();
+      }
+    }
+
+    function selectDsDropdownAction(item, feedbackOrLabel, maybeLabel, maybeLang) {
+      const wrap = item && item.closest('[data-ds-dropdown]');
+      const hasSeparate = typeof maybeLabel === 'string';
+      const feedbackId = hasSeparate ? feedbackOrLabel : null;
+      const label = hasSeparate ? maybeLabel : feedbackOrLabel;
+      const lang = maybeLang || ((item && item.closest('[dir="rtl"]')) ? 'ar' : 'fr');
+      closeAllDsDropdowns();
+      const trigger = getDsTrigger(wrap);
+      if (trigger) trigger.focus();
+      let out = feedbackId ? document.getElementById(feedbackId) : null;
+      if (!out && wrap && wrap.parentElement) out = wrap.parentElement.querySelector('[data-ds-dropdown-status]');
+      if (out) out.textContent = label;
+      showToast((lang === 'ar' ? 'تم اختيار الإجراء : ' : 'Action déclenchée : ') + label, 'success');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target || !e.target.closest('[data-ds-dropdown]')) closeAllDsDropdowns();
+      ['', '-ar'].forEach((suffix) => {
+        const list = document.getElementById('combobox-list' + suffix);
+        const input = document.getElementById('combobox-input' + suffix);
+        if (!list || !input || list.classList.contains('hidden')) return;
+        const wrap = input.closest('.relative');
+        if (wrap && !wrap.contains(e.target)) {
+          list.classList.add('hidden');
+          input.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    function toggleDemoSwitch(btn, lang) {
+      if (!btn || btn.disabled) return;
+      const next = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', String(next));
+      btn.classList.toggle('bg-ma-royal-green-700', next);
+      btn.classList.toggle('bg-ma-atlas-slate-300', !next);
+      btn.classList.toggle('dark:bg-slate-600', !next);
+      const knob = btn.querySelector('[data-switch-knob]') || btn.querySelector('span');
+      const isRtl = lang === 'ar' || !!btn.closest('[dir="rtl"]');
+      if (knob) {
+        knob.classList.remove('translate-x-5', '-translate-x-5');
+        if (next) knob.classList.add(isRtl ? '-translate-x-5' : 'translate-x-5');
+      }
+      const row = btn.closest('div');
+      const labelEl = row ? row.querySelector('[data-switch-label]') : null;
+      if (labelEl) {
+        labelEl.textContent = isRtl
+          ? (next ? '1. مفعّل (On)' : '1. متوقف (افتراضي)')
+          : (next ? '1. On (Activé)' : '1. Off (Default)');
+        labelEl.classList.toggle('text-ma-royal-green-700', next);
+        labelEl.classList.toggle('dark:text-emerald-400', next);
+        labelEl.classList.toggle('font-bold', next);
+      }
+    }
+
+    function initFlatpickrDemos() {
+      if (typeof window.flatpickr !== 'function') return;
+      const frLoc = (window.flatpickr.l10ns && window.flatpickr.l10ns.fr) || 'default';
+      const arLoc = (window.flatpickr.l10ns && window.flatpickr.l10ns.ar) || 'default';
+      function setupFp(id, opts, outId, emptyText, prefixText) {
+        const el = document.getElementById(id);
+        if (!el || el._flatpickr) return;
+        const out = outId ? document.getElementById(outId) : null;
+        opts.onChange = (_dates, dateStr) => {
+          if (out) out.textContent = dateStr ? (prefixText + dateStr) : emptyText;
+        };
+        window.flatpickr(el, opts);
+      }
+      setupFp('date-inline-fr', { inline: true, locale: frLoc, dateFormat: 'd/m/Y', defaultDate: 'today' }, 'date-inline-output-fr', 'Sélectionnez une date', 'Date sélectionnée : ');
+      setupFp('date-inline-ar', { inline: true, locale: arLoc, dateFormat: 'd/m/Y', defaultDate: 'today' }, 'date-inline-output-ar', 'اختر تاريخاً', 'التاريخ المختار : ');
+      setupFp('date-range-double-fr', { mode: 'range', showMonths: 2, locale: frLoc, dateFormat: 'd/m/Y' }, 'date-range-output-fr', 'Sélectionnez une date de début et de fin', 'Période : ');
+      setupFp('date-range-double-ar', { mode: 'range', showMonths: 2, locale: arLoc, dateFormat: 'd/m/Y' }, 'date-range-output-ar', 'اختر تاريخ البداية والنهاية', 'الفترة : ');
+    }
+
+    const PHONE_SPECS = {
+      '+212': { placeholder: '612345678', min: 9, max: 9, hintFr: 'Maroc (+212) : 9 chiffres après l’indicatif (06 / 07 / 05)', hintAr: 'المغرب (+212) : 9 أرقام بدون الصفر الأول (06 / 07 / 05)' },
+      '+33':  { placeholder: '612345678', min: 9, max: 9, hintFr: 'France (+33) : 9 chiffres sans le 0 initial', hintAr: 'فرنسا (+33) : 9 أرقام بدون الصفر الأول' },
+      '+34':  { placeholder: '612345678', min: 9, max: 9, hintFr: 'Espagne (+34) : 9 chiffres', hintAr: 'إسبانيا (+34) : 9 أرقام' },
+      '+32':  { placeholder: '470123456', min: 8, max: 9, hintFr: 'Belgique (+32) : 8 à 9 chiffres sans le 0 initial', hintAr: 'بلجيكا (+32) : 8 إلى 9 أرقام' },
+      '+39':  { placeholder: '3123456789', min: 9, max: 10, hintFr: 'Italie (+39) : 9 à 10 chiffres', hintAr: 'إيطاليا (+39) : 9 إلى 10 أرقام' }
+    };
+
+    function enforcePhoneKey(e) {
+      if (!e) return true;
+      if (e.ctrlKey || e.metaKey || e.altKey) return true;
+      const nav = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      if (nav.includes(e.key) || /^[0-9]$/.test(e.key)) return true;
+      e.preventDefault();
+      return false;
+    }
+
+    function restrictPhoneDigits(input) {
+      if (!input) return;
+      const cleaned = String(input.value || '').replace(/\D+/g, '');
+      if (input.value !== cleaned) input.value = cleaned;
+    }
+
+    function updatePhoneDemo(lang) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const codeEl = document.getElementById('phone-country' + suffix);
+      const inputEl = document.getElementById('phone-number' + suffix);
+      const hintEl = document.getElementById('phone-hint' + suffix);
+      const statusEl = document.getElementById('phone-status' + suffix);
+      if (!codeEl || !inputEl) return;
+      restrictPhoneDigits(inputEl);
+      const code = codeEl.value || '+212';
+      const spec = PHONE_SPECS[code] || PHONE_SPECS['+212'];
+      inputEl.placeholder = spec.placeholder;
+      if (hintEl) hintEl.textContent = lang === 'ar' ? spec.hintAr : spec.hintFr;
+      const digits = inputEl.value.replace(/\D+/g, '').replace(/^0/, '');
+      if (!digits) {
+        if (statusEl) {
+          statusEl.textContent = lang === 'ar' ? 'في انتظار إدخال الرقم...' : 'En attente de saisie';
+          statusEl.className = 'text-[11px] font-medium text-ma-atlas-slate-500 dark:text-slate-400';
+        }
+        return;
+      }
+      const valid = digits.length >= spec.min && digits.length <= spec.max;
+      if (statusEl) {
+        statusEl.textContent = valid
+          ? ((lang === 'ar' ? 'صيغة معتمدة : ' : 'Format E.164 valide : ') + code + ' ' + digits)
+          : (lang === 'ar' ? `أدخل ${spec.min} أرقام (${digits.length} حالياً)` : `Saisissez ${spec.min}${spec.max > spec.min ? '–' + spec.max : ''} chiffres (${digits.length} saisis)`);
+        statusEl.className = valid
+          ? 'text-[11px] font-bold text-ma-royal-green-700 dark:text-emerald-400'
+          : 'text-[11px] font-bold text-amber-600 dark:text-amber-400';
+      }
+    }
+
+    function filterTimeSlotPeriod(lang, period, tabBtn) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const wrap = document.getElementById('timeslot-grid' + suffix);
+      if (!wrap) return;
+      if (tabBtn && tabBtn.parentElement) {
+        tabBtn.parentElement.querySelectorAll('[data-period-btn]').forEach((b) => {
+          const on = b === tabBtn;
+          b.setAttribute('aria-pressed', String(on));
+          b.classList.toggle('bg-ma-royal-green-700', on);
+          b.classList.toggle('text-white', on);
+          b.classList.toggle('bg-ma-atlas-slate-100', !on);
+          b.classList.toggle('dark:bg-slate-800', !on);
+          b.classList.toggle('text-ma-atlas-slate-700', !on);
+          b.classList.toggle('dark:text-slate-300', !on);
+        });
+      }
+      wrap.querySelectorAll('[data-slot-period]').forEach((slot) => {
+        const show = period === 'all' || slot.getAttribute('data-slot-period') === period;
+        slot.classList.toggle('hidden', !show);
+      });
+    }
+
+    function selectTimeSlot(btn, lang) {
+      if (!btn || btn.disabled) return;
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const isAr = lang === 'ar';
+      const group = btn.closest('[role="radiogroup"]');
+      if (group) {
+        group.querySelectorAll('[role="radio"]:not([disabled])').forEach((r) => {
+          const on = r === btn;
+          r.setAttribute('aria-checked', String(on));
+          r.classList.toggle('border-ma-royal-green-700', on);
+          r.classList.toggle('bg-ma-royal-green-50', on);
+          r.classList.toggle('dark:bg-emerald-950/60', on);
+          r.classList.toggle('text-ma-royal-green-800', on);
+          r.classList.toggle('dark:text-emerald-200', on);
+          r.classList.toggle('ring-2', on);
+          r.classList.toggle('ring-ma-royal-green-700/25', on);
+          r.classList.toggle('border-ma-atlas-slate-200', !on);
+          r.classList.toggle('dark:border-slate-700', !on);
+          r.classList.toggle('bg-white', !on);
+          r.classList.toggle('dark:bg-slate-800', !on);
+          const badge = r.querySelector('[data-slot-badge]');
+          if (badge) {
+            badge.textContent = isAr ? (on ? 'مختار' : 'متاح') : (on ? 'Sélectionné' : 'Disponible');
+            badge.className = on
+              ? 'mt-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-ma-royal-green-700 text-white'
+              : 'mt-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 dark:bg-emerald-950/70 text-ma-royal-green-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+          }
+        });
+      }
+      const val = btn.getAttribute('data-slot-value') || btn.textContent.trim();
+      const out = document.getElementById('timeslot-selected' + suffix);
+      if (out) out.textContent = val;
+      showToast((isAr ? 'تم حجز الموعد : ' : 'Créneau sélectionné : ') + val, 'success');
+    }
+
+    function toggleSummaryEdit(key, editing) {
+      const viewEl = document.getElementById('summary-view-' + key);
+      const editEl = document.getElementById('summary-edit-' + key);
+      if (!viewEl || !editEl) return;
+      viewEl.classList.toggle('hidden', !!editing);
+      editEl.classList.toggle('hidden', !editing);
+      if (editing) editEl.querySelector('input')?.focus();
+    }
+
+    function saveSummaryEdit(key, lang) {
+      const editEl = document.getElementById('summary-edit-' + key);
+      const valueEl = document.getElementById('summary-val-' + key);
+      const inputEl = editEl ? editEl.querySelector('input') : null;
+      if (inputEl && valueEl && inputEl.value.trim()) valueEl.textContent = inputEl.value.trim();
+      toggleSummaryEdit(key, false);
+      showToast(lang === 'ar' ? 'تم تحديث المعطى بنجاح' : 'Information mise à jour dans le récapitulatif', 'success');
+    }
+
+    const EMPTY_SCENARIOS = {
+      fr: {
+        demandes: { title: 'Aucune démarche en cours', desc: 'Vous n’avez déposé aucun dossier sur le guichet unique pour le moment. Commencez une nouvelle demande en ligne .', primary: 'Déposer une demande', secondary: 'Consulter le guide' },
+        notifications: { title: 'Boîte de réception à jour', desc: 'Aucune alerte ou notification administrative non lue. Les prochains récépissés horodatés apparaîtront automatiquement ici.', primary: 'Actualiser le flux', secondary: 'Paramètres d’alerte' },
+        filtre: { title: 'Aucun dossier pour ces filtres', desc: 'La combinaison de statut et de période sélectionnée ne retourne aucun résultat dans le registre.', primary: 'Réinitialiser les filtres', secondary: 'Exporter tout le registre' }
+      },
+      ar: {
+        demandes: { title: 'لا توجد أي طلبات جارية حالياً', desc: 'لم تقم بإيداع أي ملف على البوابة الموحدة حتى الآن. يمكنك بدء طلب إلكتروني جديد خلال 3 دقائق.', primary: 'إيداع طلب جديد', secondary: 'الاطلاع على الدليل' },
+        notifications: { title: 'صندوق الإشعارات محدّث بالكامل', desc: 'لا توجد إشعارات أو تنبيهات غير مقروءة. ستظهر وصولات الإيداع المؤرخة هنا تلقائياً فور صدورها.', primary: 'تحديث الإشعارات', secondary: 'إعدادات التنبيه' },
+        filtre: { title: 'لا توجد ملفات مطابقة لمعايير الفرز', desc: 'مجموعة معايير الحالة والفترة المختارة لا تطابق أي سجل في قاعدة البيانات الحالية.', primary: 'إعادة ضبط الفلاتر', secondary: 'عرض السجل الكامل' }
+      }
+    };
+
+    function setEmptyStateScenario(lang, key, btn) {
+      const suffix = lang === 'ar' ? '-ar' : '';
+      const data = (EMPTY_SCENARIOS[lang] && EMPTY_SCENARIOS[lang][key]) || EMPTY_SCENARIOS.fr.demandes;
+      const titleEl = document.getElementById('empty-state-title' + suffix);
+      const descEl = document.getElementById('empty-state-desc' + suffix);
+      const priEl = document.getElementById('empty-state-pri' + suffix);
+      const secEl = document.getElementById('empty-state-sec' + suffix);
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (priEl) priEl.textContent = data.primary;
+      if (secEl) secEl.textContent = data.secondary;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('[data-empty-tab]').forEach((b) => {
+          const on = b === btn;
+          b.setAttribute('aria-pressed', String(on));
+          b.classList.toggle('bg-ma-heritage-red-600', on);
+          b.classList.toggle('text-white', on);
+          b.classList.toggle('bg-ma-atlas-slate-100', !on);
+          b.classList.toggle('dark:bg-slate-800', !on);
+          b.classList.toggle('text-ma-atlas-slate-700', !on);
+          b.classList.toggle('dark:text-slate-300', !on);
+        });
+      }
+    }
+
+    function initInteractiveTabs() {
+      document.querySelectorAll('[data-ds-tabs]').forEach((tablist) => {
+        if (tablist.dataset.tabsReady === '1') return;
+        tablist.dataset.tabsReady = '1';
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const style = tablist.getAttribute('data-ds-tabs') || 'green';
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((t) => {
+              const on = t === tab;
+              t.setAttribute('aria-selected', String(on));
+              t.classList.remove('border-ma-atlas-slate-300', 'bg-ma-atlas-slate-50', 'dark:bg-slate-800', 'bg-ma-heritage-red-50', 'bg-ma-royal-green-50', 'border-ma-heritage-red-300', 'border-ma-royal-green-300', 'text-ma-atlas-slate-900', 'text-ma-heritage-red-900', 'text-ma-royal-green-900', 'dark:text-white');
+              if (style === 'ocean') {
+                t.classList.toggle('border-ma-ocean-blue-700', on);
+                t.classList.toggle('text-ma-ocean-blue-700', on);
+                t.classList.toggle('dark:text-sky-400', on);
+                t.classList.toggle('bg-ma-ocean-blue-50/40', on);
+                t.classList.toggle('dark:bg-sky-950/40', on);
+                t.classList.toggle('font-bold', on);
+                t.classList.toggle('border-transparent', !on);
+                t.classList.toggle('text-ma-atlas-slate-500', !on);
+                t.classList.toggle('font-semibold', !on);
+              } else if (style === 'red') {
+                t.classList.toggle('border-ma-heritage-red-700', on);
+                t.classList.toggle('text-ma-heritage-red-700', on);
+                t.classList.toggle('dark:text-red-400', on);
+                t.classList.toggle('bg-ma-heritage-red-50/40', on);
+                t.classList.toggle('dark:bg-red-950/40', on);
+                t.classList.toggle('font-bold', on);
+                t.classList.toggle('border-transparent', !on);
+                t.classList.toggle('text-ma-atlas-slate-500', !on);
+                t.classList.toggle('font-semibold', !on);
+              } else {
+                t.classList.toggle('border-ma-royal-green-700', on);
+                t.classList.toggle('text-ma-royal-green-700', on);
+                t.classList.toggle('dark:text-emerald-400', on);
+                t.classList.toggle('bg-ma-royal-green-50/40', on);
+                t.classList.toggle('dark:bg-emerald-950/40', on);
+                t.classList.toggle('font-bold', on);
+                t.classList.toggle('border-transparent', !on);
+                t.classList.toggle('text-ma-atlas-slate-500', !on);
+                t.classList.toggle('font-semibold', !on);
+              }
+            });
+          });
+        });
+      });
+    }
+
+    function toggleDsTooltip(btn) {
+      if (!btn) return;
+      const tipId = btn.getAttribute('aria-describedby') || btn.getAttribute('aria-controls');
+      let tip = tipId ? document.getElementById(tipId) : null;
+      if (!tip) {
+        const wrap = btn.closest('[data-ds-tooltip-wrap]');
+        if (wrap) tip = wrap.querySelector('[role="tooltip"]');
+      }
+      if (!tip) return;
+      const willShow = tip.classList.contains('hidden');
+      tip.classList.toggle('hidden', !willShow);
+      btn.setAttribute('aria-expanded', String(willShow));
+    }
+
+    function saveCookiePrefs(status, lang) {
+      const isAr = lang === 'ar';
+      const badgeFr = document.getElementById('cookie-status-badge');
+      const badgeAr = document.getElementById('cookie-status-badge-ar');
+      if (badgeFr) {
+        badgeFr.textContent = isAr
+          ? (status === 'الأساسية فقط' ? 'Essentiels uniquement' : 'Configuré')
+          : status;
+      }
+      if (badgeAr) {
+        badgeAr.textContent = isAr
+          ? status
+          : (status === 'Essentiels uniquement' ? 'الأساسية فقط' : 'تم الإعداد');
+      }
+      showToast((isAr ? 'تم حفظ تفضيلات ملفات الارتباط : ' : 'Préférences cookies enregistrées : ') + status, 'success');
+    }
+
+    function openCookieModal() {
+      const m = document.getElementById('cookie-modal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCookieModal() {
+      const m = document.getElementById('cookie-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
 
     document.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         document.getElementById('component-search')?.focus();
       }
+      if (e.key === 'Escape') {
+        closeGovModal();
+        closeCookieModal();
+        closeGovDrawer();
+        closeGovDrawer('ar');
+        closeAllDsDropdowns();
+      }
     });
+

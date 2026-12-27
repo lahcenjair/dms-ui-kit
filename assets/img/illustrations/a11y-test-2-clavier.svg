@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" fill="none">
+  <rect x="6" y="6" width="248" height="98" rx="12" fill="#FBF8F1" stroke="#E2CE9B" stroke-width="1.5"/>
+  <rect x="18" y="16" width="224" height="78" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <!-- Focus path connecting keycaps -->
+  <path d="M72 41h36m34 0h36" stroke="#C5A059" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <rect x="28" y="27" width="46" height="28" rx="7" fill="#006233" stroke="#C5A059" stroke-width="2.5"/>
+  <text x="51" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#FFFFFF">Tab</text>
+  <rect x="108" y="27" width="52" height="28" rx="7" fill="#0F4C81"/>
+  <text x="134" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">Enter</text>
+  <rect x="180" y="27" width="50" height="28" rx="7" fill="#FDF2F2" stroke="#C1272D" stroke-width="1.8"/>
+  <text x="205" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#C1272D">Esc</text>
+  <!-- Tab order pills -->
+  <rect x="28" y="65" width="60" height="18" rx="9" fill="#ECFDF5" stroke="#006233"/>
+  <text x="58" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#006233">1 · Lien</text>
+  <rect x="96" y="65" width="66" height="18" rx="9" fill="#EFF6FF" stroke="#0F4C81"/>
+  <text x="129" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#0F4C81">2 · Champ</text>
+  <rect x="170" y="65" width="60" height="18" rx="9" fill="#FBF8F1" stroke="#C5A059"/>
+  <text x="200" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#82642D">3 · CTA</text>
+</svg>

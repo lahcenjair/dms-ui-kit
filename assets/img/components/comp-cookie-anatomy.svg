@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie du bandeau cookies CNDP">
+  <defs>
+    <pattern id="grid-comp-cookie" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-cookie)"/>
+  
+    <rect x="66" y="54" width="428" height="112" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="86" y="70" width="110" height="20" rx="10" fill="#EFF6FF"/>
+    <text x="141" y="84" text-anchor="middle" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">CNDP · Loi 09-08</text>
+    <text x="86" y="110" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Gestion de vos témoins de connexion</text>
+    <text x="86" y="128" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Mesure d'audience anonymisée soumise à votre accord.</text>
+    <rect x="86" y="138" width="110" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="141" y="153" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Tout refuser</text>
+    <rect x="206" y="138" width="110" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="261" y="153" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">Personnaliser</text>
+    <rect x="326" y="138" width="118" height="22" rx="6" fill="#006233"/>
+    <text x="385" y="153" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Tout accepter</text>
+    <line x1="141" y1="70" x2="141" y2="42" stroke="#0F4C81" stroke-width="1.5"/><circle cx="141" cy="30" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="141" y="34" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="157" y="34" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Badge CNDP</text>
+    <line x1="300" y1="104" x2="330" y2="34" stroke="#006233" stroke-width="1.5"/><circle cx="340" cy="30" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="340" y="34" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="356" y="34" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Information claire</text>
+    <line x1="141" y1="160" x2="141" y2="180" stroke="#0F172A" stroke-width="1.5"/><circle cx="141" cy="192" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="141" y="196" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="157" y="196" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Refus symétrique</text>
+    <line x1="320" y1="160" x2="320" y2="180" stroke="#82642D" stroke-width="1.5"/><circle cx="320" cy="192" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="320" y="196" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="336" y="196" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Choix granulaires</text>
+  
+</svg>

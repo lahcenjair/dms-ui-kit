@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Polices de caractères — chargement centralisé
+   Plus Jakarta Sans (Latin), Cairo & Noto Kufi Arabic (Arabe),
+   Noto Sans Tifinagh (Amazigh), JetBrains Mono
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=JetBrains+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Tifinagh&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+:root {
+  /* Palettes : assets/css/colors.css — thème clair/sombre et tokens neutres : assets/css/themes.css */
+
+  --ma-font-latin: "Plus Jakarta Sans", sans-serif;
+  --ma-font-arabic: "Cairo", "Noto Kufi Arabic", sans-serif;
+  --ma-font-tifinagh: "Noto Sans Tifinagh", sans-serif;
+  --ma-font-mono: "JetBrains Mono", monospace;
+}

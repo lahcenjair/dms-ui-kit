@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Illustration graphique : Vert Souverain, oasis, palmiers et cèdres">
+  <defs>
+    <linearGradient id="sky-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#35C48B"/>
+      <stop offset="58%" stop-color="#9BE8C5"/>
+      <stop offset="100%" stop-color="#ECFCF4"/>
+    </linearGradient>
+    <linearGradient id="oasis-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <!-- Ciel clair printanier -->
+  <rect width="640" height="340" fill="url(#sky-green)"/>
+
+  <!-- Soleil doux -->
+  <circle cx="148" cy="96" r="34" fill="#FFFDF5" opacity="0.92"/>
+
+  <!-- Nuages -->
+  <g fill="#FFFFFF" opacity="0.88">
+    <rect x="278" y="64" width="128" height="18" rx="9"/>
+    <circle cx="322" cy="60" r="17"/>
+    <circle cx="358" cy="57" r="13"/>
+    <rect x="468" y="92" width="102" height="15" rx="7.5"/>
+    <circle cx="512" cy="88" r="14"/>
+  </g>
+
+  <!-- Étoile chérifienne discrète en filigrane dans le ciel -->
+  <polygon points="320,104 328,128 353,128 333,143 341,167 320,152 299,167 307,143 287,128 312,128" fill="none" stroke="#006233" stroke-width="3.5" stroke-linejoin="round" opacity="0.16"/>
+
+  <!-- Collines arrondies de la vallée du Draâ -->
+  <path d="M0 212 C120 148 250 182 362 214 C462 242 548 164 640 190 L640 340 L0 340 Z" fill="#1E8A58"/>
+  <path d="M0 232 C152 178 294 268 446 218 C528 192 590 218 640 206 L640 340 L0 340 Z" fill="#006233"/>
+
+  <!-- Cèdres géométriques en fond -->
+  <g fill="#004D28">
+    <polygon points="222,226 238,184 254,226"/>
+    <polygon points="246,232 260,196 274,232"/>
+    <polygon points="392,228 408,186 424,228"/>
+    <polygon points="418,224 432,190 446,224"/>
+  </g>
+
+  <!-- Rivière / bassin d'oasis sinueux -->
+  <path d="M0 282 C110 264 198 296 312 276 C418 258 518 298 640 272 L640 318 C520 340 412 296 300 314 C192 332 96 302 0 322 Z" fill="url(#oasis-water)"/>
+  <g stroke="#CCFBF1" stroke-width="2.5" stroke-linecap="round" opacity="0.72">
+    <line x1="78" y1="292" x2="128" y2="290"/>
+    <line x1="256" y1="294" x2="318" y2="288"/>
+    <line x1="468" y1="292" x2="526" y2="288"/>
+  </g>
+
+  <!-- Berges vert clair premier plan -->
+  <path d="M0 248 C96 236 164 268 232 276 C140 282 68 270 0 282 Z" fill="#10B981"/>
+  <path d="M406 274 C488 252 562 246 640 256 V274 C554 294 476 286 406 274 Z" fill="#10B981"/>
+  <path d="M0 316 C128 294 252 338 394 314 C500 296 574 318 640 310 V340 H0 Z" fill="#004D28"/>
+
+  <!-- Palmiers d'oasis à gauche -->
+  <g>
+    <path d="M98 266 Q88 206 106 146" fill="none" stroke="#6E4E2E" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#006233">
+      <path d="M106 146 Q68 122 36 148 Q74 142 106 146 Z"/>
+      <path d="M106 146 Q64 150 48 182 Q78 160 106 146 Z"/>
+      <path d="M106 146 Q104 102 142 96 Q116 122 106 146 Z"/>
+      <path d="M106 146 Q146 118 178 142 Q142 138 106 146 Z"/>
+      <path d="M106 146 Q148 152 162 184 Q134 162 106 146 Z"/>
+    </g>
+    <path d="M106 146 Q74 128 46 148" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+    <path d="M106 146 Q138 126 168 142" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Palmier d'oasis à droite -->
+  <g>
+    <path d="M542 262 Q554 210 538 162" fill="none" stroke="#6E4E2E" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#004D28">
+      <path d="M538 162 Q504 142 478 166 Q510 158 538 162 Z"/>
+      <path d="M538 162 Q506 172 496 198 Q518 176 538 162 Z"/>
+      <path d="M538 162 Q536 122 572 118 Q548 140 538 162 Z"/>
+      <path d="M538 162 Q576 140 602 162 Q570 156 538 162 Z"/>
+      <path d="M538 162 Q572 172 582 198 Q560 176 538 162 Z"/>
+    </g>
+    <path d="M538 162 Q568 146 594 162" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

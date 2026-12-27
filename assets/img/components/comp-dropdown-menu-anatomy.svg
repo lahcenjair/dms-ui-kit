@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie du menu d'actions (Dropdown)">
+  <defs>
+    <pattern id="grid-comp-dropdown-menu" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-dropdown-menu)"/>
+  <rect x="150" y="54" width="168" height="36" rx="8" fill="#FFFFFF" stroke="#006233" stroke-width="2"/>
+  <text x="166" y="76" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Actions du dossier</text>
+  <path d="M294 69 l5 6 l5 -6" fill="none" stroke="#006233" stroke-width="2" stroke-linecap="round"/>
+  <rect x="150" y="96" width="210" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="156" y="102" width="198" height="26" rx="6" fill="#ECFDF5"/>
+  <text x="168" y="119" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Télécharger le récépissé</text>
+  <text x="168" y="143" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Partager le lien de suivi</text>
+  <line x1="158" y1="154" x2="352" y2="154" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="168" y="175" fill="#C1272D" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Annuler la demande</text>
+  <line x1="134" y1="54" x2="134" y2="90" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="130" y1="54" x2="138" y2="54" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="130" y1="90" x2="138" y2="90" stroke="#64748B" stroke-width="1.25"/>
+  <text x="128" y="75.5" text-anchor="end" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9.5">36px</text>
+  <line x1="210" y1="54" x2="210" y2="38" stroke="#0F4C81" stroke-width="1.5"/>
+  <circle cx="210" cy="26" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="210" y="30" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text>
+  <text x="226" y="30" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Déclencheur aria-expanded</text>
+  <line x1="360" y1="115" x2="394" y2="115" stroke="#006233" stroke-width="1.5"/>
+  <circle cx="406" cy="115" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="406" y="119" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text>
+  <text x="422" y="119" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Item role="menuitem"</text>
+  <line x1="354" y1="154" x2="394" y2="154" stroke="#0F172A" stroke-width="1.5"/>
+  <circle cx="406" cy="154" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="406" y="158" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text>
+  <text x="422" y="158" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Séparateur &amp; Danger</text>
+  <line x1="150" y1="146" x2="124" y2="146" stroke="#82642D" stroke-width="1.5"/>
+  <circle cx="112" cy="146" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="112" y="150" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text>
+  <text x="96" y="150" text-anchor="end" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">role="menu"</text>
+</svg>

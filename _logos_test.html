@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-color="royal-green" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signatures ministérielles — DSM Maroc</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/colors.css" />
+  <link rel="stylesheet" href="assets/css/themes.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <script src="assets/js/tailwind-config.js"></script>
+</head>
+<body>
+  <main class="min-h-screen bg-ma-atlas-slate-50 px-4 py-10 dark:bg-slate-950 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-none">
+      <header class="mb-8">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-ma-theme-700 dark:text-ma-theme-300">Identité institutionnelle</p>
+            <h1 class="mt-2 text-2xl font-bold text-ma-atlas-slate-900 dark:text-white">Noms des ministères</h1>
+            <p class="mt-2 text-sm text-ma-atlas-slate-600 dark:text-slate-300">19 ministères, présentés en français, anglais, amazighe et arabe.</p>
+          </div>
+          <div class="inline-flex w-fit rounded-lg border border-ma-atlas-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900" role="group" aria-label="Variante du logo">
+            <button type="button" data-logo-mode="2d" aria-pressed="false" class="rounded-md px-4 py-2 text-sm font-bold text-ma-atlas-slate-600 transition hover:bg-ma-atlas-slate-100 dark:text-slate-300 dark:hover:bg-slate-700">2D</button>
+            <button type="button" data-logo-mode="3d" aria-pressed="true" class="rounded-md bg-ma-theme-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition">3D</button>
+          </div>
+        </div>
+        <nav class="mt-4 flex flex-wrap gap-3 text-xs font-semibold text-ma-theme-700 dark:text-ma-theme-300" aria-label="Sources officielles">
+          <a href="https://www.cg.gov.ma/fr/node/10408" target="_blank" rel="noopener noreferrer">Source FR</a>
+          <a href="https://www.cg.gov.ma/en/node/10408" target="_blank" rel="noopener noreferrer">Source EN</a>
+          <a href="https://www.cg.gov.ma/amz/node/10408" target="_blank" rel="noopener noreferrer">Source AMZ</a>
+          <a href="https://www.cg.gov.ma/ar/node/10408" target="_blank" rel="noopener noreferrer">Source AR</a>
+        </nav>
+      </header>
+
+      <div class="overflow-x-auto rounded-2xl border border-ma-atlas-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <table class="w-full min-w-[1600px] table-fixed border-collapse text-start" aria-label="Noms des ministères par langue">
+          <thead class="bg-ma-atlas-slate-100 text-xs font-bold uppercase tracking-wider text-ma-atlas-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            <tr>
+              <th scope="col" class="w-1/4 border-b border-ma-atlas-slate-200 px-3 py-3 dark:border-slate-700">Français</th>
+              <th scope="col" class="w-1/4 border-b border-ma-atlas-slate-200 px-3 py-3 dark:border-slate-700">English</th>
+              <th scope="col" class="w-1/4 border-b border-ma-atlas-slate-200 px-3 py-3" lang="zgh">Tamaziɣt</th>
+              <th scope="col" class="w-1/4 border-b border-ma-atlas-slate-200 px-3 py-3 text-right dark:border-slate-700" lang="ar" dir="rtl">العربية</th>
+            </tr>
+          </thead>
+          <tbody id="ministry-rows"></tbody>
+        </table>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <a href="https://www.cg.gov.ma/fr/node/10408" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 rounded-lg bg-ma-theme-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-ma-theme-800 gov-focus">
+          <span>Consulter la composition du Gouvernement</span>
+          <img src="assets/img/icons/arrow-up-right.svg" alt="" aria-hidden="true" class="h-4 w-4 brightness-0 invert" />
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const logoAssets = {
+      "2d": "assets/img/brand/emblem/logo-emblem-symbol.png",
+      "3d": "assets/img/brand/emblem/3d.png"
+    };
+    const governmentRoles = [
+      {
+        fr: "Ministre l’Intérieur",
+        en: "Minister of the Interior",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵓⴳⵏⵙⵓ",
+        ar: "وزير الداخلية"
+      },
+      {
+        fr: "Ministre des Affaires étrangères, de la Coopération africaine et des Marocains résidant à l’étranger",
+        en: "Minister of Foreign Affairs, African Cooperation and Moroccan Expatriates",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵖⴰⵡⵙⵉⵡⵉⵏ ⵏ ⴱⵕⵕⴰ ⴷ ⵓⵎⵢⴰⵡⴰⵙ ⴰⴼⵔⵉⵇⵉ ⴷ ⵉⵎⵖⵔⵉⴱⵢⵉⵏ ⵣⴷⵖⵏⵉⵏ ⴷⴳ ⴱⵕⵕⴰ",
+        ar: "وزير الشؤون الخارجية والتعاون الافريقي والمغاربة المقيمين بالخارج"
+      },
+      {
+        fr: "Ministre de la Justice",
+        en: "Minister of Justice",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵣⵔⴰⴼⵜ",
+        ar: "وزير العدل"
+      },
+      {
+        fr: "Ministre des Habous et des Affaires Islamiques",
+        en: "Minister of Endowments and Islamic Affairs",
+        amz: "ⴰⵎⴰⵡⴰⵙⴰⵙ ⵏ ⵍⵃⴰⴱⵓⵙ ⴷ ⵜⵖⴰⵡⵙⵉⵡⵉⵏ ⵏ ⵉⵙⵍⴰⵎ",
+        ar: "وزير الأوقاف والشؤون الإسلامية"
+      },
+      {
+        fr: "Ministre de l’Economie, des Finances et de la Performance Publique",
+        en: "Minister of Economy and Finance and Public Performance",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵜⴷⵎⵙⴰ ⴷ ⵜⵙⵥⵕⴼⵜ ⴷ ⵜⵉⵔⵡⵉ ⵜⴰⴳⴷⵓⴷⴰⵏⵜ",
+        ar: "وزير الاقتصاد والمالية والنجاعة العمومية"
+      },
+      {
+        fr: "Ministre de l’Equipement, de l’Eau et des Forêts",
+        en: "Minister of Equipment, Water and Forests",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵓⵎⴰⵡⴰ ⴷ ⵡⴰⵎⴰⵏ ⴷ ⵜⴰⴳⴰⵏⵉⵏ",
+        ar: "وزير التجهيز والماء والغابات"
+      },
+      {
+        fr: "Ministre de l’Education Nationale, du Préscolaire, de la Formation Professionnelle et de la Qualification",
+        en: "Minister of National Education, Preschool, Professional Training and Qualification",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵓⵙⴳⵎⵉ ⴰⵏⴰⵎⵓⵔ ⴷ ⵓⵙⵍⵎⴰⴷ ⵉⵣⵡⵓⵔ ⴷ ⵓⵙⵎⵎⵓⵜⴳ ⴰⵣⵣⵓⵍⴰⵏ ⴷ ⵓⵙⵖⵔⵜ",
+        ar: "وزير التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل"
+      },
+      {
+        fr: "Ministre de la Santé et de la Protection Sociale",
+        en: "Minister of Health and Social Protection",
+        amz: "ⴰⵎⴰⵡⴰⵙⴰⵙ ⵏ ⵜⴷⵓⵙⵉ ⴷ ⵓⴼⵔⴰⴳ ⴰⵏⴰⵎⵓⵏ",
+        ar: "وزير الصحة والحماية الاجتماعية"
+      },
+      {
+        fr: "Ministre de l’Agriculture, de la Pêche Maritime et de la Souveraineté Alimentaire",
+        en: "Minister of Agriculture, Fisheries and Food Sovereignty",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵏⴼⵍⴰⵃⵜ ⴷ ⵜⴰⴳⵎⴰⵔⵜ ⵜⴰⵢⵍⴰⵏⵜ ⴷ ⵓⵏⴱⴰⴹ ⵏ ⵓⵜⵛⵉ",
+        ar: "وزير الفلاحة والصيد البحري والسيادة الغذائية"
+      },
+      {
+        fr: "Ministre de l’Industrie, du Commerce, de l’Investissement et de l’Inclusion Economique",
+        en: "Minister of Industry, Trade, Investment and Economic Inclusion",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵎⴳⵓⵔⵉ ⴷ ⵜⴰⵙⴱⴱⴰⴱⵜ ⴷ ⵉⵙⵙⴰⵔⵓⵏ ⴷ ⵓⵙⵉⴷⴼ ⴰⴷⵎⵙⴰⵏ",
+        ar: "وزير الصناعة والتجارة والاستثمار والإدماج الاقتصادي"
+      },
+      {
+        fr: "Ministre de la Jeunesse, de la Culture et des Sports",
+        en: "Minister of Youth, Culture and Sports",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵉⵄⵄⵔⵉⵎⵏ ⴷ ⵜⴰⴷⵍⵙⴰ ⴷ ⵜⵓⵏⵏⵓⵏⵜ",
+        ar: "وزير الشباب والثقافة والرياضة"
+      },
+      {
+        fr: "Ministre de l’Enseignement Supérieur, de la Recherche Scientifique et de l’Innovation",
+        en: "Minister of Higher Education, Scientific Research and Innovation",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵓⵙⵍⵎⴷ ⴰⵏⴰⴼⵍⵍⴰ ⴷ ⵓⵔⵣⵣⵓ ⴰⵎⴰⵙⵙⴰⵏ ⴷ ⵓⵙⵏⴼⵍⵓⵍ",
+        ar: "وزير التعليم العالي والبحث العلمي والابتكار"
+      },
+      {
+        fr: "Ministre du Transport et de la Logistique",
+        en: "Minister of Transport and Logistics",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵡⴰⵙⵙⴰⵢ ⴷ ⵜⴰⵍⵓⵊⵉⵙⵜⵉⴽⵜ",
+        ar: "وزير النقل واللوجيستيك"
+      },
+      {
+        fr: "Ministre de l’Energie, des Mines et du Développement Durable",
+        en: "Minister of Energy, Mines and Sustainable Development",
+        amz: "ⵜⴰⵎⴰⵡⴰⵙⴰⵙⵜ ⵏ ⵜⵉⵥⴹⵔⴰ ⴷ ⵉⵎⵄⴷⴰⵏ ⴷ ⵜⴳⵎⵉ ⵜⴰⵙⵓⵍⴰⵏⵜ",
+        ar: "وزير الطاقة والمعادن والتنمية المستدامة"
+      },
+      {
+        fr: "Ministre de l’Emploi et du Dialogue Social",
+        en: "Minister of Employment and Social Dialogue",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵡⵓⵔⵉ ⴷ ⵓⵎⵙⴰⵡⴰⵍ ⴰⵏⴰⵎⵓⵏ",
+        ar: "وزير التشغيل والحوار الاجتماعي"
+      },
+      {
+        fr: "Ministre de l’Aménagement du Territoire National, de l’Urbanisme, de l’Habitat et de la Politique de la Ville, Porte-Parole du Gouvernement",
+        en: "Minister of Territorial Planning, Urbanism, Housing and City Policy, Government Spokesperson",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵓⵙⵓⵊⴷ ⵏ ⵡⴰⴽⴰⵍ ⴰⵏⴰⵎⵓⵔ, ⵏ ⵜⴰⵎⵣⴷⵓⵖⵜ ⴷ ⵜⴰⵙⵔⵜⵉⵜ ⵏ ⵜⵎⴷⵉⵏⵜ : ⴰⵎⵙⵙⵉⵡⵍ ⵙ ⵉⵙⵎ ⵏ ⵜⵏⴱⴰⴹⵜ",
+        ar: "وزير إعداد التراب الوطني والتعمير والإسكان وسياسة المدينة، الناطق الرسمي باسم الحكومة"
+      },
+      {
+        fr: "Ministre de l'Intelligence Artificielle, de la Transformation Numérique et de la Réforme de l’Administration",
+        en: "Minister of Artificial Intelligence, Digital Transformation and Administration Reform",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵉⵖⵉⵙⵜ ⵜⴰⵎⴳⵓⵔⴰⵏⵜ ⴷ ⵓⵙⵏⴼⴰⵍ ⴰⵎⴰⵟⵟⵓⵏ ⴷ ⵓⵙⴳⴳⴰⴷ ⵏ ⵜⵎⵙⴳⴳⵓⵔⵜ",
+        ar: "وزير الذكاء الاصطناعي والتحول الرقمي وإصلاح الإدارة"
+      },
+      {
+        fr: "Ministre du Tourisme, de l’Artisanat et de l’Economie Solidaire",
+        en: "Minister of Tourism, Handicrafts and Solidarity Economy",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵏⵎⴰⵍⴰⵢⵜ ⴷ ⵜⴰⵎⴳⵓⵔⵉ ⵜⴰⵇⴱⵓⵔⵜ ⴷ ⵜⴰⴷⵍⵙⴰ ⵜⴰⴱⴷⴰⴷⵜ",
+        ar: "وزير السياحة والصناعة التقليدية والاقتصاد التضامني"
+      },
+      {
+        fr: "Ministre de la Famille, du Développement Social et de l’Égalité",
+        en: "Minister of the Family, Social Development and Equality",
+        amz: "ⵜⴰⵎⴰⵡⴰⵙⴰⵙⵜ ⵏ ⵜⵡⵊⴰ ⴷ ⵜⴳⵎⵉ ⵜⴰⵏⴰⵎⵓⵏⵜ ⴷ ⵓⵙⵙⵉⴳⵍ",
+        ar: "وزيرة الأسرة والتنمية الاجتماعية والمساواة"
+      },
+      {
+        fr: "Ministre délégué auprès de la Cheffe du Gouvernement, chargé de l’Administration de la Défense Nationale",
+        en: "Minister Delegate to the Head of Government in charge of the National Defense Administration",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⴰⵎⴰⵔⵉ ⴷⴰⵔ ⵏ ⵜⵏⵙⵙⵉⵅⴼⵜ ⵏ ⵜⵏⴱⴰⴹⵜ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍⵏ ⵙ ⵓⵎⵏⵣⴰⵖ ⴰⵏⴰⵎⵓⵔ",
+        ar: "الوزير المنتدب لدى رئيسة الحكومة، المكلف بإدارة الدفاع الوطني"
+      },
+      {
+        fr: "Ministre déléguée auprès de la Cheffe du Gouvernement, chargée des Relations avec le Parlement et la Société Civile",
+        en: "Minister Delegate to the Head of Government, in charge of Relations with Parliament and Civil Society",
+        amz: "ⵜⴰⵎⴰⵡⵙⴰⵙⵜ ⵜⴰⵎⵉⵔⵉⵜ ⴷⴰⵔ ⵏ ⵜⵏⵙⵙⵉⵅⴼⵜ ⵏ ⵜⵏⴱⴰⴹⵜ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍⵏ ⵙ ⵉⵎⵢⴰⵙⵙⴰⵏ ⴰⴽⴷ ⵓⴱⵕⵍⴰⵎⴰⵏ ⴷ ⵡⴰⵎⵓⵏ ⵓⵖⵔⵉⵎ",
+        ar: "الوزيرة المنتدبة لدى رئيسة الحكومة، المكلفة بالعلاقات مع البرلمان والمجتمع المدني"
+      },
+      {
+        fr: "Ministre délégué auprès du Ministre de l’Industrie, du Commerce, de l’Investissement et de l’Inclusion Economique, chargé du Commerce Extérieur",
+        en: "Minister Delegate to the Minister of Industry, Trade, Investment and Economic Inclusion in charge of Foreign Trade",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⴰⵎⴰⵔⵉ ⴷⴰⵔ ⵏ ⵓⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵎⴳⵓⵔⵉ ⴷ ⵜⴰⵙⴱⴱⴰⴱⵜ ⴷ ⵓⵙⵙⴰⵔⵓ ⴷ ⵓⵙⵉⴷⴼ ⴰⴷⵎⵙⴰⵏ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍ ⵙ ⵜⴰⵙⴱⴱⴰⴱⵜ ⵜⴰⴱⵕⵕⴰⵏⵉⵜ",
+        ar: "الوزير المنتدب لدى وزير الصناعة والتجارة والاستثمار والإدماج الاقتصادي المكلف بالتجارة الخارجية"
+      },
+      {
+        fr: "Ministre délégué auprès du Ministre de l’Agriculture, de la Pêche Maritime et de la Souveraineté Alimentaire, chargé de la Pêche Maritime",
+        en: "Minister Delegate to the Minister of Agriculture, Fisheries and Food Sovereignty, in charge of Fisheries",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⴰⵎⴰⵔⵉ ⴷⴰⵔ ⵏ ⵓⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵏⴼⵍⴰⵃⵜ ⴷ ⵜⴰⵎⴳⵓⵔⵉ ⵜⴰⵢⵍⴰⵏⵜ ⴷ ⵓⵏⴱⴰⴹ ⵏ ⵓⵜⵛⵉ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍ ⴷ ⵜⴰⴳⵎⴰⵔⵜ ⵜⴰⵢⵍⴰⵏⵜ",
+        ar: "الوزير المنتدب لدى وزير الفلاحة والصيد البحري والسيادة الغذائية، المكلف بالصيد البحري"
+      },
+      {
+        fr: "Ministre délégué auprès du Ministre de l’Education Nationale, du Préscolaire, de la Formation Professionnelle et de la Qualification, chargé du Préscolaire et de la Lutte contre la Déperdition Scolaire",
+        en: "Minister Delegate to the Minister of National Education, Preschool, Professional Training and Qualification, in charge of Preschools and the Fight against School Dropouts",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⴰⵎⴰⵔⵉ ⴷⴰⵔ ⵏ ⵓⵎⴰⵡⵙⴰⵙ ⵏ ⵓⵙⴳⵎⵉ ⴰⵏⵎⵓⵔ ⴷ ⵓⵙⵍⵎⴰⴷ ⵉⵣⵔⵓⵔⴰ ⴷ ⵓⵙⵎⵎⵓⵜⴳ ⴰⵣⵣⵓⵍⴰⵏ ⴷ ⵓⵙⵖⵔⵜ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍⵏ ⵙ ⵓⵙⵍⵎⴰⴷ ⵉⵣⵡⵓⵔ ⴷ ⵓⵙⴱⵉⴷⴷ ⵏ ⵓⴼⴼⵓⵖ ⴰⵏⵎⵍⴰⵏ",
+        ar: "الوزير المنتدب لدى وزير التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل، المكلف بالتعليم الأولي ومحاربة الهدر المدرسي"
+      },
+      {
+        fr: "Ministre déléguée auprès du Ministre de l’Aménagement du Territoire National, de l’Urbanisme, de l’Habitat et de la Politique de la Ville, chargée de l’Habitat et de la Politique de la Ville",
+        en: "Minister Delegate to the Minister of Territorial Planning, Urbanism, Housing and City Policy, in charge of Housing and City Policy",
+        amz: "ⵜⴰⵎⴰⵡⴰⵙⵜ ⵜⴰⵎⵉⵔⵉⵜ ⴷⴰⵜ ⵏ ⵓⵎⴰⵡⵙⴰⵙ ⵏ ⵓⵙⵓⵊⴷ ⵏ ⵡⴰⴽⴰⵍ ⴰⵏⴰⵎⵓⵔ ⴷ ⵜⵄⵎⵉⵔ ⴷ ⵜⴰⵎⴰⵣⴷⵓⵖⵜ ⴷ ⵜⴰⵙⵔⵜⵉⵜ ⵏ ⵜⵎⴷⵉⵏⵜ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍⵏ ⵙ ⵜⴰⵎⵣⴷⵓⵖⵜ ⴷ ⵜⵙⵔⵜⵉⵜ ⵏ ⵜⵎⴷⵉⵏⵜ",
+        ar: "الوزيرة المنتدبة لدى وزير إعداد التراب الوطني والتعمير والإسكان وسياسة المدينة، المكلفة بالإسكان وسياسة المدينة"
+      },
+      {
+        fr: "Ministre délégué auprès du Ministre de la Jeunesse, de la Culture et des Sports, chargé de la Jeunesse",
+        en: "Minister Delegate to the Minister of Youth, Culture and Sports, in charge of Youth",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⴰⵎⴰⵔⵉ ⴷⴰⵔ ⵏ ⵓⵎⴰⵡⴰⵙ ⵏ ⵉⵄⵄⵔⵉⵎⵏ ⴷ ⵜⴰⴷⵍⵙⴰ ⴷ ⵜⵓⵏⵏⵓⵏⵜ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍⵏ ⵙ ⵉⵄⵄⵔⵉⵎⵏ",
+        ar: "الوزير المنتدب لدى وزير الشباب والثقافة والرياضة، المكلف بالشباب"
+      },
+      {
+        fr: "Ministre délégué auprès de la Ministre de la Famille, du Développement Social et de l’Egalité, chargé de l’Inclusion Sociale",
+        en: "Minister Delegate to the Minister of the Family, Social Development and Equality, in charge of Social Inclusion",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⴷⴰⵔ ⵏ ⵜⵎⴰⵡⴰⵙⵜ ⵏ ⵜⵡⵊⴰ ⴷ ⵜⴳⵎⵉ ⵜⴰⵏⴰⵎⵓⵏⵜ ⴷ ⵓⵙⵉⴳⴳⵍ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍⵏ ⵙ ⵓⵙⵉⴷⴼ ⴰⵏⴰⵎⵓⵏ",
+        ar: "الوزير المنتدب لدى وزيرة الأسرة والتنمية الاجتماعية والمساواة، المكلف بالإدماج الاجتماعي"
+      },
+      {
+        fr: "Ministre déléguée auprès du Ministre de l'Intelligence Artificielle, de la Transformation Numérique et de la Réforme de l'Administration, chargée de la Réforme de l’Administration",
+        en: "Minister Delegate to the Minister of Artificial Intelligence, Digital Transformation and Administration Reform, in charge of Administration Reform",
+        amz: "ⵜⴰⵎⴰⵡⴰⵙⵜ ⵜⴰⵎⵉⵔⵉⵜ ⴷⴰⵔ ⵏ ⵓⵎⴰⵡⵙⴰ ⵏ ⵜⵉⵖⵉⵙⵜ ⵜⴰⵎⴳⵓⵔⴰⵏⵜ ⴷ ⵓⵙⵏⴼⴰⵍ ⴰⵎⴰⵟⵟⵓⵏ ⴷ ⵓⵙⴳⴳⴰⴷ ⵏ ⵜⵎⵙⴳⴳⵓⵔⵜ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍⵏ ⵙ ⵓⵙⴳⴳⴰⴷ ⵏ ⵜⵎⵙⴳⴳⵓⵔⵜ",
+        ar: "الوزيرة المنتدبة لدى وزير الذكاء الاصطناعي والتحول الرقمي وإصلاح الإدارة، المكلفة بإصلاح الإدارة"
+      },
+      {
+        fr: "Ministre délégué auprès du Ministre du Tourisme, de l’Artisanat et de l’Economie Solidaire, chargé de l’Artisanat et de l’Economie Solidaire",
+        en: "Minister Delegate to the Minister of Tourism, Handicrafts and Solidarity Economy, in charge of Handicrafts and Solidarity Economy",
+        amz: "ⴰⵎⴰⵡⵙⴰⵙ ⴰⵎⴰⵔⵉ ⴷⴰⵔ ⵏ ⵓⵎⴰⵡⵙⴰⵙ ⵏ ⵜⵏⵎⴰⵍⴰⵢⵜ ⴷ ⵜⴰⵎⴳⵓⵔⵉ ⵜⴰⵇⴱⵓⵔⵜ ⴷ ⵜⴰⴷⵎⵙⴰ ⵜⴰⵏⴱⴷⴰⴷⵜ ⵉⵜⵜⵓⵙⵎⴰⴳⴰⵍⵏ ⵙ ⵜⴰⵎⴳⵓⵔⵉ ⵜⴰⵇⴱⵓⵔⵜ ⴷ ⵜⴰⴷⵎⵙⴰ ⵜⴰⴱⴷⴰⴷⵜ",
+        ar: "الوزير المنتدب لدى وزير السياحة والصناعة التقليدية والاقتصاد التضامني، المكلف بالصناعة التقليدية والاقتصاد التضامني"
+      }
+    ];
+
+    function toMinistryName(title, language) {
+      if (language === "fr") {
+        return title
+          .replace(/^Ministre l’/, "Ministère de l’")
+          .replace(/^Ministre /, "Ministère ")
+          .replace(/, Porte-Parole du Gouvernement$/, "");
+      }
+      if (language === "en") {
+        return title
+          .replace(/^Minister /, "Ministry ")
+          .replace(/, Government Spokesperson$/, "");
+      }
+      if (language === "amz") {
+        return title
+          .replace(/^ⴰⵎⴰⵡⵙⴰⵙ ⵏ/, "ⵜⴰⵎⴰⵡⴰⵙⵜ ⵏ")
+          .replace(/^ⴰⵎⴰⵡⴰⵙⴰⵙ ⵏ/, "ⵜⴰⵎⴰⵡⴰⵙⵜ ⵏ")
+          .replace(/^ⵜⴰⵎⴰⵡⴰⵙⴰⵙⵜ ⵏ/, "ⵜⴰⵎⴰⵡⴰⵙⵜ ⵏ")
+          .replace(/ : .*$/, "");
+      }
+      return title
+        .replace(/^وزير /, "وزارة ")
+        .replace(/^وزيرة /, "وزارة ")
+        .replace(/، الناطق الرسمي باسم الحكومة$/, "");
+    }
+
+    const ministries = governmentRoles
+      .filter(function (role) {
+        return !role.fr.startsWith("Ministre délégué");
+      })
+      .map(function (role) {
+        return {
+          fr: toMinistryName(role.fr, "fr"),
+          en: toMinistryName(role.en, "en"),
+          amz: toMinistryName(role.amz, "amz"),
+          ar: toMinistryName(role.ar, "ar")
+        };
+      });
+
+    const languageColumns = [
+      { key: "fr", lang: "fr", kingdom: "Royaume du Maroc", dir: "ltr" },
+      { key: "en", lang: "en", kingdom: "Kingdom of Morocco", dir: "ltr" },
+      { key: "amz", lang: "zgh", kingdom: "ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⵍⵎⵖⵔⵉⴱ", dir: "ltr" },
+      { key: "ar", lang: "ar", kingdom: "المملكة المغربية", dir: "rtl" }
+    ];
+    const rows = document.getElementById("ministry-rows");
+
+    ministries.forEach(function (ministry, index) {
+      const row = document.createElement("tr");
+      row.className = index % 2 === 0 ? "bg-white dark:bg-slate-900" : "bg-ma-atlas-slate-50/60 dark:bg-slate-800/40";
+
+      languageColumns.forEach(function (language) {
+        const cell = document.createElement("td");
+        cell.className = "border-b border-ma-atlas-slate-200 px-3 py-3 align-middle dark:border-slate-700";
+
+        const signature = document.createElement("div");
+        signature.className = "flex items-center gap-2";
+        signature.dir = language.dir;
+
+        const emblem = document.createElement("img");
+        emblem.src = logoAssets["3d"];
+        emblem.dataset.emblem = "";
+        emblem.alt = "";
+        emblem.setAttribute("aria-hidden", "true");
+        emblem.loading = "lazy";
+        emblem.className = "h-24 w-24 shrink-0 object-contain";
+
+        const text = document.createElement("div");
+        text.className = language.key === "amz" ? "min-w-0 font-tifinagh" : "min-w-0";
+        text.lang = language.lang;
+        text.dir = language.dir;
+
+        const kingdom = document.createElement("span");
+        kingdom.className = "block text-[20px] font-bold leading-tight text-ma-atlas-slate-900 dark:text-white";
+        kingdom.textContent = language.kingdom;
+
+        const title = document.createElement("span");
+        title.className = "mt-1 block text-[20px] leading-snug text-ma-atlas-slate-700 dark:text-slate-300";
+        title.textContent = ministry[language.key];
+
+        text.append(kingdom, title);
+        signature.append(emblem, text);
+        cell.append(signature);
+        row.append(cell);
+      });
+
+      rows.append(row);
+    });
+
+    document.querySelectorAll("[data-logo-mode]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const mode = button.getAttribute("data-logo-mode");
+        document.querySelectorAll("[data-emblem]").forEach(function (emblem) {
+          emblem.src = logoAssets[mode];
+        });
+        document.querySelectorAll("[data-logo-mode]").forEach(function (option) {
+          const isActive = option === button;
+          option.setAttribute("aria-pressed", String(isActive));
+          option.classList.toggle("bg-ma-theme-700", isActive);
+          option.classList.toggle("text-white", isActive);
+          option.classList.toggle("shadow-sm", isActive);
+          option.classList.toggle("text-ma-atlas-slate-600", !isActive);
+          option.classList.toggle("dark:text-slate-300", !isActive);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Illustration graphique : Or du Sahara marocain, dunes dorées et caravane">
+  <defs>
+    <linearGradient id="sky-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5A94C"/>
+      <stop offset="55%" stop-color="#F6D58E"/>
+      <stop offset="100%" stop-color="#FFF4D6"/>
+    </linearGradient>
+    <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBE8" stop-opacity="1"/>
+      <stop offset="65%" stop-color="#FFE7A8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F6D58E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Ciel désertique chaud -->
+  <rect width="640" height="340" fill="url(#sky-gold)"/>
+
+  <!-- Halo et disque solaire -->
+  <circle cx="430" cy="116" r="88" fill="url(#sun-glow)"/>
+  <circle cx="430" cy="116" r="38" fill="#FFFDF2"/>
+
+  <!-- Nuages longs et plats de désert -->
+  <g fill="#FFFFFF" opacity="0.82">
+    <rect x="44" y="66" width="128" height="18" rx="9"/>
+    <circle cx="88" cy="64" r="18"/>
+    <circle cx="122" cy="60" r="14"/>
+    <rect x="208" y="96" width="90" height="13" rx="6.5"/>
+    <rect x="502" y="72" width="106" height="15" rx="7.5"/>
+    <circle cx="546" cy="70" r="13"/>
+  </g>
+
+  <!-- Chaîne de dunes lointaines -->
+  <path d="M0 198 C82 152 156 160 228 190 C306 222 392 148 486 164 C554 176 602 192 640 184 L640 340 L0 340 Z" fill="#D4AC63"/>
+
+  <!-- Grande dune gauche (face éclairée + arête + face ombrée) -->
+  <path d="M-10 226 L186 138 L374 268 L-10 300 Z" fill="#E6C37A"/>
+  <path d="M186 138 L228 214 L374 268 L186 286 Z" fill="#B3893E"/>
+  <path d="M186 138 Q196 184 228 214 L186 286 L158 268 Z" fill="#C9A052"/>
+
+  <!-- Dune droite majestueuse (Erg Chebbi) -->
+  <path d="M276 266 L516 146 L650 236 L650 340 L276 340 Z" fill="#C5A059"/>
+  <path d="M516 146 C508 192 480 226 420 264 L650 264 L650 236 Z" fill="#8E6B2D"/>
+
+  <!-- Silhouette minimaliste d'une petite caravane sur la crête -->
+  <g fill="#6E521F">
+    <!-- Dromadaire 1 -->
+    <ellipse cx="478" cy="160" rx="7" ry="4"/>
+    <path d="M475 159 L477 151 L481 151 L478 159 Z"/>
+    <path d="M473 163 L472 170 M476 163 L476 170 M481 163 L481 170 M484 163 L485 170" stroke="#6E521F" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Dromadaire 2 -->
+    <ellipse cx="456" cy="169" rx="6.5" ry="3.8"/>
+    <path d="M453 168 L455 160.5 L458.5 161 L456 168 Z"/>
+    <path d="M451 172 L450.5 178 M454 172 L454 178 M459 172 L459 178 M461.5 172 L462 178" stroke="#6E521F" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Dromadaire 3 -->
+    <ellipse cx="436" cy="179" rx="6" ry="3.4"/>
+    <path d="M433.5 178 L435 171 L438.5 171.5 L436 178 Z"/>
+    <path d="M431.5 182 L431 187.5 M434.5 182 L434.5 187.5 M438.5 182 L438.5 187.5 M441 182 L441.5 187.5" stroke="#6E521F" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Dune premier plan douce et ombrée -->
+  <path d="M0 248 C96 226 196 286 308 258 C414 232 522 288 640 250 L640 340 L0 340 Z" fill="#A98038"/>
+  <path d="M0 278 C118 256 236 308 378 278 C492 254 574 286 640 274 L640 340 L0 340 Z" fill="#E3BE73"/>
+  <path d="M0 302 C140 282 268 326 424 300 C518 284 584 304 640 298 L640 340 L0 340 Z" fill="#C9A052"/>
+
+  <!-- Touches de vent et ridules de sable -->
+  <g fill="none" stroke="#FFF4D6" stroke-width="2.5" stroke-linecap="round" opacity="0.6">
+    <path d="M54 294 Q102 286 148 296"/>
+    <path d="M236 312 Q284 304 336 312"/>
+    <path d="M446 290 Q494 280 548 288"/>
+  </g>
+</svg>

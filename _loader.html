@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démonstration de chargement — Zellige marocain · DSM v2.1</title>
+  <meta name="description" content="Page de démonstration d'un écran de chargement de 100 secondes habillé d'un ornement de zellige marocain aux 5 couleurs institutionnelles." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tifinagh&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <style>
+    /* Coins zellige à 50 % d'opacité réutilisant le même SVG par rotation CSS + fondu radial */
+    .zelij-corner {
+      position: fixed;
+      width: clamp(160px, 24vw, 320px);
+      height: clamp(160px, 24vw, 320px);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      opacity: 1;
+      transform-origin: center center;
+      mask-image: radial-gradient(100% 100% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.94) 38%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
+      -webkit-mask-image: radial-gradient(100% 100% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.94) 38%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
+    }
+
+    .zelij-corner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .zelij-tl { top: 0; left: 0; transform: rotate(0deg); }
+    .zelij-tr { top: 0; right: 0; transform: rotate(90deg); }
+    .zelij-br { bottom: 0; right: 0; transform: rotate(180deg); }
+    .zelij-bl { bottom: 0; left: 0; transform: rotate(270deg); }
+
+    /* Voile de dégradé doux vers le centre (clair & sombre) */
+    .loader-vignette {
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.35) 45%, rgba(255, 255, 255, 0) 78%);
+    }
+    html.dark .loader-vignette {
+      background: radial-gradient(circle at center, rgba(11, 18, 32, 0.78) 0%, rgba(11, 18, 32, 0.38) 48%, rgba(11, 18, 32, 0) 80%);
+    }
+
+    /* Barre de progression pleine largeur façon YouTube en haut de l'écran */
+    .yt-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      z-index: 60;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: visible;
+    }
+    .yt-progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #004D28 0%, #006233 65%, #16A34A 100%);
+      box-shadow: 0 0 12px rgba(0, 98, 51, 0.48);
+    }
+    .yt-progress-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -1px;
+      width: 60px;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85));
+      filter: blur(1px);
+      opacity: 0.85;
+    }
+
+    /* Spinner orbital en nuances de gris */
+    .bubble-stage {
+      position: relative;
+      animation: bubbleFloat 4.2s ease-in-out infinite;
+    }
+    .loader-ring {
+      position: absolute;
+      inset: -3px;
+      opacity: 0.65;
+      background: conic-gradient(
+        from 0deg,
+        #E2E8F0 0deg,
+        #CBD5E1 75deg,
+        #94A3B8 150deg,
+        #64748B 230deg,
+        #334155 305deg,
+        transparent 345deg,
+        transparent 360deg
+      );
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2.5px));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2.5px));
+      animation: ringSpin 1.35s linear infinite;
+    }
+    html.dark .loader-ring {
+      background: conic-gradient(
+        from 0deg,
+        #1E293B 0deg,
+        #475569 80deg,
+        #64748B 155deg,
+        #94A3B8 235deg,
+        #E2E8F0 315deg,
+        transparent 348deg,
+        transparent 360deg
+      );
+    }
+
+    /* Cercle 3D effet bulle de savon */
+    .soap-bubble {
+      position: relative;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.42) 18%, transparent 40%),
+        radial-gradient(circle at 74% 78%, rgba(148, 163, 184, 0.28) 0%, rgba(197, 160, 89, 0.16) 22%, transparent 48%),
+        radial-gradient(circle at 22% 76%, rgba(15, 76, 129, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 80% 24%, rgba(0, 98, 51, 0.10) 0%, transparent 38%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.72) 52%, rgba(226, 232, 240, 0.65) 78%, rgba(148, 163, 184, 0.45) 100%);
+      box-shadow:
+        inset 0 4px 12px rgba(255, 255, 255, 0.92),
+        inset 0 -10px 22px rgba(71, 85, 105, 0.22),
+        inset 8px 0 18px rgba(15, 76, 129, 0.14),
+        inset -8px 0 18px rgba(193, 39, 45, 0.10),
+        0 14px 32px -12px rgba(15, 23, 42, 0.22),
+        0 2px 6px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    html.dark .soap-bubble {
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.16) 20%, transparent 42%),
+        radial-gradient(circle at 74% 78%, rgba(148, 163, 184, 0.24) 0%, rgba(197, 160, 89, 0.18) 26%, transparent 52%),
+        radial-gradient(circle at 22% 76%, rgba(56, 189, 248, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 80% 24%, rgba(52, 211, 153, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.35) 50%, rgba(51, 65, 85, 0.5) 82%, rgba(226, 232, 240, 0.22) 100%);
+      box-shadow:
+        inset 0 4px 12px rgba(255, 255, 255, 0.38),
+        inset 0 -10px 22px rgba(2, 6, 23, 0.55),
+        inset 8px 0 18px rgba(56, 189, 248, 0.22),
+        inset -8px 0 18px rgba(251, 191, 36, 0.14),
+        0 18px 38px -12px rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    /* Reflet spéculaire brillant en haut à gauche */
+    .soap-bubble::before {
+      content: '';
+      position: absolute;
+      top: 13%;
+      left: 19%;
+      width: 30%;
+      height: 17%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.15) 100%);
+      transform: rotate(-32deg);
+      filter: blur(0.6px);
+      pointer-events: none;
+    }
+    /* Second petit reflet lumineux en bas à droite */
+    .soap-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: 16%;
+      right: 18%;
+      width: 14%;
+      height: 9%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-30deg);
+      filter: blur(1.2px);
+      pointer-events: none;
+    }
+
+    /* Animation séquentielle scale -> fade out pour les 3 langues */
+    .loader-lang-stage {
+      position: relative;
+      height: 2.75rem;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-lang-item {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.52);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .loader-lang-item.is-active {
+      animation: langScaleFade 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #page-loader {
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #page-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes ringSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.018); }
+    }
+    @keyframes langScaleFade {
+      0% {
+        opacity: 0;
+        transform: scale(0.52);
+        filter: blur(4px);
+      }
+      24% {
+        opacity: 0.75;
+        transform: scale(1);
+        filter: blur(0);
+      }
+      76% {
+        opacity: 0.75;
+        transform: scale(1.02);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.12);
+        filter: blur(3px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-ring,
+      .bubble-stage {
+        animation: none;
+      }
+      .loader-lang-item.is-active {
+        animation: none;
+        opacity: 0.75;
+        transform: scale(1);
+        filter: none;
+      }
+      #page-loader {
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+      }
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body class="min-h-screen flex flex-col bg-ma-slate-50 dark:bg-[#0B1220] text-ma-slate-800 dark:text-slate-100 antialiased transition-colors duration-200">
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY LOADER (10 SECONDES) — ZELLIGE 50% & BULLE 3D                  -->
+  <!-- ===================================================================== -->
+  <div id="page-loader" role="status" aria-live="polite" aria-label="Chargement de la page en cours" class="fixed inset-0 z-50 flex items-center justify-center bg-white/75 dark:bg-[#0B1220]/75 backdrop-blur-md overflow-hidden">
+
+    <!-- Barre de progression en haut pleine largeur (façon YouTube) -->
+    <div class="yt-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loader-progressbar">
+      <div id="loader-bar-fill" class="yt-progress-fill"></div>
+    </div>
+
+    <!-- Même illustration SVG à 50% d'opacité aux 4 coins via rotation CSS -->
+    <div class="zelij-corner zelij-tl" aria-hidden="true">
+      <img src="assets/img/illustrations/zelij-corner.svg" alt="" />
+    </div>
+    <div class="zelij-corner zelij-tr" aria-hidden="true">
+      <img src="assets/img/illustrations/zelij-corner.svg" alt="" />
+    </div>
+    <div class="zelij-corner zelij-br" aria-hidden="true">
+      <img src="assets/img/illustrations/zelij-corner.svg" alt="" />
+    </div>
+    <div class="zelij-corner zelij-bl" aria-hidden="true">
+      <img src="assets/img/illustrations/zelij-corner.svg" alt="" />
+    </div>
+
+    <!-- Voile radial doux vers le centre -->
+    <div class="loader-vignette absolute inset-0 z-[2] pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Contenu central épuré : bulle de savon 3D + spinner gris + texte FR -> AR -> AMZ -->
+    <div class="relative z-10 flex flex-col items-center text-center px-6 max-w-md w-full">
+      <div class="bubble-stage w-[168px] h-[168px] flex items-center justify-center mb-9">
+        <div class="loader-ring rounded-full" aria-hidden="true"></div>
+        <div class="soap-bubble w-full h-full flex items-center justify-center">
+          <img src="assets/img/brand/emblem/3d.png" alt="Armoiries du Royaume du Maroc" class="relative z-10 w-[111px] h-[111px] object-contain drop-shadow-sm" />
+        </div>
+      </div>
+
+      <!-- Séquence trilingue (FR -> AR -> AMZ) avec effet scale + fade out -->
+      <div class="loader-lang-stage">
+        <span class="loader-lang-item text-2xl font-normal tracking-tight text-ma-slate-800 dark:text-slate-100" data-lang-step="0" lang="fr" dir="ltr">
+          Chargement en cours…
+        </span>
+        <span class="loader-lang-item text-2xl font-arabic font-medium text-ma-slate-800 dark:text-slate-100" data-lang-step="1" lang="ar" dir="rtl">
+          جاري تحميل الصفحة…
+        </span>
+        <span class="loader-lang-item text-2xl font-tifinagh text-ma-slate-800 dark:text-slate-100" data-lang-step="2" lang="zgh" dir="ltr">
+          ⴰⵙⴰⵍⵉ ⵏ ⵜⴰⵙⵏⴰ…
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENU DE LA PAGE (AFFICHÉ APRÈS LES 10 SECONDES)                    -->
+  <!-- ===================================================================== -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-[#C1272D] via-[#006233] via-[#C5A059] via-[#0F4C81] to-[#475569]" aria-hidden="true"></div>
+
+  <header class="border-b border-ma-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 gov-focus rounded-lg">
+        <img src="assets/img/brand/logo-carte.svg" alt="" class="w-9 h-9 rounded-md" />
+        <div class="leading-tight">
+          <span class="block text-sm font-bold text-ma-slate-900 dark:text-white">Design System Maroc</span>
+          <span class="block text-[11px] text-ma-slate-500 dark:text-slate-400">Démonstration de chargement</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="theme-toggle-btn" class="px-3 py-2 rounded-lg border border-ma-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-ma-slate-700 dark:text-slate-200 hover:bg-ma-slate-100 dark:hover:bg-slate-800 transition gov-focus">
+          Mode sombre / clair
+        </button>
+        <button type="button" id="replay-loader-btn" class="px-3.5 py-2 rounded-lg bg-[#006233] hover:bg-[#004D28] text-white text-xs font-bold transition gov-focus">
+          Relancer le loader (100 s)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl mx-auto px-6 py-12 space-y-10 w-full">
+    <section class="space-y-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#0F4C81] dark:text-sky-400">Démonstration UI · Écran de chargement</p>
+      <h1 class="text-3xl sm:text-4xl font-normal tracking-tight text-ma-slate-900 dark:text-white">
+        Page chargée avec succès après la transition Zellige
+      </h1>
+      <p class="text-base text-ma-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        Cette page illustre un écran de chargement institutionnel volontairement maintenu pendant 100 secondes afin d'observer la composition géométrique en zellige marocain (opacité 50 %) aux quatre coins de l'écran, la bulle centrale 3D, le spinner gris, la barre de progression verte pleine largeur en haut de la fenêtre et l'enchaînement trilingue français, arabe et amazighe.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href="assets/img/illustrations/zelij-corner.svg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0F4C81] hover:bg-[#0B3A63] text-white text-xs font-bold transition gov-focus">
+          Voir l'illustration SVG seule
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-ma-slate-300 dark:border-slate-700 text-xs font-semibold text-ma-slate-700 dark:text-slate-200 hover:bg-ma-slate-100 dark:hover:bg-slate-800 transition gov-focus">
+          Retour à l'accueil
+        </a>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+        <h2 class="text-xl font-normal text-ma-slate-900 dark:text-white">Texte de démonstration</h2>
+        <p class="text-sm text-ma-slate-600 dark:text-slate-300 leading-relaxed">
+          Voici un paragraphe d'exemple permettant de vérifier la lisibilité et le confort visuel dès la disparition de l'écran de chargement. Les portails publics modernes doivent concilier rapidité d'affichage, clarté typographique et repères culturels discrets lors des transitions de page.
+        </p>
+        <p class="text-sm text-ma-slate-600 dark:text-slate-300 leading-relaxed">
+          Au fil de la lecture, l'équilibre entre les surfaces neutres et les touches chromatiques institutionnelles accompagne l'usager sans surcharge visuelle, sur ordinateur comme sur mobile.
+        </p>
+      </article>
+
+      <article class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+        <h2 class="text-xl font-normal text-ma-slate-900 dark:text-white">Contenu factice complémentaire</h2>
+        <p class="text-sm text-ma-slate-600 dark:text-slate-300 leading-relaxed">
+          Les informations présentées ici sont uniquement destinées à simuler le contenu réel d'un service administratif après un temps de préparation des données. Vous pouvez cliquer sur « Relancer le loader (100 s) » à tout moment pour rejouer l'animation en mode clair ou en mode sombre.
+        </p>
+        <p class="text-sm text-ma-slate-600 dark:text-slate-300 leading-relaxed">
+          Chaque rosace s'estompe progressivement vers le centre de l'écran afin de préserver le contraste et la lisibilité de la bulle centrale et du texte trilingue.
+        </p>
+      </article>
+    </section>
+
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-ma-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-normal text-ma-slate-900 dark:text-white">Les 5 couleurs du zellige</h2>
+        <span class="text-xs font-mono text-ma-slate-500 dark:text-slate-400">Palette institutionnelle DSM v2.1</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+        <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="h-12 bg-[#C1272D]"></div>
+          <div class="p-2.5"><div class="font-bold">Rouge Institutionnel</div><div class="font-mono text-[11px] text-ma-slate-500 dark:text-slate-400">#C1272D</div></div>
+        </div>
+        <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="h-12 bg-[#006233]"></div>
+          <div class="p-2.5"><div class="font-bold">Vert Souverain</div><div class="font-mono text-[11px] text-ma-slate-500 dark:text-slate-400">#006233</div></div>
+        </div>
+        <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="h-12 bg-[#C5A059]"></div>
+          <div class="p-2.5"><div class="font-bold">Or &amp; Sable Royal</div><div class="font-mono text-[11px] text-ma-slate-500 dark:text-slate-400">#C5A059</div></div>
+        </div>
+        <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="h-12 bg-[#0F4C81]"></div>
+          <div class="p-2.5"><div class="font-bold">Bleu Océan Atlantique</div><div class="font-mono text-[11px] text-ma-slate-500 dark:text-slate-400">#0F4C81</div></div>
+        </div>
+        <div class="rounded-xl border border-ma-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="h-12 bg-[#475569]"></div>
+          <div class="p-2.5"><div class="font-bold">Ardoise de l'Atlas</div><div class="font-mono text-[11px] text-ma-slate-500 dark:text-slate-400">#475569</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-ma-slate-200 dark:border-slate-800 py-5 text-center text-xs text-ma-slate-500 dark:text-slate-400">
+    Design System des services publics marocains — Page de démonstration de chargement
+  </footer>
+
+  <script>
+    (function () {
+      var DURATION = 100000;
+      var STEP_DURATION = 1000;
+      var loader = document.getElementById('page-loader');
+      var barFill = document.getElementById('loader-bar-fill');
+      var progressbar = document.getElementById('loader-progressbar');
+      var langItems = Array.prototype.slice.call(document.querySelectorAll('.loader-lang-item'));
+      var replayBtn = document.getElementById('replay-loader-btn');
+      var themeBtn = document.getElementById('theme-toggle-btn');
+
+      var rafId = null;
+      var startTime = 0;
+      var activeStep = -1;
+
+      function setActiveLang(index) {
+        if (index === activeStep) return;
+        activeStep = index;
+        langItems.forEach(function (el, i) {
+          el.classList.remove('is-active');
+          if (i === index) {
+            void el.offsetWidth;
+            el.classList.add('is-active');
+          }
+        });
+      }
+
+      function hideLoader() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        barFill.style.width = '100%';
+        progressbar.setAttribute('aria-valuenow', '100');
+        loader.classList.add('is-hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      function tick(now) {
+        var elapsed = now - startTime;
+        var ratio = Math.min(elapsed / DURATION, 1);
+        var pct = Math.round(ratio * 100);
+
+        barFill.style.width = (ratio * 100).toFixed(2) + '%';
+        progressbar.setAttribute('aria-valuenow', String(pct));
+
+        var step = Math.floor(elapsed / STEP_DURATION) % langItems.length;
+        setActiveLang(step);
+
+        if (ratio >= 1) {
+          hideLoader();
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startLoader() {
+        if (rafId) cancelAnimationFrame(rafId);
+        activeStep = -1;
+        langItems.forEach(function (el) { el.classList.remove('is-active'); });
+        loader.classList.remove('is-hidden');
+        document.body.classList.add('overflow-hidden');
+        barFill.style.width = '0%';
+        progressbar.setAttribute('aria-valuenow', '0');
+        startTime = performance.now();
+        setActiveLang(0);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      replayBtn.addEventListener('click', startLoader);
+      themeBtn.addEventListener('click', function () {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      startLoader();
+    })();
+  </script>
+</body>
+</html>

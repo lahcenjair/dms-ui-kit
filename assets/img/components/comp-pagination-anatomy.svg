@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de la pagination accessible">
+  <defs>
+    <pattern id="grid-comp-pagination" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-pagination)"/>
+
+  <rect x="86" y="76" width="388" height="48" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="98" y="84" width="84" height="32" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="140" y="104" text-anchor="middle" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Précédent</text>
+  <rect x="192" y="84" width="32" height="32" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="208" y="104" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1</text>
+  <rect x="232" y="84" width="32" height="32" rx="7" fill="#0F4C81"/>
+  <text x="248" y="104" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">2</text>
+  <rect x="272" y="84" width="32" height="32" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="288" y="104" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">3</text>
+  <text x="322" y="104" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="12">…</text>
+  <rect x="340" y="84" width="36" height="32" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="358" y="104" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">12</text>
+  <rect x="386" y="84" width="76" height="32" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="424" y="104" text-anchor="middle" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Suivant</text>
+
+  <!-- Point (1) décalé à gauche pour éviter le chevauchement avec (3) -->
+  <line x1="106" y1="76" x2="106" y2="44" stroke="#0F4C81" stroke-width="1.5"/>
+  <circle cx="106" cy="32" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="106" y="36" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text>
+  <text x="122" y="36" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">&lt;nav aria-label&gt;</text>
+
+  <line x1="140" y1="116" x2="140" y2="162" stroke="#006233" stroke-width="1.5"/>
+  <circle cx="140" cy="174" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="140" y="178" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text>
+  <text x="156" y="178" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Précédent / Suivant</text>
+
+  <!-- Point (3) aligné sur le centre de la page active [2] (x=248) -->
+  <line x1="248" y1="84" x2="248" y2="44" stroke="#0F172A" stroke-width="1.5"/>
+  <circle cx="248" cy="32" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="248" y="36" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text>
+  <text x="264" y="36" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">aria-current=&quot;page&quot;</text>
+
+  <line x1="358" y1="116" x2="358" y2="162" stroke="#82642D" stroke-width="1.5"/>
+  <circle cx="358" cy="174" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="358" y="178" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text>
+  <text x="374" y="178" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Cibles 32–40px</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de la section actualités">
+  <defs>
+    <pattern id="grid-comp-layout-news" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-layout-news)"/>
+  
+    <rect x="66" y="42" width="214" height="136" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M66 54 a12 12 0 0 1 12 -12 h190 a12 12 0 0 1 12 12 v56 h-214 z" fill="#EFF6FF"/>
+    <rect x="82" y="54" width="66" height="18" rx="9" fill="#C1272D"/>
+    <text x="115" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700">À LA UNE</text>
+    <rect x="82" y="124" width="168" height="10" rx="4" fill="#0F172A"/>
+    <rect x="82" y="142" width="130" height="7" rx="3.5" fill="#64748B"/>
+    <text x="82" y="164" fill="#0F4C81" font-family="JetBrains Mono, monospace" font-size="9.5">18 déc. 2026</text>
+    <rect x="294" y="42" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="294" y="90" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="294" y="138" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="308" y="56" width="140" height="7" rx="3.5" fill="#0F172A"/>
+    <rect x="308" y="104" width="150" height="7" rx="3.5" fill="#0F172A"/>
+    <rect x="308" y="152" width="130" height="7" rx="3.5" fill="#0F172A"/>
+    <line x1="172" y1="42" x2="172" y2="32" stroke="#0F4C81" stroke-width="1.5"/><circle cx="172" cy="22" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="172" y="26" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="188" y="26" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Article À la une</text>
+    <line x1="394" y1="42" x2="394" y2="32" stroke="#006233" stroke-width="1.5"/><circle cx="394" cy="22" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="394" y="26" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="410" y="26" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Flux chronologique</text>
+    <line x1="120" y1="168" x2="134" y2="188" stroke="#0F172A" stroke-width="1.5"/><circle cx="140" cy="198" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="140" y="202" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="156" y="202" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">&lt;time&gt; + catégorie</text>
+    <line x1="394" y1="178" x2="394" y2="186" stroke="#82642D" stroke-width="1.5"/><circle cx="394" cy="198" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="394" y="202" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="410" y="202" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Archive</text>
+  
+</svg>

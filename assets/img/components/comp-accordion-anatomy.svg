@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de l’accordéon natif">
+  <defs>
+    <pattern id="grid-comp-accordion" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-accordion)"/>
+  
+    <rect x="96" y="40" width="368" height="94" rx="10" fill="#FFFFFF" stroke="#0F4C81" stroke-width="1.5"/>
+    <text x="116" y="66" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Quels justificatifs joindre au dossier ?</text>
+    <path d="M436 64 l5 -5 l5 5" fill="none" stroke="#0F4C81" stroke-width="2" stroke-linecap="round"/>
+    <line x1="112" y1="80" x2="448" y2="80" stroke="#E2E8F0"/>
+    <text x="116" y="102" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Copie numérique de la CNIE en cours de validité</text>
+    <text x="116" y="120" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">et justificatif de domicile récent.</text>
+    <rect x="96" y="142" width="368" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="116" y="166" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Quel est le délai légal de traitement ?</text>
+    <path d="M436 158 l5 5 l5 -5" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="220" y1="40" x2="220" y2="32" stroke="#0F4C81" stroke-width="1.5"/><circle cx="220" cy="22" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="220" y="26" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="236" y="26" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">&lt;details&gt; empilés</text>
+    <line x1="448" y1="62" x2="484" y2="62" stroke="#006233" stroke-width="1.5"/><circle cx="496" cy="62" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="496" y="66" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="496" y="85" text-anchor="middle" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Chevron</text>
+    <line x1="96" y1="108" x2="68" y2="108" stroke="#0F172A" stroke-width="1.5"/><circle cx="56" cy="108" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="56" y="112" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="56" y="131" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Réponse</text>
+    <line x1="280" y1="180" x2="280" y2="186" stroke="#82642D" stroke-width="1.5"/><circle cx="280" cy="198" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="280" y="202" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="296" y="202" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">État fermé</text>
+  
+</svg>

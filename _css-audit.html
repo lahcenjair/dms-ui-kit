@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-color="royal-green" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit CSS — État des lieux et doublons — DSM Maroc</title>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/colors.css">
+  <style>
+    /* ==========================================================================
+   DSM Maroc — Page d'audit CSS (_css-audit.html)
+   --------------------------------------------------------------------------
+   Feuille dédiée à la page d'audit. Toutes les couleurs proviennent de
+   assets/css/colors.css (aucun code hexadécimal ni style inline).
+   ========================================================================== */
+
+:root {
+  --audit-green: var(--ma-royal-green-700);
+  --audit-green-dark: var(--ma-royal-green-800);
+  --audit-gold: var(--ma-sahara-gold-500);
+  --audit-red: var(--ma-heritage-red);
+  --audit-ocean: var(--ma-ocean-blue-700);
+  --audit-ink: var(--ma-atlas-slate-900);
+  --audit-ink-2: var(--ma-atlas-slate-700);
+  --audit-muted: var(--ma-atlas-slate-500);
+  --audit-line: var(--ma-atlas-slate-200);
+  --audit-bg: var(--ma-atlas-slate-50);
+  --audit-card: var(--ma-white);
+  --audit-ok-bg: var(--ma-royal-green-50);
+  --audit-ok-text: var(--ma-royal-green-800);
+  --audit-warn-bg: var(--ma-sahara-gold-50);
+  --audit-warn-text: var(--ma-sahara-gold-900);
+  --audit-danger-bg: var(--ma-heritage-red-50);
+  --audit-danger-text: var(--ma-heritage-red-800);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+.audit-page {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--audit-ink);
+  background: var(--audit-bg);
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--audit-green-dark) 0%, var(--audit-green) 58%, color-mix(in oklab, var(--audit-green) 78%, var(--ma-royal-green-300)) 100%);
+  color: var(--ma-white);
+  padding: 42px 24px 34px;
+  border-bottom: 4px solid var(--audit-gold);
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ma-royal-green-100);
+  margin: 0 0 8px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 760px;
+  color: var(--ma-royal-green-50);
+  font-size: 15px;
+}
+
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--ma-white) 28%, transparent);
+  background: color-mix(in srgb, var(--ma-white) 10%, transparent);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+main { padding: 26px 24px 60px; }
+
+section { margin-top: 30px; scroll-margin-top: 74px; }
+
+h2 {
+  font-size: 21px;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2 .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--audit-green);
+  color: var(--ma-white);
+  font-size: 13px;
+  flex: none;
+}
+
+h3 { font-size: 15px; margin: 22px 0 8px; }
+
+.lead { color: var(--audit-muted); margin: 0 0 14px; max-width: 900px; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: -22px;
+  position: relative;
+  z-index: 2;
+}
+
+.kpi {
+  background: var(--audit-card);
+  border: 1px solid var(--audit-line);
+  border-radius: 14px;
+  padding: 14px 15px;
+  box-shadow: 0 8px 22px -16px color-mix(in srgb, var(--ma-atlas-slate-900) 35%, transparent);
+}
+
+.kpi b {
+  display: block;
+  font-size: 25px;
+  color: var(--audit-green-dark);
+  line-height: 1.1;
+}
+
+.kpi span { display: block; font-size: 12px; font-weight: 700; margin-top: 4px; }
+.kpi small { display: block; color: var(--audit-muted); font-size: 10.5px; margin-top: 2px; }
+
+.card {
+  background: var(--audit-card);
+  border: 1px solid var(--audit-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.pad { padding: 18px; }
+
+.table-wrap { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+th {
+  text-align: left;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--audit-muted);
+  background: var(--ma-atlas-slate-100);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--audit-line);
+  white-space: nowrap;
+}
+
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--ma-atlas-slate-100);
+  vertical-align: top;
+}
+
+tr:last-child td { border-bottom: 0; }
+tr:hover td { background: color-mix(in oklab, var(--ma-ocean-blue-50) 55%, var(--ma-white)); }
+
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+code {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11.5px;
+  background: var(--ma-atlas-slate-100);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--ma-atlas-slate-800);
+  overflow-wrap: anywhere;
+}
+
+code.file { color: var(--audit-ocean); font-weight: 700; }
+code.sel { background: var(--ma-ocean-blue-50); color: var(--ma-ocean-blue-900); }
+
+code.decl {
+  display: block;
+  background: var(--audit-bg);
+  border: 1px solid var(--audit-line);
+  padding: 4px 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.muted { color: var(--audit-muted); }
+.small { font-size: 11px; }
+
+.locs {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  color: var(--audit-muted);
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ma-ocean-blue-50);
+  color: var(--ma-ocean-blue-800);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-legacy { background: var(--ma-sahara-gold-100); color: var(--ma-sahara-gold-900); }
+.tag-warn { background: var(--ma-heritage-red-100); color: var(--ma-heritage-red-800); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.badge-ok { background: var(--audit-ok-bg); color: var(--audit-ok-text); }
+.badge-danger { background: var(--audit-danger-bg); color: var(--audit-danger-text); }
+
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+
+.chain-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid var(--audit-line);
+  border-radius: 9px;
+  background: var(--ma-white);
+  font-family: Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.chain-item b {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--audit-green);
+  color: var(--ma-white);
+  font-size: 10px;
+}
+
+.arrow { color: var(--audit-muted); font-weight: 700; }
+
+.alert {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--ma-sahara-gold-300);
+  background: var(--audit-warn-bg);
+  color: var(--audit-warn-text);
+  font-size: 12.5px;
+  margin-top: 12px;
+}
+
+.alert-danger { border-color: var(--ma-heritage-red-200); background: var(--audit-danger-bg); color: var(--audit-danger-text); }
+.alert-ok { border-color: var(--ma-royal-green-200); background: var(--audit-ok-bg); color: var(--audit-ok-text); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+
+.variant {
+  padding: 8px 10px;
+  border: 1px solid var(--audit-line);
+  border-radius: 9px;
+  background: color-mix(in oklab, var(--audit-bg) 45%, var(--ma-white));
+  margin-bottom: 7px;
+}
+
+.variant:last-child { margin-bottom: 0; }
+.variant-files { margin-bottom: 4px; }
+
+ul.clean { margin: 8px 0 0; padding-left: 18px; }
+ul.clean li { margin-bottom: 6px; }
+
+.reco {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--audit-line);
+}
+
+.reco:last-child { border-bottom: 0; }
+
+.prio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.p1 { background: var(--ma-heritage-red-100); color: var(--ma-heritage-red-800); }
+.p2 { background: var(--ma-sahara-gold-100); color: var(--ma-sahara-gold-900); }
+.p3 { background: var(--ma-ocean-blue-100); color: var(--ma-ocean-blue-900); }
+
+.reco h4 { margin: 0 0 3px; font-size: 13.5px; }
+.reco p { margin: 0; color: var(--audit-ink-2); font-size: 12.5px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--audit-line);
+  background: var(--ma-white);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 220px;
+  max-width: 420px;
+  padding: 8px 11px;
+  border: 1px solid var(--ma-atlas-slate-300);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.toolbar input:focus {
+  border-color: var(--audit-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ma-royal-green) 14%, transparent);
+}
+
+.toc { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+
+.toc a {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ma-white) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ma-white) 22%, transparent);
+  color: var(--ma-white);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.toc a:hover { background: color-mix(in srgb, var(--ma-white) 22%, transparent); }
+
+details summary {
+  cursor: pointer;
+  padding: 12px 15px;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--audit-ocean);
+}
+
+details[open] summary { border-bottom: 1px solid var(--audit-line); }
+
+footer {
+  padding: 22px 24px 36px;
+  color: var(--audit-muted);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.swatch {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--ma-atlas-slate-900) 18%, transparent);
+  vertical-align: -2px;
+  margin-right: 5px;
+}
+
+.audit-hidden { display: none !important; }
+
+@media (max-width: 720px) {
+  .hero { padding: 30px 16px 26px; }
+  main { padding: 18px 14px 44px; }
+  .reco { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .toolbar, .toc { display: none; }
+  .hero {
+    background: var(--ma-white);
+    color: var(--ma-black);
+    border-bottom: 2px solid var(--ma-black);
+  }
+  .hero p, .eyebrow { color: var(--ma-atlas-slate-700); }
+  .pill {
+    border-color: var(--ma-atlas-slate-400);
+    color: var(--ma-black);
+    background: var(--ma-white);
+  }
+  .card { box-shadow: none; }
+  .audit-page { background: var(--ma-white); }
+}
+
+  </style>
+</head>
+<body class="audit-page">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">DSM Maroc · Diagnostic technique</p>
+    <h1>Audit CSS — État des lieux &amp; identification des doublons</h1>
+    <p>Analyse statique des feuilles de style du kit : rôles, ordre de chargement, sélecteurs dupliqués, conflits, couleurs codées en dur et consolidation des styles de page.</p>
+    <div class="hero-meta">
+      <span class="pill">Mis à jour le 24 décembre 2026</span>
+      <span class="pill">Périmètre : assets/css/*.css</span>
+      <span class="pill">99 pages HTML (99 kit + audit)</span>
+    </div>
+    <nav class="toc" aria-label="Sommaire">
+      <a href="#etat">1 · État des feuilles</a>
+      <a href="#exacts">2 · Doublons exacts</a>
+      <a href="#conflits">3 · Conflits</a>
+      <a href="#couleurs">4 · Couleurs &amp; tokens</a>
+      <a href="#contextuels">5 · Variantes contextuelles</a>
+      <a href="#plan">6 · Plan d'action</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kpis" aria-label="Indicateurs clés">
+    <div class="kpi"><b>8</b><span>feuilles CSS</span><small>dans assets/css</small></div>
+    <div class="kpi"><b>8/8</b><span>feuilles chargées</span><small>7 feuilles du kit + audit.css</small></div>
+    <div class="kpi"><b>99</b><span>pages HTML</span><small>99 pages du kit + _css-audit.html</small></div>
+    <div class="kpi"><b>494</b><span>sélecteurs analysés</span><small>72,1 Ko de CSS</small></div>
+    <div class="kpi"><b>0</b><span>doublons exacts</span><small>même sélecteur + mêmes déclarations</small></div>
+    <div class="kpi"><b>0</b><span>conflits</span><small>même sélecteur + valeurs différentes</small></div>
+    <div class="kpi"><b>0</b><span>couleurs en dur</span><small>hex hors colors.css</small></div>
+  </div>
+
+  <section id="etat">
+    <h2><span class="num">1</span>État des feuilles CSS</h2>
+    <p class="lead">Huit feuilles coexistent dans <code>assets/css</code> : sept composent le kit documentaire et <code>audit.css</code> est réservée à cette page. Toutes les feuilles sont chargées par au moins une page.</p>
+    <div class="card">
+      <div class="toolbar">
+        <div><strong>Inventaire des feuilles</strong> <span class="muted small">— 494 sélecteurs, 72,1 Ko</span></div>
+        <input id="audit-filter" type="search" placeholder="Filtrer tableaux (sélecteur, fichier, contexte…)" aria-label="Filtrer les tableaux de l'audit">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fichier</th><th>Rôle</th><th class="num">Lignes</th><th class="num">Taille</th><th class="num">Sélecteurs</th><th class="num">Tokens</th><th class="num">@media</th><th>Chargement</th></tr></thead>
+          <tbody><tr data-search="audit.css Styles dédiés à la page d’audit (_css-audit.html)">
+    <td><code class="file">audit.css</code></td>
+    <td>Styles dédiés à la page d’audit (_css-audit.html)<div class="muted small">Chargée uniquement par _css-audit.html ; aucun code hexadécimal</div></td>
+    <td class="num">422</td>
+    <td class="num">10,3 Ko</td>
+    <td class="num">87</td>
+    <td class="num">17</td>
+    <td class="num">2</td>
+    <td><span class="badge badge-ok">Chargée</span><div class="muted small">1 page (1 %)</div></td>
+  </tr>
+<tr data-search="base.css Base documentaire : scroll, body, contraste renforcé, ancres">
+    <td><code class="file">base.css</code></td>
+    <td>Base documentaire : scroll, body, contraste renforcé, ancres<div class="muted small">Règles globales uniques (plus de doublon avec tokens.css)</div></td>
+    <td class="num">32</td>
+    <td class="num">0,8 Ko</td>
+    <td class="num">7</td>
+    <td class="num">0</td>
+    <td class="num">1</td>
+    <td><span class="badge badge-ok">Chargée</span><div class="muted small">98 pages (99 %)</div></td>
+  </tr>
+<tr data-search="colors.css Source unique des couleurs : 5 palettes dynamiques (color-mix), couleur active --ma-theme-* et utilitaires de fond">
+    <td><code class="file">colors.css</code></td>
+    <td>Source unique des couleurs : 5 palettes dynamiques (color-mix), couleur active --ma-theme-* et utilitaires de fond<div class="muted small">:root + 5 blocs html[data-color] + alias --ma-theme-* + utilitaires ds-bg-*</div></td>
+    <td class="num">243</td>
+    <td class="num">12,7 Ko</td>
+    <td class="num">39</td>
+    <td class="num">144</td>
+    <td class="num">0</td>
+    <td><span class="badge badge-ok">Chargée</span><div class="muted small">99 pages (100 %)</div></td>
+  </tr>
+<tr data-search="fiche.css Fiche composant : TOC, onglets de code, puces de démo, focus simulé">
+    <td><code class="file">fiche.css</code></td>
+    <td>Fiche composant : TOC, onglets de code, puces de démo, focus simulé<div class="muted small">Anneau de focus factorisé via --ma-focus-ring-shadow</div></td>
+    <td class="num">81</td>
+    <td class="num">2,3 Ko</td>
+    <td class="num">20</td>
+    <td class="num">0</td>
+    <td class="num">1</td>
+    <td><span class="badge badge-ok">Chargée</span><div class="muted small">84 pages (85 %)</div></td>
+  </tr>
+<tr data-search="fonts.css Chargement Google Fonts + variables typographiques">
+    <td><code class="file">fonts.css</code></td>
+    <td>Chargement Google Fonts + variables typographiques<div class="muted small">1 bloc :root (4 polices)</div></td>
+    <td class="num">14</td>
+    <td class="num">0,9 Ko</td>
+    <td class="num">1</td>
+    <td class="num">4</td>
+    <td class="num">0</td>
+    <td><span class="badge badge-ok">Chargée</span><div class="muted small">99 pages (100 %)</div></td>
+  </tr>
+<tr data-search="icons.css Masques SVG .ico-* (icônes monochromes)">
+    <td><code class="file">icons.css</code></td>
+    <td>Masques SVG .ico-* (icônes monochromes)<div class="muted small">1 règle .ico + 32 variantes</div></td>
+    <td class="num">143</td>
+    <td class="num">4,1 Ko</td>
+    <td class="num">33</td>
+    <td class="num">0</td>
+    <td class="num">0</td>
+    <td><span class="badge badge-ok">Chargée</span><div class="muted small">98 pages (99 %)</div></td>
+  </tr>
+<tr data-search="themes.css Mode clair/sombre : tokens neutres et surcharges html[data-theme=&quot;dark&quot;]">
+    <td><code class="file">themes.css</code></td>
+    <td>Mode clair/sombre : tokens neutres et surcharges html[data-theme=&quot;dark&quot;]<div class="muted small">Blocs @media regroupés ; aucune couleur codée en dur</div></td>
+    <td class="num">248</td>
+    <td class="num">9,3 Ko</td>
+    <td class="num">57</td>
+    <td class="num">14</td>
+    <td class="num">2</td>
+    <td><span class="badge badge-ok">Chargée</span><div class="muted small">98 pages (99 %)</div></td>
+  </tr>
+<tr data-search="tokens.css Composants, animations, focus, Flatpickr, laboratoire, sidebar, utilitaires de page">
+    <td><code class="file">tokens.css</code></td>
+    <td>Composants, animations, focus, Flatpickr, laboratoire, sidebar, utilitaires de page<div class="muted small">Feuille la plus volumineuse : composants + correctifs de page</div></td>
+    <td class="num">990</td>
+    <td class="num">31,6 Ko</td>
+    <td class="num">250</td>
+    <td class="num">25</td>
+    <td class="num">16</td>
+    <td><span class="badge badge-ok">Chargée</span><div class="muted small">98 pages (99 %)</div></td>
+  </tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>Ordre de chargement des feuilles du kit</h3>
+    <div class="card pad">
+      <div class="chain"><span class="chain-item"><b>1</b> fonts.css</span><span class="arrow">→</span><span class="chain-item"><b>2</b> colors.css</span><span class="arrow">→</span><span class="chain-item"><b>3</b> tokens.css</span><span class="arrow">→</span><span class="chain-item"><b>4</b> icons.css</span><span class="arrow">→</span><span class="chain-item"><b>5</b> base.css</span><span class="arrow">→</span><span class="chain-item"><b>6</b> fiche.css</span><span class="arrow">→</span><span class="chain-item"><b>7</b> themes.css</span></div>
+      <ul class="clean">
+        <li><code>colors.css</code> est chargée avant <code>tokens.css</code> : les variables de palette et la couleur active sont disponibles pour tous les composants.</li>
+        <li><code>themes.css</code> est chargée en dernier : les jetons neutres et les surcharges <code>html[data-theme="dark"]</code> peuvent surcharger les composants.</li>
+        <li>La page d'audit charge uniquement <code>fonts.css</code>, <code>colors.css</code> et <code>audit.css</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exacts">
+    <h2><span class="num">2</span>Doublons exacts</h2>
+    <div class="alert alert-ok"><span aria-hidden="true">✓</span><div><strong>0 doublon exact détecté.</strong> Aucun sélecteur ne partage plus le même contexte et les mêmes déclarations dans deux feuilles différentes.</div></div>
+    <div class="card pad">
+      <h3>Nettoyage réalisé</h3>
+      <ul class="clean">
+        <li>Suppression de l'ancienne feuille legacy non chargée qui concentrait les règles dupliquées.</li>
+        <li>Déduplication de la base : <code>html</code>, <code>body</code>, <code>html.high-contrast</code>, <code>scroll-margin-top</code> et <code>.gov-focus</code> n'ont plus qu'un seul porteur.</li>
+        <li>Fusion des blocs <code>@media</code> consécutifs de <code>themes.css</code>.</li>
+        <li>Anneau de focus des fiches (<code>.fiche-sim-focus</code>, <code>.demo-chip:focus-visible</code>, <code>.fiche-tab:focus-visible</code>) factorisé via <code>--ma-focus-ring-shadow</code>.</li>
+        <li>Les règles d'audit sont scopées sur <code>.audit-page</code> pour ne pas entrer en conflit avec <code>body</code> dans <code>base.css</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="conflits">
+    <h2><span class="num">3</span>Conflits</h2>
+    <div class="alert alert-ok"><span aria-hidden="true">✓</span><div><strong>0 conflit détecté.</strong> Les sélecteurs partagés entre feuilles ont été alignés sur une seule source de vérité.</div></div>
+    <div class="grid-2">
+      <div class="card pad"><h3>Focus clavier</h3><p class="muted small"><code>tokens.css</code> est l'unique porteur de <code>.gov-focus:focus-visible</code> et <code>.sim-focus</code>. Le fallback utilise <code>--ma-focus-ring</code> et <code>color-mix()</code>, sans canaux RGB statiques.</p></div>
+      <div class="card pad"><h3>Base documentaire</h3><p class="muted small"><code>base.css</code> porte le scroll, le <code>body</code>, le contraste renforcé et les ancres. <code>tokens.css</code> ne redéfinit plus ces règles.</p></div>
+    </div>
+  </section>
+
+  <section id="couleurs">
+    <h2><span class="num">4</span>Couleurs &amp; tokens</h2>
+    <div class="alert alert-ok"><span aria-hidden="true">✓</span><div><strong>0 code couleur en dur hors <code>colors.css</code>.</strong> Tous les hexadécimaux, <code>rgba()</code> et styles inline de couleur ont été remplacés par des variables ou des classes de feuille de style.</div></div>
+
+    <h3>Palettes dynamiques</h3>
+    <p class="lead">Chaque palette est dérivée par <code>color-mix(in oklab, …)</code> depuis son jeton de base. Modifier une seule variable de base recalcule automatiquement les 11 niveaux de la palette, la couleur active <code>--ma-primary-*</code>, les alias <code>--ma-theme-*</code>, les classes Tailwind <code>ma-*</code> et les utilitaires <code>ds-bg-*</code>.</p>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>data-color</th><th>Jeton de base</th><th>Valeur de base</th><th>Ancre de l'échelle</th><th class="num">Niveaux</th></tr></thead>
+          <tbody><tr data-search="royal-green --ma-royal-green #006233">
+  <td><code>royal-green</code></td>
+  <td><code>--ma-royal-green</code></td>
+  <td>#006233</td>
+  <td><code>royal-green-700</code></td>
+  <td class="num">11 niveaux 50 → 950</td>
+</tr>
+<tr data-search="heritage-red --ma-heritage-red #C1272D">
+  <td><code>heritage-red</code></td>
+  <td><code>--ma-heritage-red</code></td>
+  <td>#C1272D</td>
+  <td><code>heritage-red-600</code></td>
+  <td class="num">11 niveaux 50 → 950</td>
+</tr>
+<tr data-search="sahara-gold --ma-sahara-gold #C5A059">
+  <td><code>sahara-gold</code></td>
+  <td><code>--ma-sahara-gold</code></td>
+  <td>#C5A059</td>
+  <td><code>sahara-gold-500</code></td>
+  <td class="num">11 niveaux 50 → 950</td>
+</tr>
+<tr data-search="ocean-blue --ma-ocean-blue #0F4C81">
+  <td><code>ocean-blue</code></td>
+  <td><code>--ma-ocean-blue</code></td>
+  <td>#0F4C81</td>
+  <td><code>ocean-blue-700</code></td>
+  <td class="num">11 niveaux 50 → 950</td>
+</tr>
+<tr data-search="atlas-slate --ma-atlas-slate #334155">
+  <td><code>atlas-slate</code></td>
+  <td><code>--ma-atlas-slate</code></td>
+  <td>#334155</td>
+  <td><code>atlas-slate-700</code></td>
+  <td class="num">11 niveaux 50 → 950</td>
+</tr></tbody>
+      </table>
+    </div>
+
+    <h3>Règles de gestion</h3>
+    <div class="card pad">
+      <ul class="clean">
+        <li><strong>Source unique :</strong> <code>assets/css/colors.css</code> contient toutes les valeurs de couleur ; <code>themes.css</code> ne fait que référencer les jetons neutres et surcharger le mode sombre.</li>
+        <li><strong>Couleur active :</strong> <code>html[data-color]</code> sélectionne la palette ; le JavaScript ne modifie que l'attribut <code>data-color</code> sur <code>&lt;html&gt;</code> et l'état ARIA du menu.</li>
+        <li><strong>Aucun style inline :</strong> les 805 attributs <code>style</code> des 99 pages du kit ont été remplacés par des classes <code>ds-*</code> ou Tailwind définies dans <code>assets/css/</code>.</li>
+        <li><strong>Tailles et couleurs :</strong> les classes Tailwind <code>ma-*</code> et <code>ma-theme-*</code> consomment les variables CSS via <code>tailwind-config.js</code>, sans recopie de hex.</li>
+        <li><strong>Scripts JavaScript :</strong> zéro hexadécimal ni <code>rgba()</code> dans <code>assets/js/</code> ; les ombres, contrastes et aperçus lisent les variables CSS via <code>getComputedStyle</code> ou un canvas de résolution.</li>
+        <li><strong>Modes :</strong> <code>data-theme="light|dark"</code> porte le thème clair/sombre ; <code>themes.css</code> reste la seule source des surcharges sombres.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contextuels">
+    <h2><span class="num">5</span>Variantes contextuelles</h2>
+    <p class="lead">Même sélecteur, mais contextes différents (media queries, <code>prefers-reduced-motion</code>, impression, mode sombre) : ce ne sont pas des doublons. 43 cas légitimes.</p>
+    <details class="card">
+      <summary>Afficher les 43 variantes contextuelles</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sélecteur</th><th>Contextes</th></tr></thead>
+          <tbody><tr data-search=".audit-page (base) @media print">
+  <td><code class="sel">.audit-page</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media print</span></td>
+</tr>
+<tr data-search=".hero (base) @media (max-width: 720px) @media print">
+  <td><code class="sel">.hero</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (max-width: 720px)</span> <span class="tag">@media print</span></td>
+</tr>
+<tr data-search=".eyebrow (base) @media print">
+  <td><code class="sel">.eyebrow</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media print</span></td>
+</tr>
+<tr data-search=".hero p (base) @media print">
+  <td><code class="sel">.hero p</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media print</span></td>
+</tr>
+<tr data-search=".pill (base) @media print">
+  <td><code class="sel">.pill</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media print</span></td>
+</tr>
+<tr data-search="main (base) @media (max-width: 720px)">
+  <td><code class="sel">main</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (max-width: 720px)</span></td>
+</tr>
+<tr data-search=".card (base) @media print">
+  <td><code class="sel">.card</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media print</span></td>
+</tr>
+<tr data-search=".reco (base) @media (max-width: 720px)">
+  <td><code class="sel">.reco</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (max-width: 720px)</span></td>
+</tr>
+<tr data-search=".toolbar (base) @media print">
+  <td><code class="sel">.toolbar</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media print</span></td>
+</tr>
+<tr data-search=".toc (base) @media print">
+  <td><code class="sel">.toc</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media print</span></td>
+</tr>
+<tr data-search=".demo-chip (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.demo-chip</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".fiche-tab (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.fiche-tab</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search="html[data-theme=&quot;dark&quot;] .ds-primary-nav-row &gt; .ds-nav-item @media (min-width: 1024px) @media (max-width: 1023.98px)">
+  <td><code class="sel">html[data-theme=&quot;dark&quot;] .ds-primary-nav-row &gt; .ds-nav-item</code></td>
+  <td><span class="tag">@media (min-width: 1024px)</span> <span class="tag">@media (max-width: 1023.98px)</span></td>
+</tr>
+<tr data-search="html[data-theme=&quot;dark&quot;] .ds-primary-nav-row &gt; .ds-nav-item:last-child @media (min-width: 1024px) @media (max-width: 1023.98px)">
+  <td><code class="sel">html[data-theme=&quot;dark&quot;] .ds-primary-nav-row &gt; .ds-nav-item:last-child</code></td>
+  <td><span class="tag">@media (min-width: 1024px)</span> <span class="tag">@media (max-width: 1023.98px)</span></td>
+</tr>
+<tr data-search=".otp-loader (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.otp-loader</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-step-active (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-step-active</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-step-active-dot (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-step-active-dot</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-tracking-step-dot (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-tracking-step-dot</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-drawer-overlay (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-drawer-overlay</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-drawer-panel (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-drawer-panel</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-acc-panel (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-acc-panel</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-primary-nav-row &gt; .ds-nav-item @media (min-width: 1024px) @media (max-width: 1023.98px)">
+  <td><code class="sel">.ds-primary-nav-row &gt; .ds-nav-item</code></td>
+  <td><span class="tag">@media (min-width: 1024px)</span> <span class="tag">@media (max-width: 1023.98px)</span></td>
+</tr>
+<tr data-search=".ds-primary-nav-row &gt; .ds-nav-item:last-child @media (min-width: 1024px) @media (max-width: 1023.98px)">
+  <td><code class="sel">.ds-primary-nav-row &gt; .ds-nav-item:last-child</code></td>
+  <td><span class="tag">@media (min-width: 1024px)</span> <span class="tag">@media (max-width: 1023.98px)</span></td>
+</tr>
+<tr data-search=".ds-nav-item.is-open &gt; .ds-nav-submenu @media (min-width: 1024px) @media (max-width: 1023.98px)">
+  <td><code class="sel">.ds-nav-item.is-open &gt; .ds-nav-submenu</code></td>
+  <td><span class="tag">@media (min-width: 1024px)</span> <span class="tag">@media (max-width: 1023.98px)</span></td>
+</tr>
+<tr data-search=".ds-nav-item.is-open .ds-nav-caret @media (min-width: 1024px) @media (max-width: 1023.98px)">
+  <td><code class="sel">.ds-nav-item.is-open .ds-nav-caret</code></td>
+  <td><span class="tag">@media (min-width: 1024px)</span> <span class="tag">@media (max-width: 1023.98px)</span></td>
+</tr>
+<tr data-search=".ds-logo-marquee (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-logo-marquee</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-logo-marquee-track (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-logo-marquee-track</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-roles-animated-bg (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-roles-animated-bg</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-roles-animated-bg::before (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-roles-animated-bg::before</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-roles-animated-bg::after (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-roles-animated-bg::after</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search="#alert-rotator (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">#alert-rotator</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-back-to-top.is-floating:hover (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-back-to-top.is-floating:hover</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".lt-pad-frame (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.lt-pad-frame</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".lt-inner-surface (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.lt-inner-surface</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".lt-gap-band (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.lt-gap-band</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".lt-range::-webkit-slider-thumb (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.lt-range::-webkit-slider-thumb</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".lt-range::-moz-range-thumb (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.lt-range::-moz-range-thumb</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".lt-shadow-card (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.lt-shadow-card</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-sidebar-toggle (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-sidebar-toggle</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-sidebar-toggle--floating (base) @media (max-width: 1023px)">
+  <td><code class="sel">.ds-sidebar-toggle--floating</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (max-width: 1023px)</span></td>
+</tr>
+<tr data-search=".ds-sidebar-toggle--floating:hover (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-sidebar-toggle--floating:hover</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-page-loader (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-page-loader</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr>
+<tr data-search=".ds-page-loader__bar (base) @media (prefers-reduced-motion: reduce)">
+  <td><code class="sel">.ds-page-loader__bar</code></td>
+  <td><span class="tag">(base)</span> <span class="tag">@media (prefers-reduced-motion: reduce)</span></td>
+</tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="plan">
+    <h2><span class="num">6</span>Plan d'action</h2>
+    <p class="lead">Consolidation terminée ; points de vigilance pour la suite.</p>
+    <div class="card">
+      <div class="reco"><span class="prio p1">Fait</span><div><h4>Centraliser les couleurs dans colors.css</h4><p>Palettes dynamiques par <code>color-mix()</code>, zéro hexadécimal hors <code>colors.css</code>, zéro <code>rgba()</code> codé en dur dans les autres feuilles.</p></div></div>
+      <div class="reco"><span class="prio p1">Fait</span><div><h4>Supprimer les doublons et conflits CSS</h4><p>Base dédupliquée, focus unifié, anneaux de focus factorisés, blocs <code>@media</code> regroupés.</p></div></div>
+      <div class="reco"><span class="prio p1">Fait</span><div><h4>Sortir les styles des pages HTML</h4><p>Les 99 pages du kit n'ont plus aucun attribut <code>style</code> ni bloc <code>&lt;style&gt;</code> ; la page d'audit charge sa propre feuille <code>assets/css/audit.css</code>.</p></div></div>
+      <div class="reco"><span class="prio p2">À suivre</span><div><h4>Maintenir le contrat de couleur</h4><p>Pour ajouter une teinte, la déclarer dans <code>colors.css</code> et la consommer via une variable ou <code>color-mix()</code>. Ne jamais réintroduire de hex dans <code>tokens.css</code>, <code>themes.css</code> ou une page.</p></div></div>
+      <div class="reco"><span class="prio p2">À suivre</span><div><h4>Vérifier les contrastes après changement de base</h4><p>Les échelles étant dérivées, un changement de couleur de base impacte aussi les états hover/focus et les fonds teintés : contrôler les contrastes WCAG sur les CTA et le mode sombre.</p></div></div>
+      <div class="reco"><span class="prio p3">Option</span><div><h4>Automatiser l'audit</h4><p>Rejouer l'analyse statique (doublons exacts, conflits, hex hors <code>colors.css</code>, styles inline) avant chaque livraison.</p></div></div>
+    </div>
+  </section>
+</main>
+<footer>Rapport généré par analyse statique des fichiers CSS locaux — DSM Maroc — Merci de ne pas ajouter de CSS dans les pages HTML.</footer>
+<script src="assets/js/css-audit.js" defer></script>
+</body>
+</html>

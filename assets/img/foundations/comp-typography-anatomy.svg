@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie typographique trilingue">
+  <defs>
+    <pattern id="grid-comp-typography" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-typography)"/>
+  
+    <rect x="76" y="42" width="408" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="94" y="70" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="300">Plus Jakarta Sans · Light 300 → 800</text>
+    <rect x="76" y="94" width="198" height="48" rx="8" fill="#FFFFFF" stroke="#006233"/>
+    <text x="258" y="124" text-anchor="end" fill="#0F172A" font-family="Cairo, sans-serif" font-size="15" font-weight="700">الخط العربي · Cairo</text>
+    <rect x="286" y="94" width="198" height="48" rx="8" fill="#FFFFFF" stroke="#0F4C81"/>
+    <text x="385" y="124" text-anchor="middle" fill="#0F4C81" font-family="Noto Sans Tifinagh, sans-serif" font-size="14" font-weight="600">ⵜⵉⴼⵉⵏⴰⵖ · Tifinagh</text>
+    <text x="76" y="168" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10.5">H1 36px · H2 24px · Corps 16px · line-height 1.7 (AR)</text>
+    <line x1="200" y1="42" x2="200" y2="32" stroke="#0F4C81" stroke-width="1.5"/><circle cx="200" cy="22" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="200" y="26" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="216" y="26" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Latin FR (weight 300–800)</text>
+    <line x1="175" y1="142" x2="148" y2="184" stroke="#006233" stroke-width="1.5"/><circle cx="140" cy="194" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="140" y="198" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="156" y="198" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Arabe RTL</text>
+    <line x1="385" y1="142" x2="385" y2="184" stroke="#0F172A" stroke-width="1.5"/><circle cx="385" cy="194" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="385" y="198" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="401" y="198" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Amazighe</text>
+    <line x1="428" y1="164" x2="476" y2="164" stroke="#82642D" stroke-width="1.5"/><circle cx="488" cy="164" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="488" y="168" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="488" y="187" text-anchor="middle" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Échelle</text>
+  
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de l’étiquette filtrable">
+  <defs>
+    <pattern id="grid-comp-tag" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-tag)"/>
+  
+    <rect x="92" y="78" width="212" height="34" rx="17" fill="#EFF6FF" stroke="#0F4C81" stroke-width="1.5"/>
+    <text x="112" y="99" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Région : Rabat-Salé</text>
+    <circle cx="284" cy="95" r="10" fill="#DBEAFE"/>
+    <text x="284" y="99" text-anchor="middle" fill="#0F4C81" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">×</text>
+    <rect x="320" y="78" width="148" height="34" rx="17" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="384" y="99" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Format : PDF ×</text>
+    <line x1="145" y1="78" x2="145" y2="46" stroke="#0F4C81" stroke-width="1.5"/><circle cx="145" cy="34" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="145" y="38" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="161" y="38" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Pilule interactive</text>
+    <line x1="284" y1="84" x2="284" y2="46" stroke="#006233" stroke-width="1.5"/><circle cx="284" cy="34" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="284" y="38" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="300" y="38" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Bouton retirer</text>
+    <line x1="198" y1="112" x2="198" y2="162" stroke="#0F172A" stroke-width="1.5"/><circle cx="198" cy="174" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="198" y="178" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="214" y="178" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Filtre actif</text>
+    <line x1="394" y1="112" x2="394" y2="162" stroke="#82642D" stroke-width="1.5"/><circle cx="394" cy="174" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="394" y="178" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="410" y="178" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Focus clavier</text>
+  
+</svg>

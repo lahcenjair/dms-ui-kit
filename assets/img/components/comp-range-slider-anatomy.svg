@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie du curseur de plage">
+  <defs>
+    <pattern id="grid-comp-range-slider" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-range-slider)"/>
+  
+    <text x="98" y="66" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Revenu mensuel déclaré</text>
+    <rect x="366" y="46" width="96" height="28" rx="6" fill="#ECFDF5" stroke="#86EFAC"/>
+    <text x="414" y="65" text-anchor="middle" fill="#006233" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">4 500 DH</text>
+    <rect x="98" y="96" width="364" height="10" rx="5" fill="#E2E8F0"/>
+    <rect x="98" y="96" width="210" height="10" rx="5" fill="#006233"/>
+    <circle cx="308" cy="101" r="14" fill="none" stroke="#C5A059" stroke-width="2.5"/>
+    <circle cx="308" cy="101" r="10" fill="#006233" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="98" y="130" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10.5">0 DH</text>
+    <text x="280" y="130" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10.5">10 000 DH</text>
+    <text x="462" y="130" text-anchor="end" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10.5">20 000 DH</text>
+    <line x1="140" y1="52" x2="124" y2="38" stroke="#0F4C81" stroke-width="1.5"/><circle cx="118" cy="28" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="118" y="32" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="134" y="32" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">&lt;label&gt; + &lt;output&gt;</text>
+    <line x1="165" y1="106" x2="165" y2="164" stroke="#006233" stroke-width="1.5"/><circle cx="165" cy="176" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="165" y="180" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="181" y="180" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Piste &amp; remplissage</text>
+    <line x1="308" y1="86" x2="308" y2="40" stroke="#0F172A" stroke-width="1.5"/><circle cx="308" cy="28" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="308" y="32" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="324" y="32" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Poignée circulaire</text>
+    <line x1="414" y1="134" x2="414" y2="164" stroke="#82642D" stroke-width="1.5"/><circle cx="414" cy="176" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="414" y="180" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="430" y="180" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Bornes min / max</text>
+  
+</svg>

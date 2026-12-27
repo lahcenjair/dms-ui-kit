@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <!-- Light mode card left -->
+  <rect x="10" y="13" width="24" height="38" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="22" cy="25" r="5" fill="#F59E0B"/>
+  <path d="M22 17.5V19M22 31V32.5M14.5 25H16M28 25H29.5" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="15" y="36" width="14" height="3" rx="1.5" fill="#006233"/>
+  <rect x="15" y="42" width="10" height="3" rx="1.5" fill="#CBD5E1"/>
+  <!-- Dark mode card right -->
+  <rect x="30" y="13" width="24" height="38" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <path d="M45 21.5A5.5 5.5 0 1 0 47.5 29.5A4.4 4.4 0 0 1 45 21.5Z" fill="#38BDF8"/>
+  <rect x="35" y="36" width="14" height="3" rx="1.5" fill="#34D399"/>
+  <rect x="35" y="42" width="10" height="3" rx="1.5" fill="#475569"/>
+</svg>

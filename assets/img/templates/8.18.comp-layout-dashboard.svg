@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130">
+  <rect x="20" y="14" width="220" height="102" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="20" y="14" width="44" height="102" rx="8" fill="#0F4C81"/>
+  <rect x="56" y="14" width="8" height="102" fill="#0F4C81"/>
+  <rect x="28" y="26" width="28" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="28" y="40" width="28" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="28" y="51" width="28" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="28" y="62" width="28" height="5" rx="2.5" fill="#C5A059"/>
+  <!-- KPI cards -->
+  <rect x="76" y="24" width="46" height="26" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <rect x="128" y="24" width="46" height="26" rx="5" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <rect x="180" y="24" width="48" height="26" rx="5" fill="#FBF8F1" stroke="#E2CE9B"/>
+  <rect x="84" y="32" width="18" height="7" rx="2" fill="#0F4C81"/>
+  <rect x="136" y="32" width="18" height="7" rx="2" fill="#006233"/>
+  <rect x="188" y="32" width="18" height="7" rx="2" fill="#82642D"/>
+  <!-- List rows -->
+  <rect x="76" y="60" width="152" height="13" rx="3" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="84" y="64.5" width="70" height="4" rx="2" fill="#334155"/>
+  <rect x="196" y="63.5" width="24" height="6" rx="3" fill="#059669"/>
+  <rect x="76" y="77" width="152" height="13" rx="3" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="84" y="81.5" width="60" height="4" rx="2" fill="#334155"/>
+  <rect x="196" y="80.5" width="24" height="6" rx="3" fill="#0F4C81"/>
+  <rect x="76" y="94" width="152" height="13" rx="3" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="84" y="98.5" width="80" height="4" rx="2" fill="#334155"/>
+  <rect x="196" y="97.5" width="24" height="6" rx="3" fill="#C5A059"/>
+</svg>

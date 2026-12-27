@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Illustration graphique : Rouge Institutionnel, pavillon et bassin de la Ménara de Marrakech">
+  <defs>
+    <linearGradient id="sky-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D94A4F"/>
+      <stop offset="56%" stop-color="#F1989B"/>
+      <stop offset="100%" stop-color="#FDE8E8"/>
+    </linearGradient>
+    <linearGradient id="water-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B93036"/>
+      <stop offset="45%" stop-color="#DC7074"/>
+      <stop offset="100%" stop-color="#F4B6B8"/>
+    </linearGradient>
+    <linearGradient id="roof-lit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#197A4D"/>
+      <stop offset="100%" stop-color="#0E5A37"/>
+    </linearGradient>
+    <linearGradient id="roof-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D4F31"/>
+      <stop offset="100%" stop-color="#07321F"/>
+    </linearGradient>
+    <radialGradient id="sun-red-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5F0" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#FDE0D8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F1989B" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="basin-clip">
+      <rect x="0" y="252" width="640" height="88"/>
+    </clipPath>
+    <!-- Pavillon de la Ménara réutilisable (origine en bas au centre x=320, y=242) -->
+    <g id="menara-pavilion">
+      <!-- Terrasse basse & contrefort -->
+      <rect x="242" y="222" width="156" height="20" fill="#941C21"/>
+      <rect x="242" y="222" width="128" height="20" fill="#B8252B"/>
+      <rect x="238" y="218" width="164" height="5" rx="1" fill="#FDE8E8" opacity="0.72"/>
+
+      <!-- Corps principal du pavillon (façade face + aile ombrée) -->
+      <rect x="252" y="138" width="136" height="80" fill="#8C181C"/>
+      <rect x="252" y="138" width="112" height="80" fill="#C1272D"/>
+
+      <!-- Lignes décoratives et corniche sous avant-toit -->
+      <rect x="250" y="138" width="140" height="5" fill="#7F171B"/>
+      <rect x="252" y="143" width="112" height="4" fill="#F6B8B8" opacity="0.65"/>
+      <rect x="252" y="182" width="112" height="3.5" fill="#FDE8E8" opacity="0.5"/>
+
+      <!-- Loggia supérieure (étage central emblématique) -->
+      <rect x="292" y="150" width="32" height="27" rx="1" fill="#FDE8E8" opacity="0.9"/>
+      <path d="M297 177 V162 C297 155 302 152 308 152 C314 152 319 155 319 162 V177 Z" fill="#5A1013"/>
+      <rect x="302" y="168" width="12" height="9" fill="#C5A059" opacity="0.38"/>
+
+      <!-- Petites fenêtres latérales de l'étage -->
+      <rect x="266" y="158" width="11" height="14" rx="5.5" fill="#5A1013" opacity="0.7"/>
+      <rect x="339" y="158" width="11" height="14" rx="5.5" fill="#5A1013" opacity="0.7"/>
+      <rect x="371" y="158" width="8" height="14" rx="4" fill="#460B0E" opacity="0.65"/>
+
+      <!-- Balcon et triple arcade du rez-de-chaussée -->
+      <rect x="252" y="186" width="112" height="32" fill="#A61F25"/>
+      <!-- Arche centrale -->
+      <path d="M292 218 V199 C292 191 299 187 308 187 C317 187 324 191 324 199 V218 Z" fill="#5A1013"/>
+      <!-- Arche gauche -->
+      <path d="M262 218 V201 C262 195 267 192 274 192 C281 192 286 195 286 201 V218 Z" fill="#5A1013" opacity="0.9"/>
+      <!-- Arche droite -->
+      <path d="M330 218 V201 C330 195 335 192 342 192 C349 192 354 195 354 201 V218 Z" fill="#5A1013" opacity="0.9"/>
+      <!-- Lueur chaude intérieure -->
+      <path d="M300 218 V205 C300 201 303.5 199 308 199 C312.5 199 316 201 316 205 V218 Z" fill="#E6C37A" opacity="0.28"/>
+
+      <!-- Garde-corps fin devant les arches -->
+      <rect x="258" y="210" width="100" height="2" fill="#FDE8E8" opacity="0.7"/>
+      <rect x="258" y="212" width="100" height="6" fill="#7F171B" opacity="0.65"/>
+
+      <!-- Grand toit pyramidal en tuiles vertes vernissées -->
+      <path d="M236 140 L314 86 L372 140 Z" fill="url(#roof-lit)"/>
+      <path d="M314 86 L402 140 L372 140 Z" fill="url(#roof-shade)"/>
+      <!-- Bordure inférieure des avant-toits -->
+      <rect x="234" y="138" width="170" height="4" rx="1.5" fill="#07321F"/>
+      <!-- Discrètes nervures de tuiles vernissées -->
+      <g stroke="#2CA068" stroke-width="1.2" opacity="0.45">
+        <line x1="258" y1="138" x2="314" y2="88"/>
+        <line x1="280" y1="138" x2="314" y2="88"/>
+        <line x1="302" y1="138" x2="314" y2="88"/>
+        <line x1="326" y1="138" x2="314" y2="88"/>
+        <line x1="348" y1="138" x2="314" y2="88"/>
+      </g>
+
+      <!-- Épi de faîtage (Jamour doré) -->
+      <line x1="314" y1="86" x2="314" y2="66" stroke="#C5A059" stroke-width="2.5"/>
+      <circle cx="314" cy="80" r="3.6" fill="#E6C37A"/>
+      <circle cx="314" cy="73" r="2.6" fill="#E6C37A"/>
+      <circle cx="314" cy="67" r="1.8" fill="#FFF4D6"/>
+    </g>
+  </defs>
+
+  <!-- Ciel couchant chaud -->
+  <rect width="640" height="252" fill="url(#sky-red)"/>
+
+  <!-- Halo et soleil couchant derrière l'Atlas -->
+  <circle cx="176" cy="148" r="96" fill="url(#sun-red-glow)"/>
+  <circle cx="176" cy="148" r="44" fill="#FFF3EE" opacity="0.9"/>
+
+  <!-- Nuages doux -->
+  <g fill="#FFFFFF" opacity="0.82">
+    <rect x="44" y="64" width="112" height="16" rx="8"/>
+    <circle cx="84" cy="61" r="16"/>
+    <circle cx="116" cy="59" r="12"/>
+    <rect x="430" y="58" width="128" height="18" rx="9"/>
+    <circle cx="476" cy="54" r="18"/>
+    <circle cx="514" cy="52" r="14"/>
+    <rect x="524" y="102" width="76" height="12" rx="6"/>
+  </g>
+
+  <!-- Chaîne lointaine du Haut Atlas (silhouettes & crêtes enneigées) -->
+  <path d="M0 198 L72 146 L126 176 L204 128 L272 178 L348 134 L424 174 L498 130 L578 168 L640 144 L640 246 L0 246 Z" fill="#C94B4F" opacity="0.42"/>
+  <g fill="#FFF3EE" opacity="0.48">
+    <path d="M204 128 L184 146 L196 144 L204 150 L214 143 L226 147 Z"/>
+    <path d="M348 134 L331 150 L341 148 L348 153 L356 147 L366 151 Z"/>
+    <path d="M498 130 L479 147 L491 145 L498 150 L507 144 L518 148 Z"/>
+  </g>
+
+  <!-- Oliveraie de la Ménara (colline boisée encadrant le pavillon) -->
+  <path d="M0 206 Q96 184 196 202 Q256 212 320 208 Q384 204 452 198 Q548 188 640 206 L640 244 L0 244 Z" fill="#8E1A1E"/>
+  <g fill="#7F171B">
+    <circle cx="38" cy="212" r="24"/>
+    <circle cx="78" cy="204" r="28"/>
+    <circle cx="124" cy="214" r="24"/>
+    <circle cx="168" cy="208" r="26"/>
+    <circle cx="212" cy="218" r="20"/>
+    <circle cx="430" cy="216" r="22"/>
+    <circle cx="476" cy="206" r="27"/>
+    <circle cx="524" cy="212" r="25"/>
+    <circle cx="572" cy="204" r="28"/>
+    <circle cx="614" cy="214" r="22"/>
+  </g>
+  <!-- Cyprès élancés caractéristiques des jardins de Marrakech -->
+  <g fill="#5A1013">
+    <ellipse cx="192" cy="198" rx="6" ry="26"/>
+    <ellipse cx="222" cy="202" rx="5.5" ry="22"/>
+    <ellipse cx="422" cy="200" rx="6" ry="24"/>
+    <ellipse cx="452" cy="194" rx="6.5" ry="28"/>
+  </g>
+  <!-- Touches de feuillage plus claires -->
+  <g fill="#A61F25" opacity="0.8">
+    <circle cx="64" cy="216" r="18"/>
+    <circle cx="148" cy="220" r="16"/>
+    <circle cx="498" cy="218" r="18"/>
+    <circle cx="586" cy="218" r="16"/>
+  </g>
+
+  <!-- Pavillon de la Ménara -->
+  <use href="#menara-pavilion"/>
+
+  <!-- Margelle et mur d'enceinte du grand bassin -->
+  <rect x="0" y="242" width="640" height="6" fill="#C1272D"/>
+  <rect x="0" y="248" width="640" height="4" fill="#FDE8E8" opacity="0.78"/>
+
+  <!-- Grand bassin miroir de la Ménara -->
+  <rect x="0" y="252" width="640" height="88" fill="url(#water-red)"/>
+
+  <!-- Reflet doux inversé du soleil et du pavillon dans le bassin -->
+  <g clip-path="url(#basin-clip)">
+    <ellipse cx="176" cy="296" rx="58" ry="28" fill="#FFF3EE" opacity="0.24"/>
+    <g transform="translate(0, 496) scale(1, -1)" opacity="0.28">
+      <use href="#menara-pavilion"/>
+    </g>
+    <!-- Légères ondulations de l'eau -->
+    <g fill="none" stroke="#FFF3EE" stroke-linecap="round" opacity="0.42">
+      <path d="M56 270 H136" stroke-width="2"/>
+      <path d="M254 274 H378" stroke-width="2.2"/>
+      <path d="M482 268 H572" stroke-width="2"/>
+      <path d="M108 294 H222" stroke-width="2.4"/>
+      <path d="M276 298 H364" stroke-width="2.2"/>
+      <path d="M438 296 H548" stroke-width="2.2"/>
+      <path d="M62 320 H188" stroke-width="2.6"/>
+      <path d="M242 322 H396" stroke-width="2.8"/>
+      <path d="M466 318 H598" stroke-width="2.4"/>
+    </g>
+  </g>
+</svg>

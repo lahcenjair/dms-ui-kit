@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de l'état vide (Empty State)">
+  <defs>
+    <pattern id="grid-comp-empty-state" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-empty-state)"/>
+  <rect x="95" y="22" width="370" height="156" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <circle cx="280" cy="60" r="22" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M269 54 h8 l3 3 h11 a2 2 0 0 1 2 2 v10 a2 2 0 0 1 -2 2 h-22 a2 2 0 0 1 -2 -2 v-13 a2 2 0 0 1 2 -2 z" fill="#EFF6FF" stroke="#0F4C81" stroke-width="1.6"/>
+  <text x="280" y="98" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Aucune démarche en cours</text>
+  <text x="280" y="116" text-anchor="middle" fill="#64748B" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Vous n'avez déposé aucun dossier pour le moment.</text>
+  <rect x="174" y="132" width="130" height="30" rx="7" fill="#006233"/>
+  <text x="239" y="151" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Nouvelle demande</text>
+  <rect x="314" y="132" width="76" height="30" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="352" y="151" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Guide</text>
+  <line x1="304" y1="60" x2="394" y2="60" stroke="#0F4C81" stroke-width="1.5"/>
+  <circle cx="406" cy="60" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="406" y="64" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text>
+  <text x="422" y="64" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Illustration SVG</text>
+  <line x1="184" y1="98" x2="122" y2="98" stroke="#006233" stroke-width="1.5"/>
+  <circle cx="110" cy="98" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="110" y="102" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text>
+  <text x="94" y="102" text-anchor="end" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Titre + Message</text>
+  <line x1="226" y1="162" x2="194" y2="188" stroke="#0F172A" stroke-width="1.5"/>
+  <circle cx="182" cy="198" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="182" y="202" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text>
+  <text x="198" y="202" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Action primaire</text>
+  <line x1="352" y1="162" x2="352" y2="186" stroke="#82642D" stroke-width="1.5"/>
+  <circle cx="352" cy="198" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="352" y="202" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text>
+  <text x="368" y="202" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Action secondaire</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de la fenêtre modale">
+  <defs>
+    <pattern id="grid-comp-modal" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-modal)"/>
+  
+    <rect x="66" y="24" width="428" height="172" rx="12" fill="rgba(15,23,42,0.18)"/>
+    <rect x="130" y="38" width="300" height="144" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="148" y="52" width="124" height="20" rx="10" fill="#ECFDF5"/>
+    <text x="210" y="66" text-anchor="middle" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Signature · Loi 43-20</text>
+    <text x="410" y="66" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">×</text>
+    <text x="148" y="92" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Confirmer le dépôt officiel ?</text>
+    <text x="148" y="112" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Votre dossier recevra un horodatage certifié.</text>
+    <line x1="148" y1="130" x2="412" y2="130" stroke="#E2E8F0"/>
+    <rect x="260" y="140" width="66" height="28" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="293" y="158" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Annuler</text>
+    <rect x="334" y="140" width="78" height="28" rx="7" fill="#006233"/>
+    <text x="373" y="158" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Valider</text>
+    <line x1="96" y1="88" x2="64" y2="88" stroke="#0F4C81" stroke-width="1.5"/><circle cx="52" cy="88" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="52" y="92" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="52" y="111" text-anchor="middle" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Voile</text>
+    <line x1="410" y1="52" x2="410" y2="32" stroke="#006233" stroke-width="1.5"/><circle cx="410" cy="20" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="410" y="24" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="426" y="24" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">En-tête &amp; ×</text>
+    <line x1="430" y1="110" x2="492" y2="110" stroke="#0F172A" stroke-width="1.5"/><circle cx="504" cy="110" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="504" y="114" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="504" y="133" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Corps</text>
+    <line x1="340" y1="168" x2="340" y2="186" stroke="#82642D" stroke-width="1.5"/><circle cx="340" cy="198" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="340" y="202" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="356" y="202" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Actions + focus trap</text>
+  
+</svg>

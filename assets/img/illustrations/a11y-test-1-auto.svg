@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" fill="none">
+  <rect x="6" y="6" width="248" height="98" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <!-- Gauge 100 -->
+  <rect x="18" y="16" width="90" height="78" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <circle cx="63" cy="50" r="24" fill="#ECFDF5" stroke="#006233" stroke-width="4.5"/>
+  <text x="63" y="55" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#006233">100</text>
+  <text x="63" y="85" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#0F4C81">axe-core</text>
+  <!-- Audit checklist bars -->
+  <rect x="116" y="16" width="126" height="78" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <circle cx="132" cy="34" r="6" fill="#006233"/>
+  <path d="M129.5 34l1.8 1.8 3.5-3.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="31" width="84" height="6" rx="3" fill="#0F172A"/>
+  <circle cx="132" cy="55" r="6" fill="#C5A059"/>
+  <rect x="144" y="52" width="68" height="6" rx="3" fill="#0F4C81"/>
+  <circle cx="132" cy="76" r="6" fill="#C1272D"/>
+  <rect x="144" y="73" width="52" height="6" rx="3" fill="#9F1D22"/>
+</svg>

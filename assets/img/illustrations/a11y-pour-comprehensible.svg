@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" fill="none">
+  <rect x="8" y="8" width="244" height="104" rx="12" fill="#FBF8F1" stroke="#E2CE9B" stroke-width="1.5"/>
+  <!-- Bilingual clarity header -->
+  <rect x="20" y="20" width="220" height="80" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="30" y="28" width="64" height="18" rx="9" fill="#006233"/>
+  <text x="62" y="40" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">FR · AR · ⵜⵎⵣ</text>
+  <rect x="102" y="28" width="54" height="18" rx="9" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="129" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#0F4C81">lang="fr"</text>
+  <circle cx="218" cy="37" r="9" fill="#ECFDF5" stroke="#006233" stroke-width="1.5"/>
+  <path d="M214 37l2.5 2.5 5-5" stroke="#006233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Input + clear helper message -->
+  <rect x="30" y="54" width="128" height="22" rx="6" fill="#F8FAFC" stroke="#0F4C81" stroke-width="1.5"/>
+  <rect x="38" y="63" width="62" height="4" rx="2" fill="#0F172A"/>
+  <rect x="166" y="54" width="64" height="22" rx="6" fill="#FDF2F2" stroke="#C1272D" stroke-width="1.5"/>
+  <circle cx="177" cy="65" r="5" fill="#C1272D"/>
+  <path d="M177 62.5v3M177 67.5h.01" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="186" y="63" width="36" height="4" rx="2" fill="#9F1D22"/>
+  <rect x="30" y="83" width="152" height="7" rx="3.5" fill="#C5A059" opacity="0.55"/>
+  <rect x="188" y="83" width="42" height="7" rx="3.5" fill="#006233" opacity="0.35"/>
+</svg>

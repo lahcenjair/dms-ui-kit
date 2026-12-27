@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de l’info-bulle contextuelle">
+  <defs>
+    <pattern id="grid-comp-tooltip" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-tooltip)"/>
+
+  <!-- Bulle gris foncé + flèche inférieure (alignée à droite) -->
+  <rect x="272" y="34" width="264" height="54" rx="10" fill="#334155"/>
+  <text x="404" y="57" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Identifiant Commun de l'Entreprise</text>
+  <text x="404" y="74" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10">(15 chiffres · obligatoire)</text>
+  <path d="M438 88 l8 10 l8 -10 z" fill="#334155"/>
+
+  <!-- Lien déclencheur décalé à l'extrême droite sous l'info-bulle -->
+  <rect x="356" y="108" width="180" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="434" y="130" text-anchor="middle" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-decoration="underline">Identifiant ICE ?</text>
+  <circle cx="512" cy="126" r="9" fill="#EFF6FF" stroke="#0F4C81" stroke-width="1.4"/>
+  <text x="512" y="130" text-anchor="middle" fill="#0F4C81" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">?</text>
+
+  <!-- Repères anatomiques -->
+  <line x1="512" y1="136" x2="512" y2="170" stroke="#0F4C81" stroke-width="1.5"/>
+  <circle cx="512" cy="182" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="512" y="186" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text>
+  <text x="496" y="186" text-anchor="end" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Lien déclencheur</text>
+
+  <line x1="272" y1="54" x2="160" y2="54" stroke="#006233" stroke-width="1.5"/>
+  <circle cx="148" cy="54" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="148" y="58" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text>
+  <text x="148" y="76" text-anchor="middle" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Fond gris foncé</text>
+
+  <line x1="440" y1="95" x2="325" y2="174" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="316" cy="182" r="11" fill="#334155" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="316" y="186" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text>
+  <text x="300" y="186" text-anchor="end" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Flèche inférieure</text>
+
+  <line x1="272" y1="78" x2="160" y2="112" stroke="#82642D" stroke-width="1.5"/>
+  <circle cx="148" cy="116" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="148" y="120" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text>
+  <text x="148" y="138" text-anchor="middle" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Échap / Survol</text>
+</svg>

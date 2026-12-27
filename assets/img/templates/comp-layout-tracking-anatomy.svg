@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie du suivi de dossier et récépissé">
+  <defs>
+    <pattern id="grid-comp-layout-tracking" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-layout-tracking)"/>
+  
+    <rect x="76" y="34" width="408" height="148" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="96" y="56" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">Dossier N° ADD-2026-084921</text>
+    <rect x="344" y="42" width="124" height="20" rx="10" fill="#EFF6FF"/>
+    <text x="406" y="56" text-anchor="middle" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Instruction 3/4</text>
+    <line x1="96" y1="70" x2="464" y2="70" stroke="#E2E8F0"/>
+    <line x1="112" y1="88" x2="112" y2="152" stroke="#CBD5E1" stroke-width="2"/>
+    <circle cx="112" cy="88" r="11" fill="#006233"/>
+    <text x="112" y="92" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1</text>
+    <text x="134" y="92" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Dépôt confirmé (achevée)</text>
+    <circle cx="112" cy="122" r="15" fill="rgba(15,76,129,0.2)"/>
+    <circle cx="112" cy="122" r="11" fill="#0F4C81"/>
+    <text x="112" y="126" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">3</text>
+    <text x="134" y="126" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Vérification biométrique (pulse)</text>
+    <circle cx="112" cy="156" r="11" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="112" y="160" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">4</text>
+    <text x="134" y="160" fill="#64748B" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Récépissé CEV &amp; PDF</text>
+    <rect x="366" y="132" width="96" height="34" rx="8" fill="#ECFDF5" stroke="#006233"/>
+    <text x="414" y="153" text-anchor="middle" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">CEV · PDF ↓</text>
+    <line x1="200" y1="42" x2="200" y2="26" stroke="#0F4C81" stroke-width="1.5"/><circle cx="200" cy="18" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="200" y="22" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="216" y="22" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Référence &amp; statut</text>
+    <line x1="100" y1="122" x2="58" y2="122" stroke="#006233" stroke-width="1.5"/><circle cx="48" cy="122" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="48" y="126" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="48" y="145" text-anchor="middle" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Frise</text>
+    <line x1="414" y1="166" x2="414" y2="188" stroke="#0F172A" stroke-width="1.5"/><circle cx="414" cy="198" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="414" y="202" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="430" y="202" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Code CEV</text>
+    <line x1="200" y1="162" x2="228" y2="192" stroke="#82642D" stroke-width="1.5"/><circle cx="240" cy="198" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="240" y="202" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="256" y="202" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Téléchargement PDF</text>
+  
+</svg>

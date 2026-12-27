@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" fill="none">
+  <rect x="6" y="6" width="248" height="98" rx="12" fill="#FBF8F1" stroke="#E2CE9B" stroke-width="1.5"/>
+  <!-- Skip link pill -->
+  <rect x="20" y="18" width="112" height="24" rx="7" fill="#006233" stroke="#C5A059" stroke-width="2.5"/>
+  <text x="76" y="33" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Aller au contenu</text>
+  <!-- Tab order flow -->
+  <path d="M134 30h24" stroke="#C5A059" stroke-width="2" stroke-dasharray="3 2"/>
+  <rect x="162" y="18" width="78" height="24" rx="7" fill="#FFFFFF" stroke="#0F4C81" stroke-width="1.5"/>
+  <text x="201" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#0F4C81">1 · Tab ⇥</text>
+  <!-- Focused modal CTA -->
+  <rect x="20" y="52" width="220" height="40" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="30" y="62" width="84" height="20" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="72" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#0F4C81">.gov-focus</text>
+  <rect x="124" y="60" width="52" height="24" rx="7" fill="#ECFDF5" stroke="#C5A059" stroke-width="2.5"/>
+  <rect x="129" y="65" width="42" height="14" rx="4" fill="#006233"/>
+  <rect x="184" y="62" width="46" height="20" rx="6" fill="#FDF2F2" stroke="#F6C6C8"/>
+  <text x="207" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#C1272D">Esc</text>
+</svg>

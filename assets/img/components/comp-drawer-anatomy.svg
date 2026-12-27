@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie du tiroir latéral">
+  <defs>
+    <pattern id="grid-comp-drawer" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-drawer)"/>
+  
+    <rect x="76" y="28" width="408" height="164" rx="12" fill="rgba(15,23,42,0.16)"/>
+    <rect x="276" y="28" width="208" height="164" rx="12" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2"/>
+    <text x="294" y="54" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Détail MA-2026-9910</text>
+    <text x="466" y="54" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">×</text>
+    <line x1="276" y1="66" x2="484" y2="66" stroke="#E2E8F0"/>
+    <rect x="294" y="80" width="170" height="44" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="306" y="92" width="120" height="7" rx="3.5" fill="#475569"/>
+    <rect x="306" y="106" width="90" height="7" rx="3.5" fill="#006233"/>
+    <line x1="276" y1="142" x2="484" y2="142" stroke="#E2E8F0"/>
+    <rect x="306" y="152" width="70" height="28" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="341" y="170" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">Fermer</text>
+    <rect x="386" y="152" width="80" height="28" rx="6" fill="#006233"/>
+    <text x="426" y="170" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Appliquer</text>
+    <line x1="200" y1="108" x2="152" y2="108" stroke="#0F4C81" stroke-width="1.5"/><circle cx="140" cy="108" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="140" y="112" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="140" y="131" text-anchor="middle" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Backdrop</text>
+    <line x1="380" y1="28" x2="380" y2="22" stroke="#006233" stroke-width="1.5"/><circle cx="380" cy="16" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="380" y="20" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="396" y="20" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">En-tête fixe</text>
+    <line x1="484" y1="102" x2="502" y2="102" stroke="#0F172A" stroke-width="1.5"/><circle cx="514" cy="102" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="514" y="106" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="514" y="125" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Corps</text>
+    <line x1="380" y1="192" x2="380" y2="198" stroke="#82642D" stroke-width="1.5"/><circle cx="380" cy="204" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="380" y="208" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="396" y="208" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Pied sticky LTR/RTL</text>
+  
+</svg>

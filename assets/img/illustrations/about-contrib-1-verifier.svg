@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" fill="none">
+  <rect x="6" y="6" width="248" height="98" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="18" y="16" width="224" height="78" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <!-- Search bar + matching bricks -->
+  <rect x="30" y="24" width="200" height="20" rx="6" fill="#F8FAFC" stroke="#0F4C81" stroke-width="1.5"/>
+  <circle cx="44" cy="34" r="5" stroke="#0F4C81" stroke-width="1.5"/>
+  <path d="M48 38l3 3" stroke="#0F4C81" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="58" y="31" width="96" height="6" rx="3" fill="#64748B"/>
+  <rect x="30" y="52" width="62" height="32" rx="6" fill="#ECFDF5" stroke="#006233"/>
+  <circle cx="61" cy="68" r="7" fill="#006233"/>
+  <path d="M58 68l2 2 4-4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="99" y="52" width="62" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="110" y="65" width="40" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="168" y="52" width="62" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="179" y="65" width="40" height="6" rx="3" fill="#CBD5E1"/>
+</svg>

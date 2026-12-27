@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie de la zone de texte">
+  <defs>
+    <pattern id="grid-comp-textarea" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-textarea)"/>
+  
+    <text x="105" y="42" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Objet de la réclamation *</text>
+    <rect x="105" y="50" width="350" height="96" rx="8" fill="#FFFFFF" stroke="#006233" stroke-width="2"/>
+    <text x="122" y="74" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Demande de rectification de l'adresse</text>
+    <text x="122" y="94" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="12">postale figurant sur le récépissé...</text>
+    <path d="M440 138 l8 -8 M445 138 l3 -3" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="105" y="164" fill="#64748B" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Évitez les données sensibles.</text>
+    <text x="455" y="164" text-anchor="end" fill="#0F4C81" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">142 / 500</text>
+    <line x1="245" y1="38" x2="278" y2="24" stroke="#0F4C81" stroke-width="1.5"/><circle cx="290" cy="24" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="290" y="28" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="306" y="28" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">&lt;label&gt;</text>
+    <line x1="455" y1="96" x2="483" y2="96" stroke="#006233" stroke-width="1.5"/><circle cx="495" cy="96" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="495" y="100" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="495" y="119" text-anchor="middle" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">resize-y</text>
+    <line x1="415" y1="168" x2="415" y2="182" stroke="#0F172A" stroke-width="1.5"/><circle cx="415" cy="194" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="415" y="198" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="431" y="198" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Compteur live</text>
+    <line x1="165" y1="168" x2="165" y2="182" stroke="#82642D" stroke-width="1.5"/><circle cx="165" cy="194" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="165" y="198" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="181" y="198" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">aria-describedby</text>
+  
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie du sélecteur de langue">
+  <defs>
+    <pattern id="grid-comp-lang-selector" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-lang-selector)"/>
+  
+    <rect x="110" y="68" width="340" height="64" rx="12" fill="#004D28"/>
+    <rect x="122" y="80" width="316" height="40" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)"/>
+    <rect x="126" y="84" width="96" height="32" rx="6" fill="#FFFFFF"/>
+    <text x="174" y="104" text-anchor="middle" fill="#004D28" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Français</text>
+    <text x="278" y="104" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, sans-serif" font-size="13" font-weight="700">العربية</text>
+    <text x="382" y="104" text-anchor="middle" fill="#E2E8F0" font-family="Noto Sans Tifinagh, sans-serif" font-size="12" font-weight="600">ⵜⴰⵎⴰⵣⵉⵖⵜ</text>
+    <line x1="174" y1="84" x2="174" y2="44" stroke="#0F4C81" stroke-width="1.5"/><circle cx="174" cy="32" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="174" y="36" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="190" y="36" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">aria-pressed=&quot;true&quot;</text>
+    <line x1="278" y1="120" x2="278" y2="162" stroke="#006233" stroke-width="1.5"/><circle cx="278" cy="174" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="278" y="178" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="294" y="178" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Polices trilingues</text>
+    <line x1="382" y1="84" x2="382" y2="44" stroke="#0F172A" stroke-width="1.5"/><circle cx="382" cy="32" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="382" y="36" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="398" y="36" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">dir=&quot;ltr|rtl&quot;</text>
+    <line x1="130" y1="132" x2="130" y2="162" stroke="#82642D" stroke-width="1.5"/><circle cx="130" cy="174" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="130" y="178" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="146" y="178" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Contraste bandeau</text>
+  
+</svg>

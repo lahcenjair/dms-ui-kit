@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Anatomie du pied de page 4 colonnes">
+  <defs>
+    <pattern id="grid-comp-footer" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="220" rx="12" fill="#F8FAFC"/>
+  <rect width="560" height="220" rx="12" fill="url(#grid-comp-footer)"/>
+  
+    <rect x="66" y="34" width="428" height="146" rx="12" fill="#004D28"/>
+    <rect x="82" y="50" width="114" height="84" rx="8" fill="rgba(255,255,255,0.12)"/>
+    <rect x="206" y="50" width="84" height="84" rx="8" fill="rgba(255,255,255,0.08)"/>
+    <rect x="300" y="50" width="76" height="84" rx="8" fill="rgba(255,255,255,0.08)"/>
+    <rect x="386" y="50" width="92" height="84" rx="8" fill="rgba(255,255,255,0.12)"/>
+    <text x="139" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Identité 4/12</text>
+    <text x="248" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Contact 3/12</text>
+    <text x="338" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Menu 2/12</text>
+    <text x="432" y="96" text-anchor="middle" fill="#E2C58B" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Portails 3/12</text>
+    <rect x="66" y="144" width="428" height="36" rx="0" fill="#00381D"/>
+    <text x="86" y="166" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Mentions légales · Accessibilité · FAQ</text>
+    <rect x="410" y="151" width="70" height="22" rx="11" fill="rgba(255,255,255,0.16)"/>
+    <text x="445" y="166" text-anchor="middle" fill="#E2C58B" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">↑ Haut</text>
+    <line x1="139" y1="50" x2="139" y2="30" stroke="#0F4C81" stroke-width="1.5"/><circle cx="139" cy="20" r="11" fill="#0F4C81" stroke="#FFFFFF" stroke-width="1.5"/><text x="139" y="24" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text><text x="155" y="24" text-anchor="start" fill="#0F4C81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Identité</text>
+    <line x1="248" y1="50" x2="248" y2="30" stroke="#006233" stroke-width="1.5"/><circle cx="248" cy="20" r="11" fill="#006233" stroke="#FFFFFF" stroke-width="1.5"/><text x="248" y="24" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text><text x="264" y="24" text-anchor="start" fill="#006233" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Contact</text>
+    <line x1="342" y1="50" x2="350" y2="26" stroke="#0F172A" stroke-width="1.5"/><circle cx="355" cy="20" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/><text x="355" y="24" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3</text><text x="371" y="24" text-anchor="start" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Liens</text>
+    <line x1="410" y1="168" x2="354" y2="192" stroke="#82642D" stroke-width="1.5"/><circle cx="340" cy="198" r="11" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.5"/><text x="340" y="202" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text><text x="356" y="202" text-anchor="start" fill="#82642D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Barre légale + Haut de page</text>
+  
+</svg>

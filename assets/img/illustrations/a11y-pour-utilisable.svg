@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" fill="none">
+  <rect x="8" y="8" width="244" height="104" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <!-- Keyboard keys -->
+  <rect x="20" y="22" width="112" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="30" y="32" width="52" height="24" rx="6" fill="#0F4C81"/>
+  <text x="56" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#FFFFFF">Tab ⇥</text>
+  <rect x="88" y="32" width="34" height="24" rx="6" fill="#FBF8F1" stroke="#C5A059" stroke-width="2"/>
+  <text x="105" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#82642D">↵</text>
+  <rect x="30" y="64" width="26" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <path d="M45 71l-5 4 5 4" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="62" y="64" width="26" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <path d="M73 71l5 4-5 4" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="64" width="28" height="22" rx="5" fill="#FDF2F2" stroke="#F6C6C8"/>
+  <text x="108" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#C1272D">Esc</text>
+  <!-- Focus button + target -->
+  <rect x="142" y="22" width="98" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="152" y="32" width="78" height="26" rx="8" fill="#ECFDF5" stroke="#C5A059" stroke-width="2.5"/>
+  <rect x="157" y="37" width="68" height="16" rx="5" fill="#006233"/>
+  <rect x="168" y="43.5" width="46" height="3" rx="1.5" fill="#FFFFFF"/>
+  <!-- Cursor & touch target 44px -->
+  <circle cx="174" cy="77" r="13" fill="#FBF8F1" stroke="#C5A059" stroke-dasharray="3 2" stroke-width="1.5"/>
+  <circle cx="174" cy="77" r="5" fill="#C1272D"/>
+  <rect x="195" y="67" width="34" height="20" rx="6" fill="#EFF6FF" stroke="#0F4C81"/>
+  <text x="212" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#0F4C81">44px</text>
+</svg>

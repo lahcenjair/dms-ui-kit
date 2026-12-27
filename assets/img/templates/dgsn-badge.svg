@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-label="Module d'identité numérique CNIE">
+  <rect width="32" height="32" rx="8" fill="#006233"/>
+  <path d="M16 5L25 8.6V16.4C25 22.1 21 26.6 16 28C11 26.6 7 22.1 7 16.4V8.6L16 5Z" fill="#FFFFFF" fill-opacity="0.15" stroke="#E2CE9B" stroke-width="1.5"/>
+  <rect x="11.5" y="12.5" width="9" height="6.8" rx="1.5" fill="#FFFFFF"/>
+  <circle cx="14.5" cy="15.4" r="1.3" fill="#0F4C81"/>
+  <rect x="16.8" y="14.2" width="2.4" height="1" rx="0.5" fill="#006233"/>
+  <rect x="16.8" y="16.1" width="2" height="1" rx="0.5" fill="#C1272D"/>
+  <path d="M12.5 22.1L15 24L19.5 20.8" stroke="#E2CE9B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

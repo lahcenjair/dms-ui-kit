@@ -1,0 +1,254 @@
+/* ==========================================================================
+   DSM Maroc — Palettes institutionnelles & couleur active
+   --------------------------------------------------------------------------
+   - Source unique de toutes les couleurs du kit.
+   - 5 palettes complètes (50 → 950) dérivées dynamiquement par color-mix()
+     depuis les 5 jetons de base : modifier une teinte de base recalcule
+     automatiquement toute son échelle.
+   - Expose la palette active via --ma-primary-* puis --ma-theme-*.
+   - La sélection est portée par <html data-color="..."> (défaut : royal-green).
+   - Le thème clair / sombre est géré dans assets/css/themes.css.
+   ========================================================================== */
+
+:root {
+  /* Constantes neutres et sémantiques */
+  --ma-white: #FFFFFF;
+  --ma-black: #000000;
+  --ma-info-400: #38BDF8;
+  --ma-night-950: #070B09;
+
+  /* Tokens de base des 5 palettes */
+  --ma-royal-green: #006233;
+  --ma-heritage-red: #C1272D;
+  --ma-sahara-gold: #C5A059;
+  --ma-ocean-blue: #0F4C81;
+  --ma-atlas-slate: #334155;
+
+  /* Vert Souverain (royal-green) — ancre : 700 */
+  --ma-royal-green-50:  color-mix(in oklab, var(--ma-royal-green) 5%,  var(--ma-white));
+  --ma-royal-green-100: color-mix(in oklab, var(--ma-royal-green) 10%, var(--ma-white));
+  --ma-royal-green-200: color-mix(in oklab, var(--ma-royal-green) 21%, var(--ma-white));
+  --ma-royal-green-300: color-mix(in oklab, var(--ma-royal-green) 37%, var(--ma-white));
+  --ma-royal-green-400: color-mix(in oklab, var(--ma-royal-green) 56%, var(--ma-white));
+  --ma-royal-green-500: color-mix(in oklab, var(--ma-royal-green) 76%, var(--ma-white));
+  --ma-royal-green-600: color-mix(in oklab, var(--ma-royal-green) 90%, var(--ma-white));
+  --ma-royal-green-700: var(--ma-royal-green);
+  --ma-royal-green-800: color-mix(in oklab, var(--ma-royal-green) 82%, var(--ma-black));
+  --ma-royal-green-900: color-mix(in oklab, var(--ma-royal-green) 58%, var(--ma-black));
+  --ma-royal-green-950: color-mix(in oklab, var(--ma-royal-green) 34%, var(--ma-black));
+
+  /* Rouge Institutionnel (heritage-red) — ancre : 600 */
+  --ma-heritage-red-50:  color-mix(in oklab, var(--ma-heritage-red) 6%,  var(--ma-white));
+  --ma-heritage-red-100: color-mix(in oklab, var(--ma-heritage-red) 12%, var(--ma-white));
+  --ma-heritage-red-200: color-mix(in oklab, var(--ma-heritage-red) 24%, var(--ma-white));
+  --ma-heritage-red-300: color-mix(in oklab, var(--ma-heritage-red) 43%, var(--ma-white));
+  --ma-heritage-red-400: color-mix(in oklab, var(--ma-heritage-red) 65%, var(--ma-white));
+  --ma-heritage-red-500: color-mix(in oklab, var(--ma-heritage-red) 82%, var(--ma-white));
+  --ma-heritage-red-600: var(--ma-heritage-red);
+  --ma-heritage-red-700: color-mix(in oklab, var(--ma-heritage-red) 82%, var(--ma-black));
+  --ma-heritage-red-800: color-mix(in oklab, var(--ma-heritage-red) 65%, var(--ma-black));
+  --ma-heritage-red-900: color-mix(in oklab, var(--ma-heritage-red) 47%, var(--ma-black));
+  --ma-heritage-red-950: color-mix(in oklab, var(--ma-heritage-red) 30%, var(--ma-black));
+
+  /* Or Royal Saharien (sahara-gold) — ancre : 500 */
+  --ma-sahara-gold-50:  color-mix(in oklab, var(--ma-sahara-gold) 5%,  var(--ma-white));
+  --ma-sahara-gold-100: color-mix(in oklab, var(--ma-sahara-gold) 11%, var(--ma-white));
+  --ma-sahara-gold-200: color-mix(in oklab, var(--ma-sahara-gold) 23%, var(--ma-white));
+  --ma-sahara-gold-300: color-mix(in oklab, var(--ma-sahara-gold) 38%, var(--ma-white));
+  --ma-sahara-gold-400: color-mix(in oklab, var(--ma-sahara-gold) 65%, var(--ma-white));
+  --ma-sahara-gold-500: var(--ma-sahara-gold);
+  --ma-sahara-gold-600: color-mix(in oklab, var(--ma-sahara-gold) 82%, var(--ma-black));
+  --ma-sahara-gold-700: color-mix(in oklab, var(--ma-sahara-gold) 66%, var(--ma-black));
+  --ma-sahara-gold-800: color-mix(in oklab, var(--ma-sahara-gold) 52%, var(--ma-black));
+  --ma-sahara-gold-900: color-mix(in oklab, var(--ma-sahara-gold) 39%, var(--ma-black));
+  --ma-sahara-gold-950: color-mix(in oklab, var(--ma-sahara-gold) 25%, var(--ma-black));
+
+  /* Bleu Océan Atlantique (ocean-blue) — ancre : 700 */
+  --ma-ocean-blue-50:  color-mix(in oklab, var(--ma-ocean-blue) 5%,  var(--ma-white));
+  --ma-ocean-blue-100: color-mix(in oklab, var(--ma-ocean-blue) 10%, var(--ma-white));
+  --ma-ocean-blue-200: color-mix(in oklab, var(--ma-ocean-blue) 21%, var(--ma-white));
+  --ma-ocean-blue-300: color-mix(in oklab, var(--ma-ocean-blue) 37%, var(--ma-white));
+  --ma-ocean-blue-400: color-mix(in oklab, var(--ma-ocean-blue) 55%, var(--ma-white));
+  --ma-ocean-blue-500: color-mix(in oklab, var(--ma-ocean-blue) 74%, var(--ma-white));
+  --ma-ocean-blue-600: color-mix(in oklab, var(--ma-ocean-blue) 89%, var(--ma-white));
+  --ma-ocean-blue-700: var(--ma-ocean-blue);
+  --ma-ocean-blue-800: color-mix(in oklab, var(--ma-ocean-blue) 80%, var(--ma-black));
+  --ma-ocean-blue-900: color-mix(in oklab, var(--ma-ocean-blue) 62%, var(--ma-black));
+  --ma-ocean-blue-950: color-mix(in oklab, var(--ma-ocean-blue) 44%, var(--ma-black));
+
+  /* Ardoise de l'Atlas (atlas-slate) — ancre : 700 */
+  --ma-atlas-slate-50:  color-mix(in oklab, var(--ma-atlas-slate) 5%,  var(--ma-white));
+  --ma-atlas-slate-100: color-mix(in oklab, var(--ma-atlas-slate) 10%, var(--ma-white));
+  --ma-atlas-slate-200: color-mix(in oklab, var(--ma-atlas-slate) 21%, var(--ma-white));
+  --ma-atlas-slate-300: color-mix(in oklab, var(--ma-atlas-slate) 37%, var(--ma-white));
+  --ma-atlas-slate-400: color-mix(in oklab, var(--ma-atlas-slate) 56%, var(--ma-white));
+  --ma-atlas-slate-500: color-mix(in oklab, var(--ma-atlas-slate) 74%, var(--ma-white));
+  --ma-atlas-slate-600: color-mix(in oklab, var(--ma-atlas-slate) 89%, var(--ma-white));
+  --ma-atlas-slate-700: var(--ma-atlas-slate);
+  --ma-atlas-slate-800: color-mix(in oklab, var(--ma-atlas-slate) 72%, var(--ma-black));
+  --ma-atlas-slate-900: color-mix(in oklab, var(--ma-atlas-slate) 50%, var(--ma-black));
+  --ma-atlas-slate-950: color-mix(in oklab, var(--ma-atlas-slate) 28%, var(--ma-black));
+}
+
+/* Couleur active — vert par défaut, surcharge via html[data-color] */
+html,
+html[data-color="royal-green"] {
+  --ma-primary: var(--ma-royal-green);
+  --ma-primary-50: var(--ma-royal-green-50);
+  --ma-primary-100: var(--ma-royal-green-100);
+  --ma-primary-200: var(--ma-royal-green-200);
+  --ma-primary-300: var(--ma-royal-green-300);
+  --ma-primary-400: var(--ma-royal-green-400);
+  --ma-primary-500: var(--ma-royal-green-500);
+  --ma-primary-600: var(--ma-royal-green-600);
+  --ma-primary-700: var(--ma-royal-green-700);
+  --ma-primary-800: var(--ma-royal-green-800);
+  --ma-primary-900: var(--ma-royal-green-900);
+  --ma-primary-950: var(--ma-royal-green-950);
+}
+
+html[data-color="heritage-red"] {
+  --ma-primary: var(--ma-heritage-red);
+  --ma-primary-50: var(--ma-heritage-red-50);
+  --ma-primary-100: var(--ma-heritage-red-100);
+  --ma-primary-200: var(--ma-heritage-red-200);
+  --ma-primary-300: var(--ma-heritage-red-300);
+  --ma-primary-400: var(--ma-heritage-red-400);
+  --ma-primary-500: var(--ma-heritage-red-500);
+  --ma-primary-600: var(--ma-heritage-red-600);
+  --ma-primary-700: var(--ma-heritage-red-700);
+  --ma-primary-800: var(--ma-heritage-red-800);
+  --ma-primary-900: var(--ma-heritage-red-900);
+  --ma-primary-950: var(--ma-heritage-red-950);
+}
+
+html[data-color="sahara-gold"] {
+  --ma-primary: var(--ma-sahara-gold);
+  --ma-primary-50: var(--ma-sahara-gold-50);
+  --ma-primary-100: var(--ma-sahara-gold-100);
+  --ma-primary-200: var(--ma-sahara-gold-200);
+  --ma-primary-300: var(--ma-sahara-gold-300);
+  --ma-primary-400: var(--ma-sahara-gold-400);
+  --ma-primary-500: var(--ma-sahara-gold-500);
+  --ma-primary-600: var(--ma-sahara-gold-600);
+  --ma-primary-700: var(--ma-sahara-gold-700);
+  --ma-primary-800: var(--ma-sahara-gold-800);
+  --ma-primary-900: var(--ma-sahara-gold-900);
+  --ma-primary-950: var(--ma-sahara-gold-950);
+}
+
+html[data-color="ocean-blue"] {
+  --ma-primary: var(--ma-ocean-blue);
+  --ma-primary-50: var(--ma-ocean-blue-50);
+  --ma-primary-100: var(--ma-ocean-blue-100);
+  --ma-primary-200: var(--ma-ocean-blue-200);
+  --ma-primary-300: var(--ma-ocean-blue-300);
+  --ma-primary-400: var(--ma-ocean-blue-400);
+  --ma-primary-500: var(--ma-ocean-blue-500);
+  --ma-primary-600: var(--ma-ocean-blue-600);
+  --ma-primary-700: var(--ma-ocean-blue-700);
+  --ma-primary-800: var(--ma-ocean-blue-800);
+  --ma-primary-900: var(--ma-ocean-blue-900);
+  --ma-primary-950: var(--ma-ocean-blue-950);
+}
+
+html[data-color="atlas-slate"] {
+  --ma-primary: var(--ma-atlas-slate);
+  --ma-primary-50: var(--ma-atlas-slate-50);
+  --ma-primary-100: var(--ma-atlas-slate-100);
+  --ma-primary-200: var(--ma-atlas-slate-200);
+  --ma-primary-300: var(--ma-atlas-slate-300);
+  --ma-primary-400: var(--ma-atlas-slate-400);
+  --ma-primary-500: var(--ma-atlas-slate-500);
+  --ma-primary-600: var(--ma-atlas-slate-600);
+  --ma-primary-700: var(--ma-atlas-slate-700);
+  --ma-primary-800: var(--ma-atlas-slate-800);
+  --ma-primary-900: var(--ma-atlas-slate-900);
+  --ma-primary-950: var(--ma-atlas-slate-950);
+}
+
+/* Alias --ma-theme-* : compatibilité avec les classes Tailwind et le CSS */
+html {
+  --ma-theme-50: var(--ma-primary-50);
+  --ma-theme-100: var(--ma-primary-100);
+  --ma-theme-200: var(--ma-primary-200);
+  --ma-theme-300: var(--ma-primary-300);
+  --ma-theme-400: var(--ma-primary-400);
+  --ma-theme-500: var(--ma-primary-500);
+  --ma-theme-600: var(--ma-primary-600);
+  --ma-theme-700: var(--ma-primary-700);
+  --ma-theme-800: var(--ma-primary-800);
+  --ma-theme-900: var(--ma-primary-900);
+  --ma-theme-950: var(--ma-primary-950);
+
+  --ma-theme-accent: var(--ma-theme-700);
+  --ma-theme-accent-hover: var(--ma-theme-800);
+  --ma-theme-on-accent: var(--ma-white);
+
+  --ma-focus-ring-shadow:
+    0 0 0 3px color-mix(in srgb, var(--ma-sahara-gold-500) 45%, transparent),
+    0 0 0 5px color-mix(in srgb, var(--ma-atlas-slate-900) 35%, transparent);
+
+  /* Ombres portées (couleurs dérivées de la palette neutre) */
+  --ma-shadow-none: none;
+  --ma-shadow-sm:
+    0 1px 3px color-mix(in srgb, var(--ma-atlas-slate-900) 8%, transparent),
+    0 1px 2px color-mix(in srgb, var(--ma-atlas-slate-900) 4%, transparent);
+  --ma-shadow-md:
+    0 6px 16px -4px color-mix(in srgb, var(--ma-atlas-slate-900) 12%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--ma-atlas-slate-900) 6%, transparent);
+  --ma-shadow-lg:
+    0 14px 28px -6px color-mix(in srgb, var(--ma-atlas-slate-900) 16%, transparent),
+    0 6px 12px -6px color-mix(in srgb, var(--ma-atlas-slate-900) 8%, transparent);
+  --ma-shadow-xl:
+    0 24px 48px -12px color-mix(in srgb, var(--ma-atlas-slate-900) 26%, transparent),
+    0 8px 18px -8px color-mix(in srgb, var(--ma-atlas-slate-900) 12%, transparent);
+}
+
+/* ==========================================================================
+   Utilitaires de fond (remplacent les anciens styles inline des pages)
+   ========================================================================== */
+.ds-bg-heritage-red { background-color: var(--ma-heritage-red); }
+.ds-bg-royal-green { background-color: var(--ma-royal-green); }
+.ds-bg-sahara-gold { background-color: var(--ma-sahara-gold); }
+.ds-bg-ocean-blue { background-color: var(--ma-ocean-blue); }
+.ds-bg-atlas-slate { background-color: var(--ma-atlas-slate); }
+.ds-bg-theme { background-color: var(--ma-theme-700); }
+
+.ds-bg-royal-green-50 { background-color: var(--ma-royal-green-50); }
+.ds-bg-royal-green-700 { background-color: var(--ma-royal-green-700); }
+.ds-bg-royal-green-800 { background-color: var(--ma-royal-green-800); }
+.ds-bg-royal-green-900 { background-color: var(--ma-royal-green-900); }
+.ds-bg-heritage-red-700 { background-color: var(--ma-heritage-red-700); }
+.ds-bg-sahara-gold-50 { background-color: var(--ma-sahara-gold-50); }
+.ds-bg-sahara-gold-300 { background-color: var(--ma-sahara-gold-300); }
+.ds-bg-ocean-blue-50 { background-color: var(--ma-ocean-blue-50); }
+.ds-bg-ocean-blue-700 { background-color: var(--ma-ocean-blue-700); }
+.ds-bg-ocean-blue-800 { background-color: var(--ma-ocean-blue-800); }
+.ds-bg-atlas-slate-50 { background-color: var(--ma-atlas-slate-50); }
+.ds-bg-atlas-slate-100 { background-color: var(--ma-atlas-slate-100); }
+.ds-bg-atlas-slate-200 { background-color: var(--ma-atlas-slate-200); }
+.ds-bg-atlas-slate-300 { background-color: var(--ma-atlas-slate-300); }
+.ds-bg-atlas-slate-400 { background-color: var(--ma-atlas-slate-400); }
+.ds-bg-atlas-slate-500 { background-color: var(--ma-atlas-slate-500); }
+.ds-bg-atlas-slate-600 { background-color: var(--ma-atlas-slate-600); }
+.ds-bg-atlas-slate-800 { background-color: var(--ma-atlas-slate-800); }
+.ds-bg-atlas-slate-900 { background-color: var(--ma-atlas-slate-900); }
+.ds-bg-atlas-slate-950 { background-color: var(--ma-atlas-slate-950); }
+.ds-bg-white { background-color: var(--ma-white); }
+
+/* Barre dégradée institutionnelle — ordre du sélecteur de couleur :
+   royal-green → heritage-red → sahara-gold → ocean-blue */
+.ds-palette-bar {
+  background-image: linear-gradient(
+    90deg,
+    var(--ma-royal-green-700) 0%,
+    var(--ma-heritage-red-600) 33.333%,
+    var(--ma-sahara-gold-500) 66.666%,
+    var(--ma-ocean-blue-700) 100%
+  );
+}
+.ds-bg-black { background-color: var(--ma-black); }
+.ds-bg-info-400 { background-color: var(--ma-info-400); }
+.ds-bg-night-950 { background-color: var(--ma-night-950); }
+.ds-text-white { color: var(--ma-white); }
